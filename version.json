@@ -1,4 +1,4 @@
 {
-  "version": "6.2.0",
-  "notes": "30 unique genre-matched Burmese voice preview scripts + enhanced Owner remote revoke/unrevoke controls."
+  "version": "6.2.1",
+  "notes": "Removed voice preview toast popups for a clean, uninterrupted listening experience."
 }
