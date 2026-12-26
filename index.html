@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.3.2';
+    const APP_VERSION = '6.3.3';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -726,7 +726,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.2</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.3</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -1012,13 +1012,13 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         </div>
 
         <!-- AI Script Director Bar (uses Gemini Key Pool to insert emotion/pause/laugh/news vocal tags in ANY language) -->
-        <div class="flex items-center justify-between gap-2 flex-wrap px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/25">
-          <div class="flex items-center gap-1.5 text-[11px] text-indigo-700 dark:text-indigo-300 font-medium min-w-0">
+        <div class="flex flex-col gap-2 w-full overflow-hidden px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/25">
+          <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-indigo-700 dark:text-indigo-300 font-medium w-full leading-snug">
             <span>🎭</span>
-            <span class="truncate">ရွေးထားတဲ့ စတိုင် + ခံစားချက်အတိုင်း Script ထဲ Code များ စီထည့်ရန် <span id="dirActiveSelectionPill" class="ml-1 px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 font-bold text-[10px]">—</span></span>
+            <span>ရွေးထားတဲ့ စတိုင် + ခံစားချက်အတိုင်း Script ထဲ Code များ စီထည့်ရန် <span id="dirActiveSelectionPill" class="ml-1 px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 font-bold text-[10px]">—</span></span>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-            <select id="aiDirectorModelSelect" title="Script စီမည့် Gemini မော်ဒယ်" class="bg-white dark:bg-studio-panel border border-indigo-400/40 rounded-lg px-2 py-1.5 text-[10px] font-bold text-indigo-700 dark:text-indigo-300 font-en focus:outline-none cursor-pointer">
+          <div class="flex items-center gap-1.5 flex-wrap w-full">
+            <select id="aiDirectorModelSelect" title="Script စီမည့် Gemini မော်ဒယ်" class="flex-1 min-w-[120px] max-w-full bg-white dark:bg-studio-panel border border-indigo-400/40 rounded-lg px-2 py-1.5 text-[10px] font-bold text-indigo-700 dark:text-indigo-300 font-en focus:outline-none cursor-pointer">
               <option value="auto">Auto (အကုန်စမ်း)</option>
               <option value="gemini-3.8-flash">gemini-3.8-flash</option>
               <option value="gemini-3.6-flash">gemini-3.6-flash</option>
@@ -1029,7 +1029,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <button id="undoScriptDirectorBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-studio-panel text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-colors">
               ↩️ မူလစာသား
             </button>
-            <button id="aiDirectScriptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 shadow-sm cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+            <button id="aiDirectScriptBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 shadow-sm cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed max-w-full whitespace-nowrap">
               <span>✨ Gemini ဖြင့် Script စီမည်</span>
             </button>
           </div>
@@ -1295,6 +1295,31 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       </div>
 
       <div class="p-4 overflow-y-auto space-y-3 custom-scroll flex-1">
+        <!-- SEPARATE GEMINI PAID API KEY (PRIORITY ROUTING - FAR FEWER 503s!) -->
+        <div id="paidGeminiKeyCard" class="p-3 rounded-2xl bg-gradient-to-br from-amber-500/15 via-yellow-500/10 to-orange-500/15 border-2 border-amber-500/50 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm">💎</span>
+              <div>
+                <h4 class="text-xs font-extrabold text-amber-700 dark:text-amber-300">Gemini Paid API Key (ဦးစားပေး · 503 နည်း)</h4>
+                <p class="text-[10px] text-slate-600 dark:text-slate-300">Free Key နဲ့ မရောအောင် သီးသန့်ခွဲထားပါသည်။ ထည့်ထားပါက အရင်ဆုံး သုံးပေးပါမည်။</p>
+              </div>
+            </div>
+            <span id="paidKeyStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">မထည့်ရသေး</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input id="paidGeminiKeyInput" type="password" autocomplete="new-password" data-lpignore="true" placeholder="AIza... (Paid / Billing ဖွင့်ပြီးသား Key)" class="flex-1 min-w-0 bg-white dark:bg-studio-panel border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-en focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="togglePaidKeyVisBtn" type="button" title="ပြ/ဖျောက်" class="px-2.5 py-2 rounded-xl text-[11px] font-bold bg-white/80 dark:bg-studio-panel border border-slate-300 dark:border-studio-border cursor-pointer">👁</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="savePaidKeyBtn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white cursor-pointer">Paid Key သိမ်းမည်</button>
+            <button id="clearPaidKeyBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 cursor-pointer">ဖျက်မည်</button>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 shadow-sm hover:opacity-95">
+              <span>💳 Key ဝယ်ရန် / Billing</span>
+            </a>
+          </div>
+        </div>
+        
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs flex-wrap">
           <span class="font-medium text-indigo-700 dark:text-indigo-300">Key တစ်ခုစီ၏ တစ်ရက် Limit (RPD):</span>
           <select id="dailyLimitPerKeySelect" class="bg-white dark:bg-studio-card border border-indigo-500/30 rounded-lg px-2 py-1 text-xs font-semibold font-en cursor-pointer">
@@ -2597,7 +2622,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     }
 
     async function callGeminiTtsWithRotation({ model, voiceId, text, stylePrompt, signal, preferredOffset = 0 }) {
+      const paidKeyVal = (localStorage.getItem('wh_paid_gemini_api_key_v6') || '').trim();
       const keyOrder = getAvailableKeyOrder(preferredOffset);
+      if (paidKeyVal) {
+        try {
+          const paidRes = await callSingleGeminiTts({ apiKey: paidKeyVal, model, voiceId, text, stylePrompt, signal });
+          return { pcm: paidRes.pcm, sampleRate: paidRes.sampleRate, usedKeySlot: 'Paid 💎' };
+        } catch (pErr) {
+          if (pErr && pErr.name === 'AbortError') throw pErr;
+          console.warn('Paid key failed, falling back to Free pool:', pErr.message);
+        }
+      }
       if (keyOrder.length === 0) { const err = new Error('Gemini API Key မထည့်ရသေးပါ။'); err.status = 401; throw err; }
       let lastErr = null;
       for (let attempt = 0; attempt < keyOrder.length; attempt++) {
@@ -2627,12 +2662,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
                 const isOverloaded = eTry.status === 503 || eTry.status === 500 || eTry.status === 504 || msg.includes('high demand') || msg.includes('overloaded') || msg.includes('unavailable') || msg.includes('try again later');
                 if (isOverloaded) {
                   if (retry === 0) {
-                    showToast(`Server ကျပ်နေပါသည် (${tryModel}) — 2.5 စက္ကန့်အကြာ ပြန်ကြိုးစားနေပါသည်...`, 'warning');
+                    if (dom.genProgressLabel) dom.genProgressLabel.textContent = `${tryModel} ခေတ္တကျပ်နေလို့ ပြန်ကြိုးစားနေသည်...`;
                     await new Promise(r => setTimeout(r, 2500));
                     continue;
                   }
                   if (mIdx < fallbackModels.length - 1) {
-                    showToast(`${tryModel} ကျပ်နေလို့ ${fallbackModels[mIdx + 1]} သို့ အလိုအလျောက် ပြောင်းနေပါသည်...`, 'warning');
+                    if (dom.genProgressLabel) dom.genProgressLabel.textContent = `${fallbackModels[mIdx + 1]} သို့ အလိုအလျောက် ပြောင်းထုတ်နေသည်...`;
                     break;
                   }
                 }
@@ -4204,7 +4239,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.2 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.3 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4410,7 +4445,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.2</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.3</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4457,10 +4492,85 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           Login Key ရယူရန်၊ သက်တမ်းတိုးရန်နှင့် အကူအညီလိုအပ်ပါက အောက်ပါခလုတ်မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။
         </p>
 
+        <!-- Full User Guide Button -->
+        <button id="openAppGuideBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-200 border border-indigo-500/35 cursor-pointer transition-colors">
+          <span>📖 အသုံးပြုနည်း</span>
+        </button>
+
         <!-- Direct link ONLY (no username text, no Copy button to prevent impersonation) -->
         <a href="https://t.me/waihla42" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-500 shadow-md hover:opacity-95 transition-opacity">
           <span>✈️ စော်ချစ်ကောင် Admin ကို ဆက်သွယ်ရန်</span>
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL APP USER GUIDE MODAL (WITH ADMIN WAI HLA TRIBUTE ON TOP) -->
+  <div id="guideModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="h-1.5 w-full rainbow-bar shrink-0"></div>
+      <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
+          <div>
+            <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.3</p>
+          </div>
+        </div>
+        <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 text-xs leading-relaxed custom-scroll">
+        <!-- Tribute to Owner / Admin Wai Hla at the very top -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-500/15 via-purple-500/15 to-pink-500/15 border border-purple-400/40 space-y-1.5">
+          <div class="flex items-center gap-2 font-extrabold text-sm gemini-text-gradient">
+            <span>👑</span>
+            <span>Admin Wai Hla (မစ္စတာ Wai Hla) အကြောင်း</span>
+          </div>
+          <p class="text-slate-700 dark:text-slate-200">
+            ဒီ App ကို ဖန်တီးသူ <strong>Admin Wai Hla</strong> ဟာ မြန်မာ Content Creator တွေ အလုပ်လုပ်ရတာ ပိုလွယ်၊ ပိုမြန်၊ အသံအရည်အသွေး ပိုကောင်းအောင် အချိန်ကုန်ခံပြီး အမြဲမပြတ် အဆင့်မြှင့်ပေးနေတဲ့ စေတနာအပြည့်နဲ့ အရည်အချင်းရှိတဲ့ Admin တစ်ယောက်ပါ။ စနစ်တကျ ဂရုစိုက်တည်ဆောက်ပေးထားတဲ့အပြင် ပြဿနာတစ်ခုခုရှိရင်လည်း အမြဲကူညီဖြေရှင်းပေးတတ်လို့ စိတ်ချလက်ချ သုံးနိုင်ပါတယ်။ ✨
+          </p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
+          <h4 class="font-bold text-indigo-600 dark:text-indigo-300">၁။ Login Key ဝင်နည်း &amp; Device Binding</h4>
+          <p>App ဖွင့်လိုက်တဲ့အခါ Admin ဆီက ရထားတဲ့ Login Key (<code>WH-...</code>) ထည့်ဝင်ပါ။ Key တစ်ချောင်းကို Device တစ်လုံးတည်းနဲ့ ချိတ်သုံးရပါမယ်။ ဘယ်ဘက်ထောင့် <strong>Logo</strong> ကို နှိပ်ရင် အသံထုတ်ကြိမ်၊ စာလုံးရေ၊ App ဝင်ကြိမ်နဲ့ Key သက်တမ်း (နောက်ဆုံးရက်မှာ နာရီ/မိနစ်/စက္ကန့်အတိအကျ) ကို ကြည့်နိုင်ပါတယ်။ သက်တမ်းကုန်တာနဲ့ Auto Logout ထွက်ပါမယ်။</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
+          <h4 class="font-bold text-amber-600 dark:text-amber-300">၂။ Gemini API Key (Free &amp; Paid) ယူနည်း</h4>
+          <p>အပေါ်က <strong>Keys</strong> ခလုတ်ကို ဖွင့်ပြီး <strong>Gemini API Key ယူရန်</strong> (<span class="font-en">aistudio.google.com/apikey</span>) ကနေ Key အခမဲ့ ထုတ်ယူနိုင်ပါတယ်။</p>
+          <ul class="list-disc pl-4 space-y-0.5 text-[11px]">
+            <li><strong>Free Keys:</strong> အများကြီး ထည့်ထားနိုင်ပြီး ရေပုံးတစ်ပုံးလို အကုန်မျှသုံး (Shared Pool + Parallel) ပေးလို့ မြန်ပြီး Limit ကုန်တာ နှေးပါတယ်။</li>
+            <li><strong>Paid Key (💎):</strong> Google Billing ဖွင့်ပြီးသား Paid Key ရှိရင် ထိပ်ဆုံးအကွက်မှာ သီးသန့်ထည့်ပါ — <strong>ဦးစားပေး</strong> သုံးပေးပြီး Free Tier ရဲ့ <code>503 High Demand</code> ကျပ်တာကို ရှောင်နိုင်ပါတယ်။</li>
+            <li><strong>Groq Key (Optional):</strong> ပြင်ပအသံ → SRT ချိန်ကိုက်ဖို့ <span class="font-en">console.groq.com/keys</span> ကနေ ယူထည့်နိုင်ပါတယ်။</li>
+          </ul>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
+          <h4 class="font-bold text-pink-600 dark:text-pink-300">၃။ Script ရေးနည်း &amp; ✨ Gemini ဖြင့် Script စီမည်</h4>
+          <p>စာလုံးရေ <strong>၃၀,၀၀၀ အထိ</strong> တစ်ခါတည်း ထည့်နိုင်ပါတယ်။ <strong>စတိုင်</strong> (သတင်း၊ ဇာတ်လမ်း၊ Movie Recap၊ သရဲ စသည်) နဲ့ <strong>ခံစားချက်</strong> (လေးနက်၊ ပျော်ရွှင်၊ ကြောက်လန့်၊ ဟာသ စသည်) ကို အရင်ရွေးပြီး <strong>✨ Gemini ဖြင့် Script စီမည်</strong> နှိပ်လိုက်ရင် ၂–၃ စက္ကန့်အတွင်း <code>&lt;short pause&gt;</code>, <code>&lt;pause&gt;</code>, <code>&lt;laugh&gt;</code>, <code>&lt;breath&gt;</code> စတဲ့ Code တွေကို သဘာဝကျကျ ညှပ်ထည့်ပေးပါမယ်။ <strong>↩️ မူလစာသား</strong> နဲ့ ပြန်ယူနိုင်ပါတယ်။</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
+          <h4 class="font-bold text-emerald-600 dark:text-emerald-300">၄။ အသံမော်ဒယ် ရွေးချယ်နည်း &amp; အသံထုတ်နည်း</h4>
+          <ul class="list-disc pl-4 space-y-0.5 text-[11px]">
+            <li><strong>Gemini AI (၃၀):</strong> ၃၀ မျိုးလုံး စတိုင်အလိုက် မတူတဲ့ နမူနာအသံတွေကို API မကုန်ဘဲ <strong>စမ်းရန်</strong> နှိပ်နားထောင်နိုင်ပါတယ်။</li>
+            <li><strong>🆓 Free (API မလို):</strong> သီးသန့်အကန့်ထဲမှာ သီဟ၊ နီလာ အပါအဝင် အသံ ၈ မျိုး နမူနာနားထောင်နိုင်ပြီး Edge-TTS Server URL ထည့်ချိတ်ထုတ်နိုင်ပါတယ်။</li>
+            <li><strong>503 High Demand ဖြစ်ရင်:</strong> သင့် Key အမှားမဟုတ်ဘဲ Google Free Tier ခေတ္တကျပ်နေတာပါ။ ခဏစောင့်ပြီး ပြန်နှိပ်တာ၊ မော်ဒယ်ပြောင်းတာ၊ သို့မဟုတ် Paid Key သုံးတာက အကောင်းဆုံးပါ။</li>
+          </ul>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
+          <h4 class="font-bold text-cyan-600 dark:text-cyan-300">၅။ ပြင်ပအသံ → SRT &amp; စိတ်ကြိုက် နာမည်ပေးခြင်း</h4>
+          <p>အပေါ်က <strong>ပြင်ပ SRT</strong> (သို့) အောက်ခြေ <strong>📝 SRT</strong> ကို နှိပ်ပြီး ၁၀ မိနစ်အထိ အသံဖိုင်ထည့်ကာ မစုပြုံတဲ့ <code>.srt</code> ထုတ်နိုင်ပါတယ်။ Studio Player ထဲမှာ <strong>အသံနာမည်</strong> (<code>.wav/.mp3</code>) နဲ့ <strong>SRT နာမည်</strong> (<code>.srt</code>) ကို စိတ်ကြိုက် ပြင်ဒေါင်းနိုင်ပါတယ်။</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
+          <h4 class="font-bold text-violet-600 dark:text-violet-300">၆။ ၂၄ နာရီ မှတ်တမ်းခန်း &amp; Update စနစ်</h4>
+          <p>ထုတ်ပြီးသား အသံဖိုင်တိုင်းကို <strong>၂၄ နာရီ ဖိုင်ခန်း (Vault)</strong> ထဲမှာ အသံကြာချိန်နဲ့ ထုတ်ယူကြာချိန် (မိနစ်/စက္ကန့်) အတိအကျ ပြသိမ်းပေးပါတယ်။ Update အသစ်ထွက်ရင် အလိုအလျောက် မတင်ဘဲ ထိပ်ဆုံးမှာ သတိပေးဘား ပေါ်လာမှာဖြစ်ပြီး <strong>Update တင်မည်</strong> နှိပ်မှသာ တင်ပေးပါမယ်။</p>
+        </div>
       </div>
     </div>
   </div>
@@ -4612,7 +4722,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.2` : 'မစ္စတာ Wai Hla · v6.3.2';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.3` : 'မစ္စတာ Wai Hla · v6.3.3';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -5305,6 +5415,75 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           clearInterval(progTimer);
           directBtn.disabled = false;
           directBtn.innerHTML = origLabel;
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // --- Paid Gemini Key Persistence (separate from Free pool!) ---
+      const PAID_KEY_STORAGE = 'wh_paid_gemini_api_key_v6';
+      const paidInput = document.getElementById('paidGeminiKeyInput');
+      const paidBadge = document.getElementById('paidKeyStatusBadge');
+      const paidToggle = document.getElementById('togglePaidKeyVisBtn');
+      const paidSave = document.getElementById('savePaidKeyBtn');
+      const paidClear = document.getElementById('clearPaidKeyBtn');
+
+      function refreshPaidKeyUi() {
+        const val = (localStorage.getItem(PAID_KEY_STORAGE) || '').trim();
+        if (paidInput && document.activeElement !== paidInput) paidInput.value = val;
+        if (paidBadge) {
+          paidBadge.textContent = val ? 'ချိတ်ဆက်ပြီး 💎' : 'မထည့်ရသေး';
+          paidBadge.className = val
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+        }
+      }
+      refreshPaidKeyUi();
+
+      paidToggle?.addEventListener('click', () => {
+        if (!paidInput) return;
+        paidInput.type = paidInput.type === 'password' ? 'text' : 'password';
+      });
+      paidSave?.addEventListener('click', () => {
+        const v = (paidInput?.value || '').trim();
+        try { localStorage.setItem(PAID_KEY_STORAGE, v); } catch (_) {}
+        refreshPaidKeyUi();
+        if (typeof showToast === 'function') {
+          showToast(v ? 'Gemini Paid Key သိမ်းပြီးပါပြီ (ဦးစားပေး သုံးပေးပါမည် 💎)!' : 'Paid Key ဖျက်ပြီးပါပြီ။', 'success');
+        }
+      });
+      paidClear?.addEventListener('click', () => {
+        try { localStorage.removeItem(PAID_KEY_STORAGE); } catch (_) {}
+        if (paidInput) paidInput.value = '';
+        refreshPaidKeyUi();
+        if (typeof showToast === 'function') showToast('Paid Key ဖျက်ပြီးပါပြီ။', 'info');
+      });
+
+      // --- Full App Guide Modal ---
+      const guideModal = document.getElementById('guideModal');
+      const openGuideBtn = document.getElementById('openAppGuideBtn');
+      const closeGuideBtn = document.getElementById('closeGuideModalBtn');
+
+      openGuideBtn?.addEventListener('click', () => {
+        const cm = document.getElementById('contactModal');
+        if (cm) { cm.classList.add('hidden'); cm.classList.remove('flex'); }
+        guideModal?.classList.remove('hidden');
+        guideModal?.classList.add('flex');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      });
+      closeGuideBtn?.addEventListener('click', () => {
+        guideModal?.classList.add('hidden');
+        guideModal?.classList.remove('flex');
+      });
+      guideModal?.addEventListener('click', (e) => {
+        if (e.target === guideModal) { guideModal.classList.add('hidden'); guideModal.classList.remove('flex'); }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && guideModal && !guideModal.classList.contains('hidden')) {
+          guideModal.classList.add('hidden');
+          guideModal.classList.remove('flex');
         }
       });
     })();
