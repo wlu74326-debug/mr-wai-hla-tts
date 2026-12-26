@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.2.7';
+    const APP_VERSION = '6.2.8';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -726,7 +726,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.2.7</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.2.8</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -1008,6 +1008,22 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             </select>
             <button id="cleanTextBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-studio-panel text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer">စာသားညှိရန်</button>
             <button id="clearTextBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 cursor-pointer">အားလုံးဖျက်</button>
+          </div>
+        </div>
+
+        <!-- AI Script Director Bar (uses Gemini Key Pool to insert emotion/pause/laugh/news vocal tags in ANY language) -->
+        <div class="flex items-center justify-between gap-2 flex-wrap px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/25">
+          <div class="flex items-center gap-1.5 text-[11px] text-indigo-700 dark:text-indigo-300 font-medium min-w-0">
+            <span>🎭</span>
+            <span class="truncate">ရွေးထားသော စတိုင်/ခံစားချက်အလိုက် Gemini ဖြင့် အသံရပ်/အနိမ့်အမြင့် Code များ ညှပ်ထည့်ရန်</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="undoScriptDirectorBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-studio-panel text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-colors">
+              ↩️ မူလစာသား
+            </button>
+            <button id="aiDirectScriptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 shadow-sm cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              <span>✨ Gemini ဖြင့် အသံစီမည်</span>
+            </button>
           </div>
         </div>
 
@@ -2820,7 +2836,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <button type="button" data-hist-del="${idx}" title="ဖျက်ရန်" class="hist-del-btn p-1 text-slate-400 hover:text-rose-500 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
           <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 font-en flex-wrap gap-1">
-            <span>⏱ အသံ: ${item.audioDurStr} · ⚡ ${item.genTimeStr}</span>
+            <span>⏱ အသံကြာချိန်: ${item.audioDurStr}</span><span class="text-emerald-600 dark:text-emerald-400 font-semibold">⚡ ထုတ်ယူကြာချိန်: ${item.genTimeStr}</span>
             <span class="px-1.5 py-0.2 rounded bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 font-sans">ကျန်ချိန်: ${formatVaultRemaining(item.expiresAt)}</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">${item.snippet}</p>
@@ -3401,7 +3417,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         if (!srtCues || srtCues.length === 0) {
           srtCues = buildSyncedSrtCues([{ text, pcm: pcmBytes, sampleRate: targetRate }], state.srtMaxChars, 0);
         }
-        const genTimeStr = `${((performance.now() - startPerf) / 1000).toFixed(1)}s`;
+        const _genElapsedSec = Math.max(0, (performance.now() - startPerf) / 1000);
+        const _genMins = Math.floor(_genElapsedSec / 60);
+        const _genRemSec = (_genElapsedSec % 60).toFixed(1);
+        const genTimeStr = _genMins > 0 ? `${_genMins} မိနစ် ${_genRemSec} စက္ကန့်` : `${_genRemSec} စက္ကန့်`;
         const audioDurStr = formatTime(durationSec);
         const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_\-\u1000-\u109F]+/g, '_') || 'mr-wai-hla-ext';
         const srtFilename = `${baseName}.srt`;
@@ -4148,7 +4167,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.2.7 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.2.8 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4354,7 +4373,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.2.7</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.2.8</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4379,6 +4398,21 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="p-3 rounded-2xl bg-pink-500/10 border border-pink-500/25">
             <div class="text-[10px] font-semibold text-pink-600 dark:text-pink-300">✍️ ထုတ်ထားတဲ့ စာလုံးရေ</div>
             <div id="lpTotalChars" class="text-lg font-extrabold font-en text-slate-800 dark:text-white mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div id="lpKeyPeriodBox" class="hidden p-2.5 rounded-xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-500 dark:text-slate-400">စသုံးသည့်နေ့/ချိန်</span>
+            <span id="lpStartDateText" class="font-mono font-en font-semibold text-slate-700 dark:text-slate-200">—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-500 dark:text-slate-400">ကုန်မည့်နေ့/ချိန်</span>
+            <span id="lpEndDateText" class="font-mono font-en font-semibold text-amber-600 dark:text-amber-300">—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-700/70">
+            <span class="text-slate-500 dark:text-slate-400">Device Binding</span>
+            <span id="lpDeviceBindBadge" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 text-[10px] font-bold">1 Key · 1 Device 🔒</span>
           </div>
         </div>
 
@@ -4541,21 +4575,60 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.2.7` : 'မစ္စတာ Wai Hla · v6.2.7';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.2.8` : 'မစ္စတာ Wai Hla · v6.2.8';
         }
+        const periodBox = document.getElementById('lpKeyPeriodBox');
+        const startText = document.getElementById('lpStartDateText');
+        const endText = document.getElementById('lpEndDateText');
+        const bindBadge = document.getElementById('lpDeviceBindBadge');
+
+        function fmtLocalDT(ts) {
+          if (!ts || Number(ts) <= 0) return '—';
+          const d = new Date(Number(ts));
+          const p = (n) => String(n).padStart(2, '0');
+          return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+
+        const isLifetimeKey = isOwner || !exp || Number(exp) === 0 || exp === 'LIFE' || Number(exp) > 4000000000000;
+        if (bindBadge) {
+          const did = (typeof window.getOrCreateDeviceId === 'function') ? window.getOrCreateDeviceId().slice(-6).toUpperCase() : 'DEVICE';
+          bindBadge.textContent = `1 Key · 1 Device (#${did}) 🔒`;
+        }
+
         if (dayEl) {
-          if (isOwner) {
+          if (isLifetimeKey) {
             dayEl.textContent = 'တစ်သက်တာ';
-          } else if (!exp) {
-            dayEl.textContent = '—';
-          } else if (exp === 'LIFE' || Number(exp) > 4000000000000) {
-            dayEl.textContent = 'တစ်သက်တာ';
+            if (periodBox) periodBox.classList.add('hidden');
           } else {
-            const diffMs = Number(exp) - Date.now();
-            if (diffMs <= 0) dayEl.textContent = 'သက်တမ်းကုန်';
-            else {
-              const days = Math.ceil(diffMs / 86400000);
-              dayEl.textContent = `${days} ရက် ကျန်`;
+            if (periodBox) periodBox.classList.remove('hidden');
+            const expMs = Number(exp);
+            let actMs = 0;
+            try {
+              const rawSess = JSON.parse(localStorage.getItem('mr_wai_hla_auth_session_v6') || '{}');
+              actMs = Number(rawSess.activatedAt) || 0;
+            } catch (_) {}
+            if (startText) startText.textContent = actMs ? fmtLocalDT(actMs) : 'သိမ်းဆည်းပြီး';
+            if (endText) endText.textContent = fmtLocalDT(expMs);
+
+            const diffMs = expMs - Date.now();
+            if (diffMs <= 0) {
+              dayEl.textContent = 'သက်တမ်းကုန်';
+            } else if (diffMs < 86400000) {
+              // Final day: show live HH:MM:SS countdown!
+              const hrs = Math.floor(diffMs / 3600000);
+              const mins = Math.floor((diffMs % 3600000) / 60000);
+              const secs = Math.floor((diffMs % 60000) / 1000);
+              const p = (n) => String(n).padStart(2, '0');
+              dayEl.textContent = `${p(hrs)}:${p(mins)}:${p(secs)} ကျန်`;
+            } else {
+              const totalDays = Math.floor(diffMs / 86400000);
+              const months = Math.floor(totalDays / 30);
+              const remDays = totalDays % 30;
+              if (months > 0) {
+                dayEl.textContent = remDays > 0 ? `${months} လ ${remDays} ရက်` : `${months} လ ကျန်`;
+              } else {
+                dayEl.textContent = `${totalDays} ရက် ကျန်`;
+              }
             }
           }
         }
@@ -4823,6 +4896,205 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         srtManuallyEdited = true;
         const base = sanitizeBaseName(srtInp.value, 'mr-wai-hla');
         state.currentSrtFilename = base + '.srt';
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // --- 1. Persistent Device ID & 1-Key-1-Device Local Binding ---
+      const DEVICE_ID_KEY = 'mr_wai_hla_device_id_v6';
+      function getOrCreateDeviceId() {
+        let id = '';
+        try { id = localStorage.getItem(DEVICE_ID_KEY) || ''; } catch (_) {}
+        if (!id) {
+          const rand = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+            : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+          id = 'WHDEV-' + rand.toUpperCase();
+          try { localStorage.setItem(DEVICE_ID_KEY, id); } catch (_) {}
+        }
+        return id;
+      }
+      window.getOrCreateDeviceId = getOrCreateDeviceId;
+      getOrCreateDeviceId();
+
+      // Stamp activatedAt + boundDeviceId onto current session if missing
+      function ensureSessionActivatedAt() {
+        try {
+          const raw = localStorage.getItem('mr_wai_hla_auth_session_v6');
+          if (!raw) return;
+          const sess = JSON.parse(raw);
+          let dirty = false;
+          if (!sess.boundDeviceId) { sess.boundDeviceId = getOrCreateDeviceId(); dirty = true; }
+          if (!sess.activatedAt && sess.loggedIn) { sess.activatedAt = Date.now(); dirty = true; }
+          if (dirty) localStorage.setItem('mr_wai_hla_auth_session_v6', JSON.stringify(sess));
+        } catch (_) {}
+      }
+
+      // Enforce duplicate Gemini API key prevention on this device
+      const origSaveKeysBtn = document.getElementById('saveApiKeysBtn');
+      if (origSaveKeysBtn) {
+        origSaveKeysBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            try {
+              if (typeof state === 'undefined' || !Array.isArray(state.apiKeys)) return;
+              const seen = new Set();
+              let dupCount = 0;
+              for (let i = 0; i < state.apiKeys.length; i++) {
+                const k = String(state.apiKeys[i] || '').trim();
+                if (!k) continue;
+                if (seen.has(k)) {
+                  state.apiKeys[i] = '';
+                  dupCount++;
+                } else {
+                  seen.add(k);
+                }
+              }
+              if (dupCount > 0 && typeof showToast === 'function') {
+                showToast(`ထပ်နေသော Gemini Key ${dupCount} ခုကို ဖယ်ရှားပြီးပါပြီ (1 Key · 1 Device စည်းမျဉ်း)။`, 'warning');
+              }
+            } catch (_) {}
+          }, 80);
+        });
+      }
+
+      // --- 2. Live Expiry Watcher + Auto-Logout + 1s Countdown in Logo Profile ---
+      function checkKeyExpiryAndAutoLogout() {
+        ensureSessionActivatedAt();
+        try {
+          if (typeof authState === 'undefined' || !authState || !authState.loggedIn) return;
+          if (authState.isOwner) return;
+          const exp = Number(authState.expiresAt) || 0;
+          if (exp > 0 && exp < 4000000000000 && Date.now() >= exp) {
+            if (typeof forceLogout === 'function') {
+              forceLogout('Key သက်တမ်းကုန်ဆုံးသွားသဖြင့် အလိုအလျောက် Logout ထွက်လိုက်ပါပြီ။');
+            }
+          }
+        } catch (_) {}
+      }
+
+      setInterval(() => {
+        checkKeyExpiryAndAutoLogout();
+        const modal = document.getElementById('contactModal');
+        if (modal && !modal.classList.contains('hidden') && typeof window.refreshLogoProfileModal === 'function') {
+          window.refreshLogoProfileModal();
+        }
+      }, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkKeyExpiryAndAutoLogout();
+      });
+
+      // --- 3. AI Script Director (Gemini Text API using shared Key Pool) ---
+      const directBtn = document.getElementById('aiDirectScriptBtn');
+      const undoBtn = document.getElementById('undoScriptDirectorBtn');
+      const scriptTa = document.getElementById('scriptInput');
+      let lastOriginalScript = '';
+
+      undoBtn?.addEventListener('click', () => {
+        if (!scriptTa || !lastOriginalScript) return;
+        scriptTa.value = lastOriginalScript;
+        scriptTa.dispatchEvent(new Event('input', { bubbles: true }));
+        undoBtn.classList.add('hidden');
+        if (typeof showToast === 'function') showToast('မူလ Script ကို ပြန်ယူပြီးပါပြီ။', 'info');
+      });
+
+      async function callGeminiTextWithPool(promptText) {
+        if (typeof getAvailableKeyOrder !== 'function' || typeof state === 'undefined') {
+          throw new Error('Key Pool မအဆင်သင့်သေးပါ။');
+        }
+        const keyOrder = getAvailableKeyOrder(0);
+        if (!keyOrder.length) throw new Error('Gemini API Key အရင်ထည့်ပေးပါ။');
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        let lastErr = null;
+        for (let kIdx = 0; kIdx < keyOrder.length; kIdx++) {
+          const slot = keyOrder[kIdx];
+          const apiKey = String(state.apiKeys[slot] || '').trim();
+          if (!apiKey) continue;
+          for (const model of models) {
+            try {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: promptText }] }],
+                  generationConfig: { temperature: 0.45, maxOutputTokens: 8192 }
+                })
+              });
+              if (!res.ok) {
+                const errTxt = await res.text().catch(() => '');
+                throw new Error(`HTTP ${res.status}: ${errTxt.slice(0, 120)}`);
+              }
+              const data = await res.json();
+              const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+              if (!out) throw new Error('Empty AI response');
+              return out;
+            } catch (e) {
+              lastErr = e;
+            }
+          }
+        }
+        throw lastErr || new Error('Gemini Key အားလုံး မအောင်မြင်ပါ။');
+      }
+
+      directBtn?.addEventListener('click', async () => {
+        const raw = (scriptTa?.value || '').trim();
+        if (!raw) {
+          if (typeof showToast === 'function') showToast('အရင်ဆုံး Script စာသား ထည့်ပေးပါ။', 'warning');
+          return;
+        }
+        lastOriginalScript = scriptTa.value;
+
+        let styleLabel = 'Natural narration';
+        let customStyle = '';
+        let langCode = 'my-MM';
+        try {
+          if (typeof state !== 'undefined') {
+            langCode = state.language || 'my-MM';
+            const modeObj = (typeof CONTENT_MODES !== 'undefined' ? CONTENT_MODES : []).find(m => m.id === state.contentModeId);
+            if (modeObj) styleLabel = `${modeObj.name || modeObj.id} (${modeObj.prompt || modeObj.desc || ''})`;
+          }
+          customStyle = (document.getElementById('customStyleInput')?.value || '').trim();
+        } catch (_) {}
+
+        const systemPrompt = [
+          'You are an expert multilingual Voice-Over & TTS Script Director for Gemini 3.8 TTS.',
+          'Your job is to prepare the user script so it sounds deeply expressive, natural, and studio-grade when read aloud.',
+          `Target Language Code: ${langCode} (Preserve the EXACT original language of the input script — DO NOT translate!)`,
+          `Selected Voice Style / Emotion: ${styleLabel}`,
+          customStyle ? `Additional User Direction: ${customStyle}` : '',
+          '',
+          'STRICT RULES:',
+          '1. Keep 100% of the original meaning, facts, names, and core wording intact. Do NOT rush, summarize, shorten, or drop any sentence.',
+          '2. Insert natural inline Gemini TTS vocal/pacing tags strictly where they genuinely elevate delivery:',
+          '   - Pacing & breath: <short pause>, <pause>, <long pause>, <breath>',
+          '   - Emotion & human nuance (ONLY when matching the selected style & context): <laugh>, <chuckle>, <giggle>, <sigh>, <gasp>, <whisper>',
+          '3. For News/Authoritative style: use crisp pacing, authoritative cadence with well-placed <short pause> and <pause> around headlines, numbers, and key reveals — NO random laughs.',
+          '4. For Funny/Cheerful/Comedy style: place <chuckle>, <laugh>, or <short pause> right at punchlines and warm moments.',
+          '5. For Horror/Suspense/Movie Recap: use <pause>, <long pause>, <breath>, <whisper>, or <gasp> to build genuine tension.',
+          '6. Work carefully on EVERY language (Burmese, English, Thai, Chinese, Japanese, Korean, Hindi, Vietnamese, Indonesian, Malay, etc.).',
+          '7. Return ONLY the directed script text ready to be spoken by TTS — NO explanations, NO markdown fences, NO bullet points, NO notes before or after.',
+          '',
+          'INPUT SCRIPT:',
+          raw
+        ].filter(Boolean).join('\n');
+
+        const origLabel = directBtn.innerHTML;
+        directBtn.disabled = true;
+        directBtn.textContent = '⏳ Gemini အသံစီနေပါသည်...';
+        try {
+          const directed = await callGeminiTextWithPool(systemPrompt);
+          scriptTa.value = directed.replace(/^```[\w-]*\n?|\n?```$/g, '').trim();
+          scriptTa.dispatchEvent(new Event('input', { bubbles: true }));
+          undoBtn?.classList.remove('hidden');
+          if (typeof showToast === 'function') showToast('Gemini ဖြင့် အသံရပ်နဲ့ ခံစားချက် Code များ အသေအချာ စီပေးပြီးပါပြီ!', 'success');
+        } catch (err) {
+          if (typeof showToast === 'function') showToast(`အသံစီမံမှု မအောင်မြင်ပါ: ${err.message}`, 'error');
+        } finally {
+          directBtn.disabled = false;
+          directBtn.innerHTML = origLabel;
+        }
       });
     })();
   </script>

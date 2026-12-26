@@ -1,4 +1,4 @@
 {
-  "version": "6.2.7",
-  "notes": "Added custom filename inputs for Audio (.wav/.mp3) and Subtitle (.srt) files inside the Studio Player."
+  "version": "6.2.8",
+  "notes": "1-Key-1-Device binding, live key expiry countdown with auto-logout, AI Script Director button above script box, and min+sec duration in 24h Vault."
 }
