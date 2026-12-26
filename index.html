@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.3.9';
+    const APP_VERSION = '6.4.0';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -728,7 +728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.9</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.4.0</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -4383,7 +4383,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.9 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.4.0 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4589,7 +4589,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.9</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.4.0</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4658,7 +4658,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.9</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.4.0</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4866,7 +4866,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.9` : 'မစ္စတာ Wai Hla · v6.3.9';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.4.0` : 'မစ္စတာ Wai Hla · v6.4.0';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -5349,7 +5349,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
                 body: JSON.stringify({
                   contents: [{ parts: [{ text: promptText }] }],
                   generationConfig: {
-                    temperature: 0.35,
+                    temperature: 0.78,
                     maxOutputTokens: 16384
                   }
                 })
@@ -5525,11 +5525,24 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           'ALLOWED OFFICIAL GEMINI 3.8 INLINE TAGS FOR THIS SELECTION (USE ONLY FROM THIS LIST):',
           allowedTagList.join(', '),
           '',
+          'TAG VARIETY & BEAT MATCHING (CRITICAL — DO NOT REPEAT ONE TAG!):',
+          '- NEVER use the exact same tag repeatedly from start to finish! Rotate naturally across AT LEAST 4 to 6 DIFFERENT tags from the ALLOWED list whenever the script has multiple sentences.',
+          '- Match each tag specifically to the emotional beat of THAT sentence:',
+          '  * Setup / transition / dramatic beat -> <short pause> or <long pause>',
+          '  * Big punchline / loud laugh -> <laughter> or <cackle> (mix with <laugh>, <chuckle>, <giggle>, <snicker>, <snort> — NOT the same laugh every time!)',
+          '  * Heartbreak / crying -> alternate <sob>, <cry>, <whimper>, <sigh>, <heavy breath>, <long pause>',
+          '  * Celebration / joy -> alternate <cheer>, <laughter>, <gasp>, <chuckle>, <phew>, <shout>',
+          '  * Anger / action / fight -> alternate <growl>, <grunt>, <grr>, <shout>, <scream>, <argh>, <heavy breath>, <pant>, <hiss>',
+          '  * Horror / suspense / whisper -> alternate <whispers>, <gasp>, <heavy breath>, <pant>, <shriek>, <long pause>',
+          '  * Warm / romance / podcast -> alternate <sigh>, <exhales>, <breath>, <chuckle>, <whispers>, <phew>',
+          '  * News / documentary / serious -> stick strictly to <short pause>, <long pause>, <breath>, <throat-clearing>, <exhales> (NO laughs or screams)',
+          '- Never repeat the exact same emotional tag twice in consecutive sentences.',
+          '',
           'STRICT RULES:',
           '1. Keep 100% of the original meaning, facts, names, and core wording intact. Do NOT summarize, shorten, translate, or drop any sentence.',
           '2. Use ONLY tags from the ALLOWED list above. Never invent custom tags like <pause>, <whisper>, <happy>, or stage directions.',
-          '3. Insert tags sparingly and naturally (typically 1 tag per sentence or key beat — never stack 3+ tags back-to-back).',
-          '4. Keep pacing clean and natural using commas, ellipses (...), <short pause>, and <long pause> where appropriate.',
+          '3. Never stack 3+ tags directly back-to-back.',
+          '4. Preserve natural punctuation and use ellipses (...) where tension or trailing emotion helps.',
           '5. Work accurately on EVERY language (Burmese, English, Thai, Chinese, Japanese, Korean, Hindi, Vietnamese, Indonesian, Malay, etc.).',
           '6. Return ONLY the directed script text ready for TTS — NO explanations, NO markdown fences, NO bullet points, NO notes before or after.',
           '',
@@ -5714,7 +5727,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
   <script>
     // =========================================================================
-    // v6.3.9: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
+    // v6.4.0: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
     // =========================================================================
     (function initV634Enhancements() {
       const SFX_KEY = 'wh_ui_sfx_enabled';
@@ -5908,7 +5921,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       });
 
       // =====================================================================
-      // v6.3.9: Saved Voice + Style + Emotion + Speed Presets (localStorage)
+      // v6.4.0: Saved Voice + Style + Emotion + Speed Presets (localStorage)
       // =====================================================================
       const PRESETS_KEY = 'wh_voice_presets_v6';
       function loadPresets() {
