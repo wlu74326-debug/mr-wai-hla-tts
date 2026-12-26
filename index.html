@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.3.4';
+    const APP_VERSION = '6.3.5';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -728,7 +728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.4</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.5</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -4259,7 +4259,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.4 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.5 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4465,7 +4465,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.4</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.5</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4534,7 +4534,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.4</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.5</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4742,7 +4742,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.4` : 'မစ္စတာ Wai Hla · v6.3.4';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.5` : 'မစ္စတာ Wai Hla · v6.3.5';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -5576,7 +5576,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
   <script>
     // =========================================================================
-    // v6.3.4: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
+    // v6.3.5: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
     // =========================================================================
     (function initV634Enhancements() {
       const SFX_KEY = 'wh_ui_sfx_enabled';
@@ -5619,7 +5619,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           gain.gain.linearRampToValueAtTime(gainPeak, t0 + 0.008);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          if (!ctx.__whComp) {
+            const comp = ctx.createDynamicsCompressor();
+            comp.threshold.value = -10;
+            comp.knee.value = 18;
+            comp.ratio.value = 6;
+            comp.attack.value = 0.003;
+            comp.release.value = 0.08;
+            comp.connect(ctx.destination);
+            ctx.__whComp = comp;
+          }
+          gain.connect(ctx.__whComp);
           osc.start(t0);
           osc.stop(t0 + dur + 0.02);
         } catch (_) {}
@@ -5641,20 +5651,21 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           return;
         }
         if (kind === 'tap') {
-          playTone(ctx, 540, 0, 0.045, 0.045, 'sine', 720);
+          playTone(ctx, 620, 0, 0.06, 0.42, 'sine', 860);
+          playTone(ctx, 1180, 0, 0.025, 0.22, 'triangle', 740);
         } else if (kind === 'action') {
-          playTone(ctx, 440, 0, 0.055, 0.06, 'triangle', 660);
-          playTone(ctx, 660, 0.045, 0.08, 0.05, 'sine', 880);
+          playTone(ctx, 480, 0, 0.065, 0.46, 'triangle', 720);
+          playTone(ctx, 720, 0.045, 0.095, 0.44, 'sine', 980);
         } else if (kind === 'success') {
-          playTone(ctx, 587.33, 0, 0.11, 0.065, 'sine');
-          playTone(ctx, 880, 0.09, 0.18, 0.075, 'sine');
+          playTone(ctx, 587.33, 0, 0.13, 0.45, 'sine');
+          playTone(ctx, 880, 0.09, 0.22, 0.50, 'sine');
         } else if (kind === 'error') {
-          playTone(ctx, 260, 0, 0.10, 0.07, 'triangle', 190);
-          playTone(ctx, 195, 0.09, 0.14, 0.06, 'triangle', 150);
+          playTone(ctx, 270, 0, 0.11, 0.48, 'triangle', 195);
+          playTone(ctx, 200, 0.09, 0.16, 0.44, 'triangle', 145);
         } else if (kind === 'update') {
-          playTone(ctx, 523.25, 0, 0.11, 0.075, 'sine');
-          playTone(ctx, 659.25, 0.10, 0.11, 0.08, 'sine');
-          playTone(ctx, 1046.5, 0.20, 0.24, 0.085, 'sine');
+          playTone(ctx, 523.25, 0, 0.14, 0.50, 'sine');
+          playTone(ctx, 659.25, 0.11, 0.14, 0.52, 'sine');
+          playTone(ctx, 1046.5, 0.22, 0.30, 0.55, 'sine');
         }
       }
       window.playUiSfx = playUiSfx;
