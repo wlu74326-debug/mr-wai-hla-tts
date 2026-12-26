@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.2.5';
+    const APP_VERSION = '6.2.7';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -726,7 +726,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.2.5</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.2.7</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -867,6 +867,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <button id="saveFreeProxyBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer shrink-0">သိမ်းမည်</button>
           </div>
           <div id="freeProxyStatus" class="text-[10px] text-slate-500 dark:text-slate-400">Server URL မထည့်ရသေးပါ (EN/TH အတွက် Device Free Voice အလိုအလျောက် သုံးနိုင်ပါသည်)</div>
+          <a href="https://huggingface.co/new-space" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 hover:opacity-95 shadow-sm transition-opacity">
+            <span>🚀 Free Edge-TTS Server သွားယူရန် (Hugging Face)</span>
+          </a>
         </div>
 
         <div id="freeVoiceCardsList" class="space-y-2"></div>
@@ -1100,6 +1103,19 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <span id="currentAudioMeta" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">အသံမထုတ်လုပ်ရသေးပါ</span>
           </div>
 
+                    <!-- CUSTOM AUDIO & SRT FILENAME INPUTS -->
+          <div id="customFilenameBar" class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 mb-1">
+            <label class="flex items-center gap-1.5 bg-slate-100 dark:bg-studio-panel border border-slate-300 dark:border-studio-border rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-emerald-500">
+              <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">အသံနာမည်</span>
+              <input id="customAudioNameInput" type="text" placeholder="ဥပမာ - my-story" class="flex-1 min-w-0 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none" />
+              <span id="customAudioExtLabel" class="text-[10px] font-mono font-en text-slate-500 dark:text-slate-400 shrink-0">.wav</span>
+            </label>
+            <label class="flex items-center gap-1.5 bg-slate-100 dark:bg-studio-panel border border-slate-300 dark:border-studio-border rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-indigo-500">
+              <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 shrink-0">SRT နာမည်</span>
+              <input id="customSrtNameInput" type="text" placeholder="ဥပမာ - my-story" class="flex-1 min-w-0 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none" />
+              <span class="text-[10px] font-mono font-en text-slate-500 dark:text-slate-400 shrink-0">.srt</span>
+            </label>
+          </div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <button id="downloadWavBtn" type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-all cursor-pointer">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -2158,14 +2174,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       });
     }
 
-    function getAvailableKeyOrder() {
+    function getAvailableKeyOrder(preferredOffset = 0) {
       refreshKeyCooldowns();
       const valid = getValidKeyIndices();
       if (valid.length === 0) return [];
+      if (typeof state.rrCursor !== 'number') state.rrCursor = 0;
+      const basePos = (state.rrCursor + preferredOffset) % valid.length;
       const rotated = [];
-      const startPos = Math.max(0, valid.indexOf(state.activeKeyIndex));
-      for (let i = 0; i < valid.length; i++) rotated.push(valid[(startPos + i) % valid.length]);
+      for (let i = 0; i < valid.length; i++) rotated.push(valid[(basePos + i) % valid.length]);
+      state.rrCursor = (state.rrCursor + 1) % valid.length;
       const fresh = rotated.filter(i => state.keyStatuses[i] !== 'limited' && state.keyStatuses[i] !== 'invalid');
+      fresh.sort((a, b) => ((state.keyUsage[a]?.reqs || 0) - (state.keyUsage[b]?.reqs || 0)));
       const fallback = rotated.filter(i => state.keyStatuses[i] === 'limited');
       return [...fresh, ...fallback];
     }
@@ -2525,8 +2544,8 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       return extractPcmAndRate(base64ToUint8Array(inline.data), inline.mimeType || inline.mime_type || '');
     }
 
-    async function callGeminiTtsWithRotation({ model, voiceId, text, stylePrompt, signal }) {
-      const keyOrder = getAvailableKeyOrder();
+    async function callGeminiTtsWithRotation({ model, voiceId, text, stylePrompt, signal, preferredOffset = 0 }) {
+      const keyOrder = getAvailableKeyOrder(preferredOffset);
       if (keyOrder.length === 0) { const err = new Error('Gemini API Key မထည့်ရသေးပါ။'); err.status = 401; throw err; }
       let lastErr = null;
       for (let attempt = 0; attempt < keyOrder.length; attempt++) {
@@ -2966,6 +2985,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       state.currentSrtCues = srtCues || [];
       state.currentSrtFilename = srtFilename || filename.replace(/\.wav$/i, '.srt');
       state.srtOffsetMs = 0;
+      if (typeof window.syncCustomFilenameInputs === 'function') window.syncCustomFilenameInputs();
 
       dom.mainAudio.src = url;
       dom.mainAudio.playbackRate = parseFloat(dom.playbackRateSelect.value) || 1;
@@ -3351,13 +3371,31 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         let alignLabel = '0-API Local';
         const gKey = (state.groqApiKey || (dom.groqKeyInput ? dom.groqKeyInput.value : '') || '').trim();
         if (gKey) {
-          try {
-            dom.extAudioInfoBadge.textContent = 'Groq Whisper ဖြင့် အသံအချိန်ပိုင်း တိကျစွာ တိုင်းတာနေပါသည်...';
-            srtCues = await alignScriptWithGroqTimestamps(file, text, state.srtMaxChars, gKey);
-            alignLabel = 'Groq Timestamp + Original Script';
-          } catch (gErr) {
-            console.warn('Groq timestamp fallback to local:', gErr);
-            showToast(`Groq Error (${gErr.message}) — 0-API Local စနစ်ဖြင့် အလိုအလျောက် ပြောင်းထုတ်ပေးနေပါသည်`, 'warning');
+          const groqKeys = gKey.split(/[\s,;]+/).map(k => k.trim()).filter(Boolean);
+          if (groqKeys.length > 0) {
+            if (typeof state.groqRrCursor !== 'number') state.groqRrCursor = 0;
+            const startG = state.groqRrCursor % groqKeys.length;
+            state.groqRrCursor = (state.groqRrCursor + 1) % groqKeys.length;
+            let lastGroqErr = null;
+            for (let gkIdx = 0; gkIdx < groqKeys.length; gkIdx++) {
+              const slot = (startG + gkIdx) % groqKeys.length;
+              const curGKey = groqKeys[slot];
+              try {
+                dom.extAudioInfoBadge.textContent = groqKeys.length > 1
+                  ? `Groq Key #${slot + 1}/${groqKeys.length} ဖြင့် အသံအချိန်ပိုင်း တိုင်းတာနေပါသည်...`
+                  : 'Groq Whisper ဖြင့် အသံအချိန်ပိုင်း တိကျစွာ တိုင်းတာနေပါသည်...';
+                srtCues = await alignScriptWithGroqTimestamps(file, text, state.srtMaxChars, curGKey);
+                alignLabel = `Groq Key #${slot + 1} + Original Script`;
+                lastGroqErr = null;
+                break;
+              } catch (gErr) {
+                lastGroqErr = gErr;
+                console.warn(`Groq Key #${slot + 1} failed, trying next:`, gErr);
+              }
+            }
+            if (lastGroqErr && (!srtCues || srtCues.length === 0)) {
+              showToast(`Groq Error (${lastGroqErr.message}) — 0-API Local စနစ်ဖြင့် အလိုအလျောက် ပြောင်းထုတ်ပေးနေပါသည်`, 'warning');
+            }
           }
         }
         if (!srtCues || srtCues.length === 0) {
@@ -3443,28 +3481,68 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       let lastKeyUsed = 1;
 
       try {
-        for (let i = 0; i < chunks.length; i++) {
-          dom.genProgressLabel.textContent = chunks.length > 1
-            ? `အပိုင်း ${i + 1} / ${chunks.length} ကို ${state.model} ဖြင့် ထုတ်လုပ်နေသည်...`
-            : `${voice.id} (${voice.myName}) ဖြင့် အသံထုတ်လုပ်နေသည်...`;
+        const validCount = Math.max(1, getValidKeyIndices().length);
+        const concurrency = Math.min(chunks.length, validCount, 4);
+        const resultsArr = new Array(chunks.length);
+        let doneCount = 0;
 
-          const pctStart = Math.round(((i + 0.2) / chunks.length) * 88);
-          dom.genProgressFill.style.width = `${Math.max(12, pctStart)}%`;
-          dom.genProgressPct.textContent = `${Math.max(12, pctStart)}%`;
+        if (chunks.length > 1 && validCount > 1) {
+          dom.genProgressLabel.textContent = `Key ${validCount} ချောင်းကို တပြိုင်နက် မျှသုံးပြီး အပိုင်း ${chunks.length} ပိုင်း ထုတ်လုပ်နေသည်...`;
+          dom.genProgressFill.style.width = '18%';
+          dom.genProgressPct.textContent = '18%';
+          let nextIdx = 0;
+          async function worker(workerId) {
+            while (nextIdx < chunks.length) {
+              const myIdx = nextIdx++;
+              const res = await callGeminiTtsWithRotation({
+                model: state.model,
+                voiceId: voice.id,
+                text: chunks[myIdx],
+                stylePrompt,
+                signal: state.abortController.signal,
+                preferredOffset: workerId
+              });
+              resultsArr[myIdx] = { text: chunks[myIdx], pcm: res.pcm, sampleRate: res.sampleRate };
+              finalRate = res.sampleRate;
+              lastKeyUsed = res.usedKeySlot;
+              doneCount++;
+              const pctDone = Math.round((doneCount / chunks.length) * 92);
+              dom.genProgressFill.style.width = `${pctDone}%`;
+              dom.genProgressPct.textContent = `${pctDone}%`;
+              dom.genProgressLabel.textContent = `ပြီးစီးမှု ${doneCount} / ${chunks.length} ပိုင်း (Shared Key Pool · Parallel)`;
+            }
+          }
+          await Promise.all(Array.from({ length: concurrency }, (_, w) => worker(w)));
+          for (let i = 0; i < resultsArr.length; i++) chunkRecords.push(resultsArr[i]);
+        } else {
+          for (let i = 0; i < chunks.length; i++) {
+            dom.genProgressLabel.textContent = chunks.length > 1
+              ? `အပိုင်း ${i + 1} / ${chunks.length} ကို ${state.model} ဖြင့် ထုတ်လုပ်နေသည်...`
+              : `${voice.id} (${voice.myName}) ဖြင့် အသံထုတ်လုပ်နေသည်...`;
 
-          const res = await callGeminiTtsWithRotation({
-            model: state.model, voiceId: voice.id, text: chunks[i], stylePrompt, signal: state.abortController.signal
-          });
-          chunkRecords.push({ text: chunks[i], pcm: res.pcm, sampleRate: res.sampleRate });
-          finalRate = res.sampleRate;
-          lastKeyUsed = res.usedKeySlot;
+            const pctStart = Math.round(((i + 0.2) / chunks.length) * 88);
+            dom.genProgressFill.style.width = `${Math.max(12, pctStart)}%`;
+            dom.genProgressPct.textContent = `${Math.max(12, pctStart)}%`;
 
-          const pctDone = Math.round(((i + 1) / chunks.length) * 92);
-          dom.genProgressFill.style.width = `${pctDone}%`;
-          dom.genProgressPct.textContent = `${pctDone}%`;
-          if (i < chunks.length - 1) {
-            dom.genProgressLabel.textContent = `Server မကျပ်အောင် ၁.၅ စက္ကန့် စောင့်ဆိုင်းနေသည် (အပိုင်း ${i + 2}/${chunks.length})...`;
-            await new Promise(r => setTimeout(r, 1500));
+            const res = await callGeminiTtsWithRotation({
+              model: state.model,
+              voiceId: voice.id,
+              text: chunks[i],
+              stylePrompt,
+              signal: state.abortController.signal,
+              preferredOffset: i
+            });
+            chunkRecords.push({ text: chunks[i], pcm: res.pcm, sampleRate: res.sampleRate });
+            finalRate = res.sampleRate;
+            lastKeyUsed = res.usedKeySlot;
+
+            const pctDone = Math.round(((i + 1) / chunks.length) * 92);
+            dom.genProgressFill.style.width = `${pctDone}%`;
+            dom.genProgressPct.textContent = `${pctDone}%`;
+            if (i < chunks.length - 1) {
+              dom.genProgressLabel.textContent = `Server မကျပ်အောင် ခေတ္တစောင့်နေသည် (အပိုင်း ${i + 2}/${chunks.length})...`;
+              await new Promise(r => setTimeout(r, 800));
+            }
           }
         }
 
@@ -3485,7 +3563,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const metaText = `${voice.id} (${voice.myName}) · Key #${lastKeyUsed}`;
 
         loadAudioIntoPlayer(wavBlob, blobUrl, metaText, filename, srtCues, srtFilename, audioDurStr, genTimeStr);
-        if (typeof window.recordUserGeneration === 'function') window.recordUserGeneration((rawText || '').length);
+        if (typeof window.recordUserGeneration === 'function') window.recordUserGeneration((text || '').length);
 
         // Save to 24-Hour Auto-Expiring IndexedDB Vault
         const createdAt = Date.now();
@@ -4070,7 +4148,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.2.5 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.2.7 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4276,7 +4354,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.2.5</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.2.7</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4463,7 +4541,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.2.5` : 'မစ္စတာ Wai Hla · v6.2.5';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.2.7` : 'မစ္စတာ Wai Hla · v6.2.7';
         }
         if (dayEl) {
           if (isOwner) {
@@ -4691,6 +4769,60 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           if (extSrtModal && !extSrtModal.classList.contains('hidden')) closeExtSrtModal();
           if (contactModal && !contactModal.classList.contains('hidden')) closeContactModal();
         }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const audioInp = document.getElementById('customAudioNameInput');
+      const audioExt = document.getElementById('customAudioExtLabel');
+      const srtInp = document.getElementById('customSrtNameInput');
+      let srtManuallyEdited = false;
+
+      function sanitizeBaseName(raw, fallback) {
+        const cleaned = String(raw || '')
+          .replace(/[<>:"/\\|?*\x00-\x1F]/g, '')
+          .trim()
+          .replace(/\.(wav|mp3|m4a|ogg|flac|webm|srt)$/i, '')
+          .trim();
+        return cleaned || fallback || 'mr-wai-hla';
+      }
+
+      function getExtFromFilename(fname) {
+        const m = String(fname || '').match(/\.(wav|mp3|m4a|ogg|flac|webm)$/i);
+        return m ? '.' + m[1].toLowerCase() : '.wav';
+      }
+
+      window.syncCustomFilenameInputs = function () {
+        if (typeof state === 'undefined' || !state) return;
+        const ext = getExtFromFilename(state.currentFilename);
+        if (audioExt) audioExt.textContent = ext;
+        if (audioInp) {
+          audioInp.value = String(state.currentFilename || 'mr-wai-hla.wav').replace(/\.(wav|mp3|m4a|ogg|flac|webm)$/i, '');
+        }
+        if (srtInp) {
+          srtInp.value = String(state.currentSrtFilename || 'mr-wai-hla.srt').replace(/\.srt$/i, '');
+        }
+        srtManuallyEdited = false;
+      };
+
+      audioInp?.addEventListener('input', () => {
+        if (typeof state === 'undefined' || !state) return;
+        const ext = (audioExt?.textContent || '.wav').trim() || '.wav';
+        const base = sanitizeBaseName(audioInp.value, 'mr-wai-hla');
+        state.currentFilename = base + ext;
+        if (!srtManuallyEdited && srtInp) {
+          srtInp.value = audioInp.value;
+          state.currentSrtFilename = base + '.srt';
+        }
+      });
+
+      srtInp?.addEventListener('input', () => {
+        if (typeof state === 'undefined' || !state) return;
+        srtManuallyEdited = true;
+        const base = sanitizeBaseName(srtInp.value, 'mr-wai-hla');
+        state.currentSrtFilename = base + '.srt';
       });
     })();
   </script>

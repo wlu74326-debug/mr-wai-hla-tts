@@ -1,4 +1,4 @@
 {
-  "version": "6.2.5",
-  "notes": "Embedded offline audio previews for all 8 voices in the Free Voices tab (instant play, no server URL required)."
+  "version": "6.2.7",
+  "notes": "Added custom filename inputs for Audio (.wav/.mp3) and Subtitle (.srt) files inside the Studio Player."
 }
