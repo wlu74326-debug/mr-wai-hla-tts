@@ -1,4 +1,4 @@
 {
-  "version": "6.2.3",
-  "notes": "Manual opt-in update alert banner (no silent auto-updates)."
+  "version": "6.2.5",
+  "notes": "Embedded offline audio previews for all 8 voices in the Free Voices tab (instant play, no server URL required)."
 }
