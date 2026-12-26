@@ -1,4 +1,4 @@
 {
-  "version": "6.1.1",
-  "notes": "All 30 Burmese Gemini AI voice previews embedded directly inside index.html (single file, works offline & in preview)."
+  "version": "6.2.0",
+  "notes": "30 unique genre-matched Burmese voice preview scripts + enhanced Owner remote revoke/unrevoke controls."
 }
