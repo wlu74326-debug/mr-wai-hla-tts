@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.2.1';
+    const APP_VERSION = '6.2.3';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -365,6 +365,20 @@
       if (sb) sb.textContent = totalBytes > 1024 * 1024 ? `${(totalBytes / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(totalBytes / 1024))} KB`;
     }
 
+    function showUpdateBanner(remoteVersion, notes) {
+      if (window.__dismissedUpdateVersion && remoteVersion && window.__dismissedUpdateVersion === remoteVersion) return;
+      const b = document.getElementById('updateBanner');
+      const t = document.getElementById('updateBannerText');
+      if (remoteVersion) window.__pendingUpdateVersion = remoteVersion;
+      if (t) {
+        const verPart = remoteVersion ? ` (v${remoteVersion})` : '';
+        const notePart = notes ? ` — ${notes}` : '';
+        t.textContent = `Update အသစ်${verPart} ရရှိနေပါပြီ!${notePart}`;
+      }
+      if (b) b.classList.remove('hidden');
+    }
+    window.showUpdateBanner = showUpdateBanner;
+
     async function checkRemoteVersion() {
       try {
         if (!/^https?:/i.test(location.protocol)) return;
@@ -372,10 +386,7 @@
         if (!r.ok) return;
         const d = await r.json();
         if (d.version && d.version !== APP_VERSION) {
-          const b = document.getElementById('updateBanner');
-          const t = document.getElementById('updateBannerText');
-          if (t) t.textContent = `Update အသစ် (v${d.version}) ရရှိနေပါပြီ!`;
-          if (b) b.classList.remove('hidden');
+          showUpdateBanner(d.version, d.notes || '');
         }
       } catch (e) {}
     }
@@ -495,9 +506,39 @@
         showToast(currentlyPhone ? 'Laptop UI မုဒ်သို့ ပြောင်းလိုက်ပါပြီ။' : 'Phone UI မုဒ်သို့ ပြောင်းလိုက်ပါပြီ။', 'info');
       });
 
-      // Update banner
-      document.getElementById('applyUpdateBtn')?.addEventListener('click', () => location.reload());
-      document.getElementById('dismissUpdateBtn')?.addEventListener('click', () => document.getElementById('updateBanner')?.classList.add('hidden'));
+      // Update banner (STRICT manual opt-in: never auto-reloads or auto-updates)
+      document.getElementById('applyUpdateBtn')?.addEventListener('click', async () => {
+        const btn = document.getElementById('applyUpdateBtn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Update တင်နေပါသည်...';
+        }
+        window.__userApprovedUpdate = true;
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) {
+              try { await reg.update(); } catch (_) {}
+              if (reg.waiting) {
+                reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                setTimeout(() => {
+                  if (window.__userApprovedUpdate) location.reload();
+                }, 1200);
+                return;
+              }
+            }
+          }
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+        } catch (_) {}
+        location.reload();
+      });
+      document.getElementById('dismissUpdateBtn')?.addEventListener('click', () => {
+        window.__dismissedUpdateVersion = window.__pendingUpdateVersion || '__sw__';
+        document.getElementById('updateBanner')?.classList.add('hidden');
+      });
 
       // Profile Modal
       const pModal = document.getElementById('profileModal');
@@ -620,7 +661,7 @@
         if (!btn) return;
         const nav = btn.dataset.nav;
         if (nav === 'voice') window.scrollTo({ top: 0, behavior: 'smooth' });
-        else if (nav === 'srt') document.getElementById('extSrtCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else if (nav === 'srt') { if (typeof window.openExtSrtModal === 'function') window.openExtSrtModal(); }
         else if (nav === 'keys') openApiKeyModal();
         else if (nav === 'vault') dom.toggleHistoryBtn?.click();
         else if (nav === 'settings') { if (authState.isOwner) openOwner(); else openProfile(); }
@@ -674,18 +715,18 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
   <!-- TOP NAVIGATION BAR -->
   <div class="h-1 w-full rainbow-bar shrink-0"></div>
-  <div id="updateBanner" class="hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs px-3 py-2 flex items-center justify-center gap-3 flex-wrap"><span id="updateBannerText">Update အသစ် ရရှိနေပါပြီ!</span><button id="applyUpdateBtn" type="button" class="px-2.5 py-0.5 rounded-lg bg-white text-indigo-700 font-bold text-[11px] cursor-pointer">အခု Update လုပ်မည်</button><button id="dismissUpdateBtn" type="button" class="text-white/80 hover:text-white cursor-pointer text-[11px]">နောက်မှ</button></div>
+  <div id="updateBanner" class="hidden sticky top-0 z-40 shadow-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs px-3 py-2.5 flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap"><span class="inline-flex items-center gap-1.5 font-semibold"><span>🔔</span><span id="updateBannerText">Update အသစ် ရရှိနေပါပြီ!</span></span><button id="applyUpdateBtn" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-[11px] shadow-sm cursor-pointer transition-colors">Update တင်မည်</button><button id="dismissUpdateBtn" type="button" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-medium cursor-pointer transition-colors">နောက်မှ</button></div>
   <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-studio-border/80 bg-white/85 dark:bg-studio-bg/85 backdrop-blur-md">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+        <button id="brandLogoContactBtn" type="button" title="ဆက်သွယ်ရန် (Telegram @waihla42)" aria-label="ဆက်သွယ်ရန် (Telegram @waihla42)" class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0 cursor-pointer hover:scale-105 active:scale-95 transition-transform ring-1 ring-white/20 hover:ring-cyan-300/60">
           <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
-        </div>
+        </button>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.2.1</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.2.3</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -904,42 +945,6 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         </div>
       </div>
 
-      <!-- EXTERNAL AUDIO (UP TO 10 MIN) -> 0-API ACCURATE SRT GENERATOR -->
-      <div id="extSrtCard" class="bg-white dark:bg-studio-card border-2 border-cyan-500/60 dark:border-cyan-400/50 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-cyan-500/10 space-y-2.5 transition-all">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <i data-lucide="file-audio" class="w-4 h-4 text-cyan-500 shrink-0"></i>
-            <h2 class="text-sm font-bold truncate">ပြင်ပအသံဖိုင် → တိကျသော SRT (0 API · ၁၀ မိနစ်အထိ)</h2>
-          </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
-            API Key မလို · AI Studio အသံတွဲသုံးရန်
-          </span>
-        </div>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          Google AI Studio (သို့) ပြင်ပမှ ထုတ်ထားသော <code class="font-en">.wav / .mp3 / .m4a / .ogg</code> အသံဖိုင် (<strong>၁၀ မိနစ်အထိ</strong>) ကို ရွေးပါ။ အပေါ်က စာသားအတိုင်း အသံရပ်ချိန်များကို ဖုန်းထဲတွင်ပင် အလိုအလျောက် တိုင်းတာပြီး ဗီဒီယိုထဲ တန်းထည့်နိုင်သည့် <strong>မစုပြုံသော .srt</strong> ဖိုင် ထုတ်ပေးပါမည်။
-        </p>
-        <div class="flex items-center gap-2 flex-wrap">
-          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm cursor-pointer transition-all">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span id="extAudioPickLabel">ပြင်ပအသံဖိုင် ရွေးရန်</span>
-            <input id="externalAudioInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.webm" class="hidden" />
-          </label>
-          <button id="generateExtSrtBtn" type="button" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-all cursor-pointer">
-            <i data-lucide="subtitles" class="w-3.5 h-3.5"></i>
-            <span>အသံဖိုင်နှင့် ကိုက်ညီသော SRT ထုတ်မည်</span>
-          </button>
-          <span id="extAudioInfoBadge" class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">အသံဖိုင် မရွေးရသေးပါ</span>
-        </div>
-
-        <!-- Optional Groq Timestamp-Only Aligner (uses Whisper ONLY for exact timing, keeps 100% original Burmese script!) -->
-        <div class="pt-2 border-t border-cyan-500/20 flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 text-[11px] text-cyan-700 dark:text-cyan-300">
-            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-            <span>Groq Key (Optional) ကို <strong>Keys / ဆက်တင်</strong> ထဲမှာ Gemini Key နဲ့အတူ တစ်နေရာတည်း ထည့်နိုင်ပါပြီ။</span>
-          </div>
-          <button id="jumpToGroqKeyBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-600/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/35 hover:bg-cyan-600/30 cursor-pointer shrink-0">Keys ဖွင့်ရန်</button>
-        </div>
-      </div>
 
 
       <!-- SCRIPT EDITOR (UP TO 10,000 CHARACTERS, 1,500 CHARS/CHUNK) -->
@@ -1402,7 +1407,44 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
         if (isHttp && 'serviceWorker' in navigator) {
           window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
+              // If an updated Service Worker is already waiting, alert user (do NOT auto-activate)
+              if (reg.waiting && navigator.serviceWorker.controller) {
+                if (typeof window.showUpdateBanner === 'function') window.showUpdateBanner(window.__pendingUpdateVersion || '', '');
+              }
+              reg.addEventListener('updatefound', () => {
+                const newWorker = reg.installing;
+                if (!newWorker) return;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    if (typeof window.showUpdateBanner === 'function') {
+                      window.showUpdateBanner(window.__pendingUpdateVersion || '', '');
+                    }
+                    if (typeof checkRemoteVersion === 'function') checkRemoteVersion();
+                  }
+                });
+              });
+              // Periodically check for updates in background (alert only, never auto-update)
+              setInterval(() => {
+                reg.update().catch(() => {});
+                if (typeof checkRemoteVersion === 'function') checkRemoteVersion();
+              }, 120000);
+              document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                  reg.update().catch(() => {});
+                  if (typeof checkRemoteVersion === 'function') checkRemoteVersion();
+                }
+              });
+            }).catch(() => {});
+
+            // Reload ONLY after the user explicitly tapped "Update တင်မည်"
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (!refreshing && window.__userApprovedUpdate) {
+                refreshing = true;
+                location.reload();
+              }
+            });
           });
         } else if (!isHttp) {
           const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#g)"/><path d="M120 256h34m40-74v148m45-198v248m46-186v124m45-164v204m46-124v44m40-22h34" stroke="white" stroke-width="30" stroke-linecap="round" fill="none"/></svg>`;
@@ -3297,6 +3339,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const blobUrl = URL.createObjectURL(file);
 
         loadAudioIntoPlayer(file, blobUrl, `ပြင်ပအသံဖိုင် · ${file.name}`, file.name, srtCues, srtFilename, audioDurStr, genTimeStr);
+        if (typeof window.closeExtSrtModal === 'function') window.closeExtSrtModal();
 
         // Save to 24-Hour Vault
         const createdAt = Date.now();
@@ -3611,11 +3654,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       const jumpBtn = document.getElementById('jumpExtSrtBtn');
       if (jumpBtn) {
         jumpBtn.addEventListener('click', () => {
-          const card = document.getElementById('extSrtCard');
-          if (!card) return;
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          card.classList.add('ring-4', 'ring-cyan-400/50');
-          setTimeout(() => card.classList.remove('ring-4', 'ring-cyan-400/50'), 1400);
+          if (typeof window.openExtSrtModal === 'function') window.openExtSrtModal();
         });
       }
       dom.openInstallModalBtn.addEventListener('click', openInstallModal);
@@ -3999,7 +4038,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.0.0 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.2.3 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4124,6 +4163,111 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   </div>
 
   <!-- PHONE UI BOTTOM NAVIGATION BAR -->
+
+  <!-- DEDICATED EXTERNAL VOICE -> SUBTITLE (SRT) MODAL -->
+  <div id="extSrtModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="h-1 w-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-500"></div>
+      <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white shrink-0 shadow-md shadow-cyan-500/20">
+            <i data-lucide="file-audio" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold truncate">ပြင်ပအသံ → SRT ပြောင်းစက်</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">အသံဖိုင် သီးသန့် Subtitle (.srt) ထုတ်ရန် · ၁၀ မိနစ်အထိ</p>
+          </div>
+        </div>
+        <button id="closeExtSrtModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 custom-scroll">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="extSrtScriptInput" class="text-xs font-bold text-slate-700 dark:text-slate-200">SRT ထုတ်မည့် စာသား (Script)</label>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400">ပင်မစာသားနှင့် အလိုအလျောက် ချိတ်ဆက်ထားသည်</span>
+          </div>
+          <textarea id="extSrtScriptInput" rows="4" placeholder="အသံဖိုင်ထဲက စာသားအတိုင်း ဤနေရာတွင် ကူးထည့်ပါ (သို့) ပင်မစာမျက်နှာတွင် ထည့်ထားသော စာသားကို အလိုအလျောက် ဆွဲယူပါမည်..." class="w-full rounded-xl bg-slate-50 dark:bg-studio-panel/80 border border-slate-300 dark:border-studio-border p-3 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-cyan-500 resize-y"></textarea>
+        </div>
+<!-- EXTERNAL AUDIO (UP TO 10 MIN) -> 0-API ACCURATE SRT GENERATOR -->
+      <div id="extSrtCard" class="bg-white dark:bg-studio-card border-2 border-cyan-500/60 dark:border-cyan-400/50 rounded-2xl p-3.5 sm:p-4 shadow-md shadow-cyan-500/10 space-y-2.5 transition-all">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="file-audio" class="w-4 h-4 text-cyan-500 shrink-0"></i>
+            <h2 class="text-sm font-bold truncate">ပြင်ပအသံဖိုင် → တိကျသော SRT (0 API · ၁၀ မိနစ်အထိ)</h2>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+            API Key မလို · AI Studio အသံတွဲသုံးရန်
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          Google AI Studio (သို့) ပြင်ပမှ ထုတ်ထားသော <code class="font-en">.wav / .mp3 / .m4a / .ogg</code> အသံဖိုင် (<strong>၁၀ မိနစ်အထိ</strong>) ကို ရွေးပါ။ အထက်ပါ စာသားအတိုင်း အသံရပ်ချိန်များကို ဖုန်းထဲတွင်ပင် အလိုအလျောက် တိုင်းတာပြီး ဗီဒီယိုထဲ တန်းထည့်နိုင်သည့် <strong>မစုပြုံသော .srt</strong> ဖိုင် ထုတ်ပေးပါမည်။
+        </p>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm cursor-pointer transition-all">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span id="extAudioPickLabel">ပြင်ပအသံဖိုင် ရွေးရန်</span>
+            <input id="externalAudioInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.webm" class="hidden" />
+          </label>
+          <button id="generateExtSrtBtn" type="button" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-all cursor-pointer">
+            <i data-lucide="subtitles" class="w-3.5 h-3.5"></i>
+            <span>အသံဖိုင်နှင့် ကိုက်ညီသော SRT ထုတ်မည်</span>
+          </button>
+          <span id="extAudioInfoBadge" class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">အသံဖိုင် မရွေးရသေးပါ</span>
+        </div>
+
+        <!-- Optional Groq Timestamp-Only Aligner (uses Whisper ONLY for exact timing, keeps 100% original Burmese script!) -->
+        <div class="pt-2 border-t border-cyan-500/20 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 text-[11px] text-cyan-700 dark:text-cyan-300">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            <span>Groq Key (Optional) ကို <strong>Keys / ဆက်တင်</strong> ထဲမှာ Gemini Key နဲ့အတူ တစ်နေရာတည်း ထည့်နိုင်ပါပြီ။</span>
+          </div>
+          <button id="jumpToGroqKeyBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-600/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/35 hover:bg-cyan-600/30 cursor-pointer shrink-0">Keys ဖွင့်ရန်</button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELEGRAM CONTACT MODAL (OPENED BY BRAND LOGO) -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden">
+      <div class="h-1 w-full rainbow-bar"></div>
+      <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl gemini-gradient flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+            <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold gemini-text-gradient">မစ္စတာ Wai Hla</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">ဆက်သွယ်ရန် အချက်အလက် · v6.2.3</p>
+          </div>
+        </div>
+        <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Login Key ရယူရန်၊ App နှင့်ပတ်သက်၍ အကူအညီလိုအပ်ပါက သို့မဟုတ် အကြံပြုလိုပါက အောက်ပါ Telegram အကောင့်သို့ တိုက်ရိုက် ဆက်သွယ်နိုင်ပါသည်။
+        </p>
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Telegram Account</div>
+            <div class="text-sm font-bold font-en text-cyan-600 dark:text-cyan-300">@waihla42</div>
+          </div>
+          <button id="copyTelegramBtn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 cursor-pointer transition-colors">
+            Copy
+          </button>
+        </div>
+        <a href="https://t.me/waihla42" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-500 shadow-md hover:opacity-95 transition-opacity">
+          <span>✈️ Telegram မှ ဆက်သွယ်ရန် (@waihla42)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <nav id="mobileBottomNav" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-studio-card/95 backdrop-blur-md border-t border-slate-200 dark:border-studio-border px-2 py-1.5 items-center justify-around">
     <button type="button" data-nav="voice" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold text-indigo-600 dark:text-indigo-400 cursor-pointer">
       <span>🎙</span><span>အသံ</span>
@@ -4142,5 +4286,92 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     </button>
   </nav>
 
+
+  <script>
+    (function () {
+      const extSrtModal = document.getElementById('extSrtModal');
+      const closeExtSrtModalBtn = document.getElementById('closeExtSrtModalBtn');
+      const extSrtScriptInput = document.getElementById('extSrtScriptInput');
+      const mainScriptInput = document.getElementById('scriptInput');
+      const jumpToGroqKeyBtn = document.getElementById('jumpToGroqKeyBtn');
+
+      const contactModal = document.getElementById('contactModal');
+      const brandLogoContactBtn = document.getElementById('brandLogoContactBtn');
+      const closeContactModalBtn = document.getElementById('closeContactModalBtn');
+      const copyTelegramBtn = document.getElementById('copyTelegramBtn');
+
+      function openExtSrtModal() {
+        if (!extSrtModal) return;
+        if (extSrtScriptInput && mainScriptInput) {
+          extSrtScriptInput.value = mainScriptInput.value;
+        }
+        extSrtModal.classList.remove('hidden');
+        extSrtModal.classList.add('flex');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+
+      function closeExtSrtModal() {
+        if (!extSrtModal) return;
+        extSrtModal.classList.add('hidden');
+        extSrtModal.classList.remove('flex');
+      }
+
+      window.openExtSrtModal = openExtSrtModal;
+      window.closeExtSrtModal = closeExtSrtModal;
+
+      if (extSrtScriptInput && mainScriptInput) {
+        extSrtScriptInput.addEventListener('input', () => {
+          mainScriptInput.value = extSrtScriptInput.value;
+          mainScriptInput.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }
+      closeExtSrtModalBtn?.addEventListener('click', closeExtSrtModal);
+      extSrtModal?.addEventListener('click', (e) => { if (e.target === extSrtModal) closeExtSrtModal(); });
+
+      jumpToGroqKeyBtn?.addEventListener('click', () => {
+        closeExtSrtModal();
+        const apiBtn = document.getElementById('openApiKeyBtn');
+        if (apiBtn) apiBtn.click();
+        setTimeout(() => {
+          const g = document.getElementById('groqKeyInput');
+          if (g) { g.scrollIntoView({ behavior: 'smooth', block: 'center' }); g.focus(); }
+        }, 120);
+      });
+
+      function openContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+
+      function closeContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+      }
+
+      brandLogoContactBtn?.addEventListener('click', openContactModal);
+      closeContactModalBtn?.addEventListener('click', closeContactModal);
+      contactModal?.addEventListener('click', (e) => { if (e.target === contactModal) closeContactModal(); });
+
+      copyTelegramBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('@waihla42');
+          copyTelegramBtn.textContent = 'Copied!';
+          setTimeout(() => { copyTelegramBtn.textContent = 'Copy'; }, 1500);
+        } catch (_) {
+          copyTelegramBtn.textContent = '@waihla42';
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (extSrtModal && !extSrtModal.classList.contains('hidden')) closeExtSrtModal();
+          if (contactModal && !contactModal.classList.contains('hidden')) closeContactModal();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

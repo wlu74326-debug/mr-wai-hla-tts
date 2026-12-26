@@ -1,4 +1,4 @@
 {
-  "version": "6.2.1",
-  "notes": "Removed voice preview toast popups for a clean, uninterrupted listening experience."
+  "version": "6.2.3",
+  "notes": "Manual opt-in update alert banner (no silent auto-updates)."
 }
