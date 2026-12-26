@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.3.5';
+    const APP_VERSION = '6.3.8';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -728,7 +728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.5</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.8</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -2265,17 +2265,15 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       });
     }
 
-    function getAvailableKeyOrder(preferredOffset = 0) {
+    function getAvailableKeyOrder() {
+      // Strict sequential single-key mode: keep using active key until exhausted or failed, then auto-switch
       refreshKeyCooldowns();
       const valid = getValidKeyIndices();
       if (valid.length === 0) return [];
-      if (typeof state.rrCursor !== 'number') state.rrCursor = 0;
-      const basePos = (state.rrCursor + preferredOffset) % valid.length;
+      const activePos = Math.max(0, valid.indexOf(state.activeKeyIndex));
       const rotated = [];
-      for (let i = 0; i < valid.length; i++) rotated.push(valid[(basePos + i) % valid.length]);
-      state.rrCursor = (state.rrCursor + 1) % valid.length;
+      for (let i = 0; i < valid.length; i++) rotated.push(valid[(activePos + i) % valid.length]);
       const fresh = rotated.filter(i => state.keyStatuses[i] !== 'limited' && state.keyStatuses[i] !== 'invalid');
-      fresh.sort((a, b) => ((state.keyUsage[a]?.reqs || 0) - (state.keyUsage[b]?.reqs || 0)));
       const fallback = rotated.filter(i => state.keyStatuses[i] === 'limited');
       return [...fresh, ...fallback];
     }
@@ -2426,27 +2424,58 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       return { blob: new Blob([buffer], { type: 'audio/wav' }), durationSec: totalSeconds };
     }
 
-    function segmentTextForSrt(rawText, maxChars = 48) {
-      const normalized = String(rawText || '').replace(/<(short pause|long pause|pause|sigh|sighs|breath|heavy breath|exhales|pant)>/gi, ' [PAUSE] ').replace(/<[a-zA-Z][a-zA-Z0-9 _-]{0,30}>/g, ' ').replace(/\r\n/g, '\n').trim();
-      const rawSentences = normalized.split(/(?<=[။.?!])|\n+/).map(s => s.trim()).filter(Boolean);
+    function getLanguageAwareSrtLimit(requestedMax, langCode) {
+      const lc = String(langCode || (typeof state !== 'undefined' && state.language) || 'my-MM').toLowerCase();
+      const base = Math.max(16, Math.min(54, Number(requestedMax) || 36));
+      if (lc.startsWith('zh') || lc.startsWith('ja')) return Math.min(base, 18); // CJK: compact, never crowded
+      if (lc.startsWith('ko')) return Math.min(base, 22);
+      if (lc.startsWith('th')) return Math.min(base, 30);
+      if (lc.startsWith('hi')) return Math.min(base, 34);
+      if (lc.startsWith('my')) return Math.min(base, 38);
+      return Math.min(base, 40); // EN / VI / ID / MS: crisp short-form captions
+    }
+
+    function isCombiningMarkAt(ch) {
+      if (!ch) return false;
+      return /[\u102B-\u103F\u1056-\u1059\u1062-\u1064\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u093E-\u094D\u0901-\u0903]/.test(ch);
+    }
+
+    function segmentTextForSrt(rawText, maxChars = 36) {
+      const effectiveMax = getLanguageAwareSrtLimit(maxChars);
+      const normalized = String(rawText || '')
+        .replace(/<(short pause|long pause|pause|sigh|sighs|breath|heavy breath|exhales|pant)>/gi, ' [PAUSE] ')
+        .replace(/<[a-zA-Z][a-zA-Z0-9 _-]{0,30}>/g, ' ')
+        .replace(/\r\n/g, '\n')
+        .trim();
+      // Split sentences across ALL supported languages (Burmese, Latin, CJK, Hindi, Arabic)
+      const rawSentences = normalized.split(/(?<=[။.?!。！？।])|\n+/).map(s => s.trim()).filter(Boolean);
       const phrases = [];
       for (const sent of rawSentences) {
         const subParts = sent.split('[PAUSE]').map(s => s.trim()).filter(Boolean);
         for (let pIdx = 0; pIdx < subParts.length; pIdx++) {
           let part = subParts[pIdx].replace(/\s+/g, ' ').trim();
           if (!part) continue;
-          while (part.length > maxChars) {
-            const win = part.slice(0, maxChars);
-            let cut = Math.max(win.lastIndexOf('၊'), win.lastIndexOf(','), win.lastIndexOf(' '));
-            if (cut < Math.floor(maxChars * 0.4)) {
-              cut = maxChars;
-              while (cut > 15 && /[\u102B-\u103F\u1056-\u1059\u1062-\u1064]/.test(part[cut])) cut--;
-            } else cut += 1;
+          // Further break at major clause punctuation first so subtitles breathe naturally
+          while (part.length > effectiveMax) {
+            const win = part.slice(0, effectiveMax);
+            const punctCut = Math.max(
+              win.lastIndexOf('၊'), win.lastIndexOf('，'), win.lastIndexOf('、'),
+              win.lastIndexOf('；'), win.lastIndexOf(';'), win.lastIndexOf(':'),
+              win.lastIndexOf('：'), win.lastIndexOf(','), win.lastIndexOf('–'), win.lastIndexOf('—')
+            );
+            const spaceCut = win.lastIndexOf(' ');
+            let cut = -1;
+            if (punctCut >= Math.floor(effectiveMax * 0.35)) cut = punctCut + 1;
+            else if (spaceCut >= Math.floor(effectiveMax * 0.42)) cut = spaceCut;
+            else {
+              cut = effectiveMax;
+              while (cut > 8 && isCombiningMarkAt(part[cut])) cut--;
+            }
             const piece = part.slice(0, cut).trim();
             if (piece) phrases.push({ text: piece, pauseAfter: false });
             part = part.slice(cut).trim();
           }
-          if (part) phrases.push({ text: part, pauseAfter: pIdx < subParts.length - 1 || /[။.?!]$/.test(part) });
+          if (part) phrases.push({ text: part, pauseAfter: pIdx < subParts.length - 1 || /[။.?!。！？।]$/.test(part) });
         }
       }
       return phrases;
@@ -2525,23 +2554,31 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       const h = Math.floor(clamped / 3600000), m = Math.floor((clamped % 3600000) / 60000), s = Math.floor((clamped % 60000) / 1000), rem = clamped % 1000;
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(rem).padStart(3, '0')}`;
     }
-    function wrapSubtitleForVideo(rawText, lineLimit = 24) {
+    function wrapSubtitleForVideo(rawText, lineLimit = 22) {
       const text = String(rawText || '').replace(/\s+/g, ' ').trim();
-      if (!text || text.length <= lineLimit) return text;
+      const lc = String((typeof state !== 'undefined' && state.language) || 'my-MM').toLowerCase();
+      const effLimit = (lc.startsWith('zh') || lc.startsWith('ja')) ? Math.min(lineLimit, 11)
+        : lc.startsWith('ko') ? Math.min(lineLimit, 14)
+        : lc.startsWith('th') ? Math.min(lineLimit, 18)
+        : Math.min(lineLimit, 24);
+      if (!text || text.length <= effLimit) return text;
       const mid = Math.floor(text.length / 2);
       let best = -1;
-      for (let d = 0; d <= Math.min(12, mid - 4); d++) {
+      for (let d = 0; d <= Math.min(12, mid - 3); d++) {
         for (const pos of [mid - d, mid + d]) {
-          if (pos > 4 && pos < text.length - 4) {
+          if (pos > 3 && pos < text.length - 3) {
             const ch = text[pos];
-            if (ch === ' ' || ch === '၊' || ch === ',') { best = pos + (ch === ' ' ? 0 : 1); break; }
+            if (ch === ' ' || ch === '၊' || ch === ',' || ch === '，' || ch === '、' || ch === ';' || ch === '；') {
+              best = pos + (ch === ' ' ? 0 : 1);
+              break;
+            }
           }
         }
         if (best !== -1) break;
       }
       if (best === -1) {
         best = mid;
-        while (best > 6 && /[\u102B-\u103F\u1056-\u1059\u1062-\u1064]/.test(text[best])) best--;
+        while (best > 5 && isCombiningMarkAt(text[best])) best--;
       }
       const l1 = text.slice(0, best).trim();
       const l2 = text.slice(best).trim();
@@ -2628,7 +2665,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         if (stylePrompt) part.speechMetadata = { style: stylePrompt };
         payload = { contents: [{ role: 'user', parts: [part] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: voiceId } } } };
       } else {
-        const clean25Text = text.replace(/<(short pause|laugh|chuckle|sigh|gasp|breath)>/gi, ' ');
+        const clean25Text = String(text || '').replace(/<[a-zA-Z][a-zA-Z0-9 _-]{0,30}>/g, ' ').replace(/\s{2,}/g, ' ').trim();
         const finalText = stylePrompt ? `Read the following transcript aloud in this style (${stylePrompt}):\n\n${clean25Text}` : clean25Text;
         payload = { contents: [{ parts: [{ text: finalText }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceId } } } } };
       }
@@ -2681,9 +2718,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
                 const msg = String(eTry.message || '').toLowerCase();
                 const isOverloaded = eTry.status === 503 || eTry.status === 500 || eTry.status === 504 || msg.includes('high demand') || msg.includes('overloaded') || msg.includes('unavailable') || msg.includes('try again later');
                 if (isOverloaded) {
-                  if (retry === 0) {
+                  if (retry === 0 && attempt === 0) {
                     if (dom.genProgressLabel) dom.genProgressLabel.textContent = `${tryModel} ခေတ္တကျပ်နေလို့ ပြန်ကြိုးစားနေသည်...`;
-                    await new Promise(r => setTimeout(r, 2500));
+                    await new Promise(r => setTimeout(r, 1500));
                     continue;
                   }
                   if (mIdx < fallbackModels.length - 1) {
@@ -2721,6 +2758,14 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             state.keyStatuses[slotIdx] = 'invalid';
             updateApiStatusUi();
             if (attempt < keyOrder.length - 1) continue;
+          } else if (err.status === 503 || err.status === 500 || err.status === 504 || /high demand|overloaded|unavailable/i.test(String(err.message || ''))) {
+            err.message = `[Key #${slotIdx + 1} · HTTP ${err.status || 503}] ${err.message || 'Server busy'}`;
+            if (attempt < keyOrder.length - 1) {
+              if (dom.genProgressLabel) dom.genProgressLabel.textContent = `Key #${slotIdx + 1} ကျပ်နေ၍ Key #${keyOrder[attempt + 1] + 1} သို့ ပြောင်းစမ်းနေသည်...`;
+              await new Promise(r => setTimeout(r, 900));
+              continue;
+            }
+            throw err;
           } else throw err;
         }
       }
@@ -3592,7 +3637,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
       try {
         const validCount = Math.max(1, getValidKeyIndices().length);
-        const concurrency = Math.min(chunks.length, validCount, 4);
+        const concurrency = 1; // Strict single-key sequential execution (auto-failover only on error/quota)
         const resultsArr = new Array(chunks.length);
         let doneCount = 0;
 
@@ -4259,7 +4304,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.5 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.8 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4465,7 +4510,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.5</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.8</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4534,7 +4579,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.5</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.8</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4742,7 +4787,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.5` : 'မစ္စတာ Wai Hla · v6.3.5';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.8` : 'မစ္စတာ Wai Hla · v6.3.8';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -5576,7 +5621,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
   <script>
     // =========================================================================
-    // v6.3.5: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
+    // v6.3.8: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
     // =========================================================================
     (function initV634Enhancements() {
       const SFX_KEY = 'wh_ui_sfx_enabled';
@@ -5650,10 +5695,29 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           pendingUpdateChime = true;
           return;
         }
+        const pitchVar = 0.96 + Math.random() * 0.08;
         if (kind === 'tap') {
-          playTone(ctx, 620, 0, 0.06, 0.42, 'sine', 860);
-          playTone(ctx, 1180, 0, 0.025, 0.22, 'triangle', 740);
+          // Light crystalline pop-click (distinct from keyboard, airy & pleasing)
+          playTone(ctx, 520 * pitchVar, 0, 0.048, 0.34, 'triangle', 760 * pitchVar);
+          playTone(ctx, 1040 * pitchVar, 0, 0.028, 0.18, 'sine', 1240 * pitchVar);
+        } else if (kind === 'select') {
+          // Silky upward mini-chime (sibling of Generate sound) for Voice / Emotion / Style picks
+          playTone(ctx, 420 * pitchVar, 0, 0.052, 0.38, 'triangle', 600 * pitchVar);
+          playTone(ctx, 640 * pitchVar, 0.032, 0.072, 0.34, 'sine', 840 * pitchVar);
+        } else if (kind === 'nav') {
+          // Warm marimba-like double-pop for tabs, modals & bottom nav
+          playTone(ctx, 360, 0, 0.055, 0.40, 'sine', 490);
+          playTone(ctx, 540, 0.038, 0.068, 0.34, 'triangle', 660);
+        } else if (kind === 'toggle') {
+          // Snappy bright switch flick
+          playTone(ctx, 390, 0, 0.038, 0.36, 'triangle', 680);
+          playTone(ctx, 880, 0.028, 0.055, 0.28, 'sine', 1020);
+        } else if (kind === 'danger') {
+          // Tactile soft descending double-tap for Stop / Clear / Strip Tags
+          playTone(ctx, 460, 0, 0.052, 0.38, 'triangle', 310);
+          playTone(ctx, 320, 0.042, 0.065, 0.32, 'sine', 210);
         } else if (kind === 'action') {
+          // BELOVED Generate / Script Director / Save sound (kept 100% verbatim!)
           playTone(ctx, 480, 0, 0.065, 0.46, 'triangle', 720);
           playTone(ctx, 720, 0.045, 0.095, 0.44, 'sine', 980);
         } else if (kind === 'success') {
@@ -5682,6 +5746,14 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         if (id === 'sfxToggleBtn') return;
         if (id === 'generateBtn' || id === 'aiDirectScriptBtn' || id === 'saveApiKeysBtn' || id === 'updateNowBtn') {
           playUiSfx('action');
+        } else if (id === 'stopBtn' || id === 'clearScriptBtn' || id === 'stripTagsBtn' || /delete|clear|stop|remove|revoke/i.test(id)) {
+          playUiSfx('danger');
+        } else if (id === 'themeToggleBtn' || id === 'uiLayoutToggleBtn' || id === 'uiLangToggleBtn') {
+          playUiSfx('toggle');
+        } else if (btn.classList.contains('voice-card') || btn.classList.contains('emotion-pill') || btn.classList.contains('mode-card') || btn.classList.contains('vocal-tag-btn') || btn.tagName === 'SELECT') {
+          playUiSfx('select');
+        } else if (btn.closest('nav') || btn.closest('header') || /open|toggle|tab|jump/i.test(id)) {
+          playUiSfx('nav');
         } else {
           playUiSfx('tap');
         }
