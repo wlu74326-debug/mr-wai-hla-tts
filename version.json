@@ -1,4 +1,4 @@
 {
-  "version": "6.3.3",
-  "notes": "Fixed Script Director mobile button overflow, added separate Gemini Paid API Key (priority routing) + Buy/Billing link, quieter retries, and full User Guide modal in Profile."
+  "version": "6.3.4",
+  "notes": "Official Gemini 3.8 Tag ၃၀+၊ SRT Tag ရှင်းစနစ်၊ UI ခလုပ်သံ+Haptic+Update သတိပေးသံ၊ Auto-Save Draft၊ Tag ဖယ်ခလုပ်နှင့် Paid/Free Key Badge အသစ်"
 }

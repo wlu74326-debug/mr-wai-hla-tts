@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.3.3';
+    const APP_VERSION = '6.3.4';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -141,7 +141,7 @@
     async function fetchRemoteRevokedSet() {
       try {
         if (!/^https?:/i.test(location.protocol)) return authState.remoteRevokedSet;
-        const r = await fetch('./revoked.json?t=' + Date.now(), { cache: 'no-store' });
+        const _rc = new AbortController(); const _rt = setTimeout(() => _rc.abort(), 8000); const r = await fetch('./revoked.json?t=' + Date.now(), { cache: 'no-store', signal: _rc.signal }).finally(() => clearTimeout(_rt));
         if (!r.ok) return authState.remoteRevokedSet;
         const d = await r.json();
         const arr = Array.isArray(d.revoked) ? d.revoked : [];
@@ -375,14 +375,16 @@
         const notePart = notes ? ` — ${notes}` : '';
         t.textContent = `Update အသစ်${verPart} ရရှိနေပါပြီ!${notePart}`;
       }
+      const wasHidden = b && b.classList.contains('hidden');
       if (b) b.classList.remove('hidden');
+      if (wasHidden && typeof window.playUiSfx === 'function') window.playUiSfx('update');
     }
     window.showUpdateBanner = showUpdateBanner;
 
     async function checkRemoteVersion() {
       try {
         if (!/^https?:/i.test(location.protocol)) return;
-        const r = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+        const _vc = new AbortController(); const _vt = setTimeout(() => _vc.abort(), 8000); const r = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store', signal: _vc.signal }).finally(() => clearTimeout(_vt));
         if (!r.ok) return;
         const d = await r.json();
         if (d.version && d.version !== APP_VERSION) {
@@ -726,7 +728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.3</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.3.4</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -742,7 +744,6 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS (အဆင့်မြင့်ဆုံး)</option>
             <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS (မြန်ဆန်)</option>
             <option value="gemini-2.5-flash-preview-tts">Gemini 2.5 Flash TTS (Free/Paid)</option>
-            <option value="gemini-2.5-pro-preview-tts">Gemini 2.5 Pro TTS (Paid Tier)</option>
           </select>
           <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
@@ -787,6 +788,11 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <button id="openProfileBtn" type="button" title="Account & Owner Panel" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/35 hover:bg-violet-500/25 transition-all cursor-pointer">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
           <span id="headerRoleBadge">Account</span>
+        </button>
+
+        <!-- UI Click Sound Toggle -->
+        <button id="sfxToggleBtn" type="button" title="ခလုပ်နှိပ်သံ အဖွင့်/အပိတ်" class="p-2 rounded-xl bg-slate-100 dark:bg-studio-panel border border-slate-200 dark:border-studio-border hover:border-indigo-500/50 transition-all cursor-pointer text-xs leading-none">
+          <span id="sfxToggleIcon">🔊</span>
         </button>
 
         <!-- Theme Toggle -->
@@ -976,6 +982,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <button type="button" data-tag="<sigh>" class="vocal-tag-btn px-2 py-0.5 rounded-md text-[11px] bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 cursor-pointer">သက်ပြင်းချ</button>
           <button type="button" data-tag="<gasp>" class="vocal-tag-btn px-2 py-0.5 rounded-md text-[11px] bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 cursor-pointer">အံ့ဩ</button>
           <button type="button" data-tag="<breath>" class="vocal-tag-btn px-2 py-0.5 rounded-md text-[11px] bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 cursor-pointer">အသက်ရှူ</button>
+          <button type="button" data-tag="<long pause>" class="vocal-tag-btn px-2 py-0.5 rounded-md text-[11px] bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 cursor-pointer">ကြာကြာရပ်</button>
+          <button type="button" data-tag="<whispers>" class="vocal-tag-btn px-2 py-0.5 rounded-md text-[11px] bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 cursor-pointer">တိုးတိုးလေး</button>
+          <button type="button" data-tag="<sob>" class="vocal-tag-btn px-2 py-0.5 rounded-md text-[11px] bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 cursor-pointer">ငိုရှိုက်</button>
+          <button type="button" data-tag="<growl>" class="vocal-tag-btn px-2 py-0.5 rounded-md text-[11px] bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20 cursor-pointer">ဒေါသသံ</button>
         </div>
       </div>
 
@@ -1028,6 +1038,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             </select>
             <button id="undoScriptDirectorBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-studio-panel text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 cursor-pointer transition-colors">
               ↩️ မူလစာသား
+            </button>
+            <button id="stripTagsBtn" type="button" title="Script ထဲက <...> vocal tag တွေအကုန်ဖယ်ရန်" class="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-studio-panel text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-studio-border hover:bg-rose-500/15 hover:text-rose-500 hover:border-rose-500/40 cursor-pointer transition-colors">
+              🧹 Tag ဖယ်
             </button>
             <button id="aiDirectScriptBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 shadow-sm cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed max-w-full whitespace-nowrap">
               <span>✨ Gemini ဖြင့် Script စီမည်</span>
@@ -2068,6 +2081,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         error: 'bg-rose-950 border-rose-500/40 text-rose-100'
       };
       const el = document.createElement('div');
+      if (typeof window.playUiSfx === 'function') { if (type === 'success') window.playUiSfx('success'); else if (type === 'error') window.playUiSfx('error'); }
       el.className = `pointer-events-auto w-full border rounded-xl px-3.5 py-2.5 shadow-xl text-xs leading-relaxed flex items-start justify-between gap-2.5 transition-all duration-200 break-words ${colors[type] || colors.info}`;
       const contentWrap = document.createElement('div');
       contentWrap.className = 'flex-1 min-w-0 break-words';
@@ -2278,8 +2292,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const totalUsed = valid.reduce((sum, i) => sum + (state.keyUsage[i]?.reqs || 0), 0);
         const totalRem = Math.max(0, totalCap - totalUsed);
 
-        dom.apiStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-        dom.apiStatusText.textContent = `Key #${activeIdx + 1} · ကျန် ~${totalRem}/${totalCap}`;
+        const _hasPaidKey = !!(localStorage.getItem('wh_paid_gemini_api_key_v6') || '').trim();
+        dom.apiStatusDot.className = _hasPaidKey ? 'w-2 h-2 rounded-full bg-cyan-400 shrink-0' : 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        dom.apiStatusText.textContent = _hasPaidKey ? `💎 Paid + Free #${activeIdx + 1} (~${totalRem})` : `Free #${activeIdx + 1} · ကျန် ~${totalRem}/${totalCap}`;
         dom.openApiKeyBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20';
 
         const activeRem = Math.max(0, limit - (state.keyUsage[activeIdx]?.reqs || 0));
@@ -2292,6 +2307,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           const barColor = isLim ? 'bg-amber-500' : (remPct > 30 ? 'bg-emerald-500' : 'bg-rose-500');
           return `<div title="Key #${i + 1}: ကျန် ${Math.max(0, limit - used)}/${limit}" class="w-5 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full ${barColor}" style="width:${isLim ? 100 : remPct}%"></div></div>`;
         }).join('');
+      } else if ((localStorage.getItem('wh_paid_gemini_api_key_v6') || '').trim()) {
+        dom.apiStatusDot.className = 'w-2 h-2 rounded-full bg-cyan-400 shrink-0';
+        dom.apiStatusText.textContent = '💎 Paid Key အသင့်';
+        dom.openApiKeyBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40 hover:bg-cyan-500/25';
+        dom.quotaStripSummaryText.textContent = '💎 Gemini Paid API Key ဖြင့် အသံထုတ်ရန် အသင့်ဖြစ်နေပါပြီ';
+        dom.quotaMiniBars.innerHTML = '';
       } else {
         dom.apiStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
         dom.apiStatusText.textContent = 'API Key ထည့်ရန်';
@@ -2406,7 +2427,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     }
 
     function segmentTextForSrt(rawText, maxChars = 48) {
-      const normalized = rawText.replace(/<(short pause|sigh|breath)>/gi, ' [PAUSE] ').replace(/<(laugh|chuckle|gasp)>/gi, ' ').replace(/\r\n/g, '\n').trim();
+      const normalized = String(rawText || '').replace(/<(short pause|long pause|pause|sigh|sighs|breath|heavy breath|exhales|pant)>/gi, ' [PAUSE] ').replace(/<[a-zA-Z][a-zA-Z0-9 _-]{0,30}>/g, ' ').replace(/\r\n/g, '\n').trim();
       const rawSentences = normalized.split(/(?<=[။.?!])|\n+/).map(s => s.trim()).filter(Boolean);
       const phrases = [];
       for (const sent of rawSentences) {
@@ -2644,8 +2665,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           const fallbackModels = [model];
           if (model === 'gemini-3.8-flash-tts') fallbackModels.push('gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts');
           else if (model === 'gemini-3.8-flash-lite-tts') fallbackModels.push('gemini-2.5-flash-preview-tts');
-          else if (model === 'gemini-2.5-pro-preview-tts') fallbackModels.push('gemini-2.5-flash-preview-tts');
-
+    
           let result = null;
           let innerErr = null;
           for (let mIdx = 0; mIdx < fallbackModels.length; mIdx++) {
@@ -3340,11 +3360,11 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       fd.append('timestamp_granularities[]', 'word');
       if (langPrefix) fd.append('language', langPrefix);
 
-      const resp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+      const _gc = new AbortController(); const _gt = setTimeout(() => _gc.abort(), 45000); const resp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', { signal: _gc.signal,
         method: 'POST',
         headers: { 'Authorization': `Bearer ${groqKey}` },
         body: fd
-      });
+      }); clearTimeout(_gt);
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(data?.error?.message || `Groq HTTP ${resp.status}`);
 
@@ -3742,7 +3762,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       let okCount = 0;
       for (const idx of valid) {
         try {
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKeys[idx])}`);
+          const _kc = new AbortController(); const _kt = setTimeout(() => _kc.abort(), 12000); const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.apiKeys[idx])}`, { signal: _kc.signal }).finally(() => clearTimeout(_kt));
           if (resp.ok) { state.keyStatuses[idx] = 'ready'; state.keyUsage[idx].cooldownUntil = 0; okCount++; }
           else state.keyStatuses[idx] = resp.status === 429 ? 'limited' : 'invalid';
         } catch (e) { state.keyStatuses[idx] = 'invalid'; }
@@ -4239,7 +4259,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.3 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.3.4 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4445,7 +4465,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.3</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.3.4</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4514,7 +4534,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.3</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.3.4</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4722,7 +4742,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.3` : 'မစ္စတာ Wai Hla · v6.3.3';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.3.4` : 'မစ္စတာ Wai Hla · v6.3.4';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -4893,8 +4913,13 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         if (proxyUrl) {
           try {
             if (typeof showToast === 'function' && !isPreview) showToast(`${voiceObj.name} ဖြင့် အသံထုတ်နေပါသည်...`, 'info');
+            if (text.length > 1800 && !isPreview) {
+              throw new Error('Free Edge Server (GET) မှာ စာလုံးရေ ၁,၈၀၀ အောက်ပဲ တစ်ကြိမ်ထုတ်နိုင်ပါသည် (URL ရှည်လွန်း၍)');
+            }
             const sep = proxyUrl.includes('?') ? '&' : '?';
-            const res = await fetch(`${proxyUrl}${sep}voice=${encodeURIComponent(voiceObj.id)}&text=${encodeURIComponent(text)}`);
+            const _ec = new AbortController();
+            const _et = setTimeout(() => _ec.abort(), 30000);
+            const res = await fetch(`${proxyUrl}${sep}voice=${encodeURIComponent(voiceObj.id)}&text=${encodeURIComponent(text)}`, { signal: _ec.signal }).finally(() => clearTimeout(_et));
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const blob = await res.blob();
             const url = URL.createObjectURL(blob);
@@ -5319,27 +5344,84 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         } catch (_) {}
         const styleLabel = `Content Style: ${modeLabel} (${modeDesc}) | Emotion & Delivery: ${emotionLabel} (${emotionDesc}) | Speed: ${speedVal}`;
 
+        const OFFICIAL_TAG_MAP = {
+          neutral: ['<short pause>', '<long pause>', '<breath>', '<throat-clearing>'],
+          serious: ['<short pause>', '<long pause>', '<breath>', '<throat-clearing>', '<exhales>'],
+          cheerful: ['<short pause>', '<breath>', '<laugh>', '<chuckle>', '<giggle>', '<cheer>', '<phew>'],
+          playful: ['<short pause>', '<laugh>', '<laughter>', '<chuckle>', '<chuckles>', '<giggle>', '<snicker>', '<snort>', '<tsk>'],
+          sad: ['<short pause>', '<long pause>', '<breath>', '<sigh>', '<sighs>', '<exhales>', '<sob>', '<cry>', '<whimper>'],
+          warm: ['<short pause>', '<long pause>', '<breath>', '<sigh>', '<chuckle>', '<exhales>', '<phew>'],
+          angry: ['<short pause>', '<long pause>', '<heavy breath>', '<growl>', '<grunt>', '<grr>', '<hiss>', '<shout>', '<argh>', '<tsk>', '<snort>'],
+          scared: ['<short pause>', '<long pause>', '<whispers>', '<whispering>', '<gasp>', '<heavy breath>', '<pant>', '<scream>', '<shriek>', '<whimper>'],
+          whisper: ['<short pause>', '<long pause>', '<whispers>', '<whispering>', '<breath>', '<exhales>', '<gasp>'],
+          excited: ['<short pause>', '<breath>', '<gasp>', '<laugh>', '<chuckle>', '<cheer>', '<pant>', '<shout>'],
+          surprised: ['<short pause>', '<long pause>', '<gasp>', '<pant>', '<groan>', '<tsk>', '<argh>'],
+          dramatic: ['<short pause>', '<long pause>', '<breath>', '<heavy breath>', '<sigh>', '<gasp>', '<groan>', '<sob>', '<cackle>', '<shout>']
+        };
+        const MODE_TAG_GUARDS = {
+          news: ['<short pause>', '<long pause>', '<breath>', '<throat-clearing>'],
+          documentary: ['<short pause>', '<long pause>', '<breath>', '<exhales>', '<throat-clearing>'],
+          cartech: ['<short pause>', '<long pause>', '<breath>', '<chuckle>', '<throat-clearing>'],
+          horror: ['<short pause>', '<long pause>', '<whispers>', '<whispering>', '<gasp>', '<heavy breath>', '<pant>', '<scream>', '<shriek>', '<cackle>'],
+          drama: ['<short pause>', '<long pause>', '<breath>', '<sigh>', '<sob>', '<cry>', '<groan>', '<gasp>', '<shout>', '<whispers>', '<growl>'],
+          recap: ['<short pause>', '<long pause>', '<breath>', '<gasp>', '<chuckle>', '<snicker>', '<pant>', '<groan>', '<shout>', '<tsk>'],
+          promo: ['<short pause>', '<breath>', '<laugh>', '<chuckle>', '<cheer>', '<gasp>', '<phew>'],
+          podcast: ['<short pause>', '<long pause>', '<breath>', '<sigh>', '<chuckle>', '<laugh>', '<yawn>', '<exhales>', '<phew>']
+        };
+        const curEmoId = (typeof state !== 'undefined' && state.emotionId) ? state.emotionId : 'neutral';
+        const curModeId = (typeof state !== 'undefined' && state.contentModeId) ? state.contentModeId : 'news';
+        const emoAllowed = OFFICIAL_TAG_MAP[curEmoId] || OFFICIAL_TAG_MAP.neutral;
+        const modeAllowed = MODE_TAG_GUARDS[curModeId] || OFFICIAL_TAG_MAP.neutral;
+        const strictNewsLike = (curModeId === 'news' || curModeId === 'documentary') && (curEmoId === 'neutral' || curEmoId === 'serious' || curEmoId === 'warm');
+        const allowedTagList = strictNewsLike
+          ? Array.from(new Set(['<short pause>', '<long pause>', '<breath>', '<throat-clearing>', '<exhales>']))
+          : Array.from(new Set([...emoAllowed, ...modeAllowed]));
+
         const systemPrompt = [
           'You are an expert multilingual Voice-Over & TTS Script Director for Gemini 3.8 TTS.',
-          'Your job is to prepare the user script so it sounds deeply expressive, natural, and studio-grade when read aloud.',
+          'Prepare the user script so it sounds deeply expressive, natural, and studio-grade when read aloud.',
           `Target Language Code: ${langCode} (Preserve the EXACT original language of the input script — DO NOT translate!)`,
           `Selected Voice Style / Emotion: ${styleLabel}`,
           customStyle ? `Additional User Direction: ${customStyle}` : '',
           '',
+          'ALLOWED OFFICIAL GEMINI 3.8 INLINE TAGS FOR THIS SELECTION (USE ONLY FROM THIS LIST):',
+          allowedTagList.join(', '),
+          '',
           'STRICT RULES:',
-          '1. Keep 100% of the original meaning, facts, names, and core wording intact. Do NOT rush, summarize, shorten, or drop any sentence.',
-          '2. Insert natural inline Gemini TTS vocal/pacing tags strictly where they genuinely elevate delivery:',
-          '   - Pacing & breath: <short pause>, <pause>, <long pause>, <breath>',
-          '   - Emotion & human nuance (ONLY when matching the selected style & context): <laugh>, <chuckle>, <giggle>, <sigh>, <gasp>, <whisper>',
-          '3. For News/Authoritative style: use crisp pacing, authoritative cadence with well-placed <short pause> and <pause> around headlines, numbers, and key reveals — NO random laughs.',
-          '4. For Funny/Cheerful/Comedy style: place <chuckle>, <laugh>, or <short pause> right at punchlines and warm moments.',
-          '5. For Horror/Suspense/Movie Recap: use <pause>, <long pause>, <breath>, <whisper>, or <gasp> to build genuine tension.',
-          '6. Work carefully on EVERY language (Burmese, English, Thai, Chinese, Japanese, Korean, Hindi, Vietnamese, Indonesian, Malay, etc.).',
-          '7. Return ONLY the directed script text ready to be spoken by TTS — NO explanations, NO markdown fences, NO bullet points, NO notes before or after.',
+          '1. Keep 100% of the original meaning, facts, names, and core wording intact. Do NOT summarize, shorten, translate, or drop any sentence.',
+          '2. Use ONLY tags from the ALLOWED list above. Never invent custom tags like <pause>, <whisper>, <happy>, or stage directions.',
+          '3. Insert tags sparingly and naturally (typically 1 tag per sentence or key beat — never stack 3+ tags back-to-back).',
+          '4. Keep pacing clean and natural using commas, ellipses (...), <short pause>, and <long pause> where appropriate.',
+          '5. Work accurately on EVERY language (Burmese, English, Thai, Chinese, Japanese, Korean, Hindi, Vietnamese, Indonesian, Malay, etc.).',
+          '6. Return ONLY the directed script text ready for TTS — NO explanations, NO markdown fences, NO bullet points, NO notes before or after.',
           '',
           'INPUT SCRIPT:',
           raw
         ].filter(Boolean).join('\n');
+
+        window.__whSanitizeDirectedScript = function(txt) {
+          const allOfficial = new Set([
+            'breath','heavy breath','exhales','pant','sigh','sighs',
+            'laugh','laughter','chuckle','chuckles','giggle','snicker','cackle',
+            'gasp','cough','sneeze','throat-clearing','snort','tsk',
+            'sob','cry','whimper','groan','moan','scream','shout','shriek','argh',
+            'growl','grunt','grr','hiss','pff','phew','yawn','cheer',
+            'whispers','whispering','short pause','long pause'
+          ]);
+          let out = String(txt || '')
+            .replace(/<\s*pause\s*>/gi, '<short pause>')
+            .replace(/<\s*whisper\s*>/gi, '<whispers>')
+            .replace(/<([^>]+)>/g, (m, inner) => {
+              const key = inner.trim().toLowerCase().replace(/\s+/g, ' ');
+              return allOfficial.has(key) ? `<${key}>` : '';
+            });
+          out = out.replace(/(<[a-z -]+>\s*){3,}/gi, (m) => {
+            const matches = m.match(/<[a-z -]+>/gi) || [];
+            return matches[0] + ' ';
+          });
+          out = out.replace(/\s{2,}/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n').trim();
+          return out;
+        };
 
         const origLabel = directBtn.innerHTML;
         const pBox = document.getElementById('aiDirProgressBox');
@@ -5392,6 +5474,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               return dPart.replace(/^```[\w-]*\n?|\n?```$/g, '').trim();
             }));
             directed = outParts.join('\n\n');
+          }
+          if (typeof window.__whSanitizeDirectedScript === 'function') {
+            directed = window.__whSanitizeDirectedScript(directed);
           }
           clearInterval(progTimer);
           const totalSec = ((performance.now() - startTs) / 1000).toFixed(1);
@@ -5485,6 +5570,165 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           guideModal.classList.add('hidden');
           guideModal.classList.remove('flex');
         }
+      });
+    })();
+  </script>
+
+  <script>
+    // =========================================================================
+    // v6.3.4: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
+    // =========================================================================
+    (function initV634Enhancements() {
+      const SFX_KEY = 'wh_ui_sfx_enabled';
+      const DRAFT_KEY = 'wh_script_draft_v6';
+      let sfxEnabled = true;
+      try { sfxEnabled = localStorage.getItem(SFX_KEY) !== '0'; } catch (_) {}
+
+      let audioCtx = null;
+      let pendingUpdateChime = false;
+
+      function getAudioCtx() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          return audioCtx;
+        } catch (_) { return null; }
+      }
+
+      function isAnyMediaPlaying() {
+        try {
+          const els = document.querySelectorAll('audio, video');
+          for (const el of els) {
+            if (!el.paused && !el.ended && el.currentTime > 0) return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      function playTone(ctx, freq, startOffset, dur, gainPeak, type = 'sine', slideTo = null) {
+        try {
+          const t0 = ctx.currentTime + startOffset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(gainPeak, t0 + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        } catch (_) {}
+      }
+
+      function playUiSfx(kind = 'tap') {
+        if (!sfxEnabled) return;
+        if (kind === 'tap' && isAnyMediaPlaying()) return;
+        try {
+          if (kind === 'tap' && navigator.vibrate) navigator.vibrate(8);
+          else if (kind === 'action' && navigator.vibrate) navigator.vibrate(14);
+          else if (kind === 'update' && navigator.vibrate) navigator.vibrate([18, 45, 22]);
+        } catch (_) {}
+
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended' && kind === 'update') {
+          pendingUpdateChime = true;
+          return;
+        }
+        if (kind === 'tap') {
+          playTone(ctx, 540, 0, 0.045, 0.045, 'sine', 720);
+        } else if (kind === 'action') {
+          playTone(ctx, 440, 0, 0.055, 0.06, 'triangle', 660);
+          playTone(ctx, 660, 0.045, 0.08, 0.05, 'sine', 880);
+        } else if (kind === 'success') {
+          playTone(ctx, 587.33, 0, 0.11, 0.065, 'sine');
+          playTone(ctx, 880, 0.09, 0.18, 0.075, 'sine');
+        } else if (kind === 'error') {
+          playTone(ctx, 260, 0, 0.10, 0.07, 'triangle', 190);
+          playTone(ctx, 195, 0.09, 0.14, 0.06, 'triangle', 150);
+        } else if (kind === 'update') {
+          playTone(ctx, 523.25, 0, 0.11, 0.075, 'sine');
+          playTone(ctx, 659.25, 0.10, 0.11, 0.08, 'sine');
+          playTone(ctx, 1046.5, 0.20, 0.24, 0.085, 'sine');
+        }
+      }
+      window.playUiSfx = playUiSfx;
+
+      document.addEventListener('pointerdown', (e) => {
+        const ctx = getAudioCtx();
+        if (pendingUpdateChime && ctx) {
+          pendingUpdateChime = false;
+          setTimeout(() => playUiSfx('update'), 40);
+        }
+        const btn = e.target.closest('button, select, [role="button"], .voice-card, .emotion-pill, .mode-card');
+        if (!btn) return;
+        const id = btn.id || '';
+        if (id === 'sfxToggleBtn') return;
+        if (id === 'generateBtn' || id === 'aiDirectScriptBtn' || id === 'saveApiKeysBtn' || id === 'updateNowBtn') {
+          playUiSfx('action');
+        } else {
+          playUiSfx('tap');
+        }
+      }, { passive: true });
+
+      function syncSfxBtn() {
+        const icon = document.getElementById('sfxToggleIcon');
+        const btn = document.getElementById('sfxToggleBtn');
+        if (icon) icon.textContent = sfxEnabled ? '🔊' : '🔇';
+        if (btn) btn.title = sfxEnabled ? 'ခလုပ်နှိပ်သံ ဖွင့်ထားသည် (နှိပ်၍ပိတ်ရန်)' : 'ခလုပ်နှိပ်သံ ပိတ်ထားသည် (နှိပ်၍ဖွင့်ရန်)';
+      }
+      syncSfxBtn();
+      document.getElementById('sfxToggleBtn')?.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        try { localStorage.setItem(SFX_KEY, sfxEnabled ? '1' : '0'); } catch (_) {}
+        syncSfxBtn();
+        if (sfxEnabled) playUiSfx('success');
+      });
+
+      const scriptEl = document.getElementById('scriptInput');
+      if (scriptEl) {
+        try {
+          const savedDraft = localStorage.getItem(DRAFT_KEY);
+          if (savedDraft && !scriptEl.value.trim()) {
+            scriptEl.value = savedDraft;
+            scriptEl.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        } catch (_) {}
+        let draftTimer = null;
+        scriptEl.addEventListener('input', () => {
+          clearTimeout(draftTimer);
+          draftTimer = setTimeout(() => {
+            try {
+              const v = scriptEl.value;
+              if (v.trim()) localStorage.setItem(DRAFT_KEY, v);
+              else localStorage.removeItem(DRAFT_KEY);
+            } catch (_) {}
+          }, 400);
+        });
+      }
+
+      document.getElementById('stripTagsBtn')?.addEventListener('click', () => {
+        const el = document.getElementById('scriptInput');
+        if (!el || !el.value.trim()) return;
+        const before = el.value;
+        const cleaned = before
+          .replace(/<[a-zA-Z][a-zA-Z0-9 _-]{0,30}>/g, '')
+          .replace(/\s{2,}/g, ' ')
+          .replace(/[ \t]+\n/g, '\n')
+          .replace(/\n[ \t]+/g, '\n')
+          .trim();
+        if (cleaned === before.trim()) {
+          if (typeof showToast === 'function') showToast('ဖယ်စရာ Vocal Tag မရှိပါဘူး', 'info');
+          return;
+        }
+        el.value = cleaned;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        if (typeof showToast === 'function') showToast('Script ထဲက Vocal Tag တွေအကုန် ရှင်းပြီးပါပြီ!', 'success');
       });
     })();
   </script>
