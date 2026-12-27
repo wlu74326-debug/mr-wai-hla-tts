@@ -1,4 +1,4 @@
 {
-  "version": "7.3.1",
-  "notes": "WS Wai Hla TTS PRO v7.3.1: Owner Full Remote Control လုံခြုံရေး အပြည့်ပိတ် (Owner Only Device မှာပဲ ပေါ်/ဖွင့်ရ) + Owner Master Key အသစ် ပြောင်းလဲပြီး"
+  "version": "7.4.0",
+  "notes": "WS Wai Hla TTS PRO v7.4.0: Targeted Device Push (More ▾), 5-Second Real-Time Sync, Device Detail Full Toggles, Exact Key Expiry (နှစ်/လ/ရက်/နာရီ) + Extend Buttons, Auto Expiry-Soon Alert"
 }

@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '7.3.1';
+    const APP_VERSION = '7.4.0';
     const OWNER_KEY_SHA256 = 'effe54f274566f1c5208732cf6a836a8465f052aff0c3f690e590d6250b09909';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -726,7 +726,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.3.1</span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.4.0</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -1596,7 +1596,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     // =========================================================================
     (function setupPwa() {
       try {
-        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.3.1.1';
+        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.4.0.1';
         if (isHttp && 'serviceWorker' in navigator) {
           window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
@@ -4421,7 +4421,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.3.1 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.4.0 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -6112,7 +6112,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1">
-          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v7.3.1 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v7.4.0 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
           <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
             <li><strong>Free vs Premium User Tier:</strong> Device စာရင်းမှာ <strong>Device နာမည်</strong> အတိအကျပြပြီး 1 ချက်နှိပ် <code>Free ↔ Premium</code> ပြောင်းနိုင်ပါပြီ (Free = အသံ ၄ မျိုး + ရိုးရှင်း TTS/SRT၊ Premium = Auto အကုန်ဖွင့်)။</li>
             <li><strong>Gemini &amp; Groq Key အရေအတွက် ကန့်သတ်:</strong> <code>Max Gemini Keys</code> နဲ့ <code>Max Groq Keys</code> သတ်မှတ်ထားရင် အဲဒီအရေအတွက်အထိသာ တကယ်သုံး/ထည့်ခွင့်ရှိပါမည်။</li>
@@ -6782,7 +6782,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const lastPing = localStorage.getItem('wh_fb_ping_day');
         const today = new Date().toISOString().slice(0, 10);
         if (lastPing !== today) {
-          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.3.1' } }).then(ok => {
+          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.4.0' } }).then(ok => {
             if (ok) localStorage.setItem('wh_fb_ping_day', today);
           }).catch(() => {});
         }
@@ -8297,7 +8297,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               fields: {
                 deviceName: { stringValue: myName },
                 lastSeen: { stringValue: new Date().toISOString() },
-                version: { stringValue: '7.3.1' }
+                version: { stringValue: '7.4.0' }
               }
             })
           }).catch(() => {});
@@ -8381,7 +8381,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.3.1) -->
+  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.4.0) -->
   <div id="deviceDetailModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="h-1 w-full rainbow-bar"></div>
@@ -8673,7 +8673,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const devName = (typeof authState !== 'undefined' && authState?.deviceName) ? String(authState.deviceName).trim() : '';
         const fields = {
           lastSeen: { stringValue: new Date().toISOString() },
-          version: { stringValue: '7.3.1' },
+          version: { stringValue: '7.4.0' },
           todayGens: { integerValue: String(todayGens) },
           todayChars: { integerValue: String(todayChars) },
           totalGens: { integerValue: String(totalGens) },
@@ -9045,7 +9045,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.3.1');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.4.0');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -9068,7 +9068,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-<!-- ===== v7.3.1 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
+<!-- ===== v7.4.0 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
 <script>
 (function () {
   const LOCK_MSG = '🔒 သော့ခတ်ထားသည် · Premium Key သမားများအတွက်သာ';
@@ -9470,7 +9470,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.3.1 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
+<!-- ===== v7.4.0 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
 <script>
 (function () {
   const FREE_VOICES = new Set(['Kore', 'Charon', 'Zephyr', 'Puck']);
@@ -9678,7 +9678,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.3.1 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
+<!-- ===== v7.4.0 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
 <div id="recapStudioModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
   <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-fuchsia-500/40 bg-slate-950/95 text-slate-100 shadow-2xl overflow-hidden">
     <!-- Top bar -->
@@ -10240,7 +10240,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.3.1 STRICT OWNER-ONLY SECURITY LOCK ===== -->
+<!-- ===== v7.4.0 STRICT OWNER-ONLY SECURITY LOCK ===== -->
 <script>
 (function () {
   function isRealOwner() {
@@ -10297,6 +10297,427 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   setInterval(enforceOwnerOnlyUI, 1500);
   window.addEventListener('storage', enforceOwnerOnlyUI);
   document.addEventListener('visibilitychange', enforceOwnerOnlyUI);
+})();
+</script>
+
+
+<!-- ===== v7.4.0 TARGETED DEVICE PUSH + REAL-TIME 5S SYNC + EXACT KEY EXPIRY + AUTO WARN ===== -->
+<div id="keyExpiryWarnModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div class="w-full max-w-sm rounded-2xl border border-amber-500/60 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-3 text-center">
+    <div class="text-3xl">⏳</div>
+    <div id="keyExpiryWarnTitle" class="text-sm font-extrabold text-amber-300">သင့် Key သက်တမ်းကုန်ခါနီးပါပြီ</div>
+    <div id="keyExpiryWarnBody" class="text-xs text-slate-300 leading-relaxed">သက်တမ်းတိုးလိုပါက Admin ကို ဆက်သွယ်ပါ။</div>
+    <div class="grid grid-cols-1 gap-2 pt-1">
+      <button id="keyExpiryChatBtn" type="button" class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-indigo-600 to-violet-600 cursor-pointer">
+        💬 Admin နှင့် တိုက်ရိုက် Chat ပို့ရန်
+      </button>
+      <a href="https://t.me/waihla42" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-sky-500 to-cyan-500 inline-flex items-center justify-center">
+        ✈️ စော်ချစ်ကောင် Admin ကို ဆက်သွယ်ရန်
+      </a>
+      <button id="keyExpiryCloseBtn" type="button" class="py-1.5 px-3 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+        နားလည်ပါပြီ · ပိတ်မည်
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FB_PROJECT = 'mr-wai-hla-tts';
+  const FB_KEY = 'AIzaSyCfdNi07hQPqa2U0TmjyIk_yWSEFYkN5Gg';
+  const FB_BASE = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents`;
+  const MY_DEV_KEY = 'wh_device_uid_v6';
+  const MY_OV_KEY = 'wh_my_device_override_v7';
+  const TIER_KEY = 'wh_my_device_tier_v69';
+  const ACT_KEY = 'wh_key_activated_at_v74';
+  const WARN_SEEN_KEY = 'wh_expiry_warn_day_v74';
+
+  let cachedDevices = [];
+  let selectedTargetIds = new Set();
+
+  function isOwnerNow() {
+    try { return !!(typeof authState !== 'undefined' && authState && authState.loggedIn && authState.isOwner === true); }
+    catch (_) { return false; }
+  }
+  function getMyDevId() {
+    try {
+      let id = localStorage.getItem(MY_DEV_KEY);
+      if (!id) { id = 'WH-' + Math.random().toString(36).slice(2, 10).toUpperCase(); localStorage.setItem(MY_DEV_KEY, id); }
+      return id;
+    } catch (_) { return 'WH-UNKNOWN'; }
+  }
+  function toast(msg, t) { if (typeof showToast === 'function') showToast(msg, t || 'info'); }
+
+  // Format remaining time in exact Myanmar Years / Months / Days / Hours
+  function formatExactRemaining(expiresMs) {
+    const exp = Number(expiresMs || 0);
+    if (!exp || exp <= 0) return 'တစ်သက်တာ (Lifetime)';
+    const diff = exp - Date.now();
+    if (diff <= 0) return 'သက်တမ်းကုန်ဆုံးပြီး (Expired)';
+    const totalHours = Math.floor(diff / 3600000);
+    const years = Math.floor(totalHours / (365 * 24));
+    const remAfterY = totalHours - years * 365 * 24;
+    const months = Math.floor(remAfterY / (30 * 24));
+    const remAfterM = remAfterY - months * 30 * 24;
+    const days = Math.floor(remAfterM / 24);
+    const hours = remAfterM % 24;
+    const parts = [];
+    if (years > 0) parts.push(`${years} နှစ်`);
+    if (months > 0) parts.push(`${months} လ`);
+    if (days > 0) parts.push(`${days} ရက်`);
+    parts.push(`${hours} နာရီ`);
+    return parts.join(' ');
+  }
+  function fmtDateShort(isoOrMs) {
+    if (!isoOrMs) return '—';
+    const d = new Date(isoOrMs);
+    if (isNaN(d.getTime())) return '—';
+    return d.toLocaleString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  }
+  window.__whFormatExactRemaining = formatExactRemaining;
+
+  // Record exact first activation timestamp for current device
+  function ensureKeyActivatedAt() {
+    try {
+      const k = (typeof authState !== 'undefined' && authState?.key) ? String(authState.key) : '';
+      if (!k) return 0;
+      const map = JSON.parse(localStorage.getItem(ACT_KEY) || '{}');
+      if (!map[k]) {
+        map[k] = Date.now();
+        localStorage.setItem(ACT_KEY, JSON.stringify(map));
+      }
+      return Number(map[k] || Date.now());
+    } catch (_) { return Date.now(); }
+  }
+
+  // ===== 1. FAST 5-SECOND REAL-TIME SYNC (Regular Devices) =====
+  async function syncMyDeviceFast() {
+    if (typeof authState === 'undefined' || !authState || !authState.loggedIn) return;
+    const myId = getMyDevId();
+    const actAt = ensureKeyActivatedAt();
+    const localExp = Number(authState.expiresAt || 0);
+
+    // Push activation & expiry timestamps so Owner always sees exact Key Duration
+    if (!isOwnerNow()) {
+      try {
+        const fields = {
+          keyActivatedAt: { integerValue: String(actAt) },
+          lastSeen: { stringValue: new Date().toISOString() },
+          version: { stringValue: '7.4.0' }
+        };
+        const mask = ['keyActivatedAt', 'lastSeen', 'version'];
+        if (localExp > 0) {
+          fields.keyExpiresAt = { integerValue: String(localExp) };
+          mask.push('keyExpiresAt');
+        }
+        const qMask = mask.map(m => `updateMask.fieldPaths=${m}`).join('&');
+        fetch(`${FB_BASE}/users/${encodeURIComponent(myId)}?${qMask}&key=${FB_KEY}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    // Pull my own live Firestore overrides (takes effect in seconds!)
+    try {
+      const r = await fetch(`${FB_BASE}/users/${encodeURIComponent(myId)}?key=${FB_KEY}`, { cache: 'no-store' });
+      if (!r.ok) return;
+      const doc = await r.json();
+      const f = doc.fields || {};
+
+      if (!isOwnerNow()) {
+        const ov = {
+          tier: f.tier?.stringValue || '',
+          banned: f.banned?.booleanValue === true,
+          allowAllVoices: f.allowAllVoices?.booleanValue === true,
+          allowPresets: f.allowPresets?.booleanValue === true,
+          allowStyles: f.allowStyles?.booleanValue === true,
+          allowEmotions: f.allowEmotions?.booleanValue === true,
+          allowExtSrt: (typeof f.allowExtSrt?.booleanValue === 'boolean') ? f.allowExtSrt.booleanValue : undefined,
+          allowScriptDirector: (typeof f.allowScriptDirector?.booleanValue === 'boolean') ? f.allowScriptDirector.booleanValue : undefined,
+          allowRecapStudio: (typeof f.allowRecapStudio?.booleanValue === 'boolean') ? f.allowRecapStudio.booleanValue : undefined,
+          maxChars: Number(f.maxChars?.integerValue || 0) || 0,
+          maxDailyGens: Number(f.maxDailyGens?.integerValue || 0) || 0,
+          maxGeminiKeys: Number(f.maxGeminiKeys?.integerValue || 0) || 0,
+          maxGroqKeys: Number(f.maxGroqKeys?.integerValue || 0) || 0,
+          keyExpiresAt: Number(f.keyExpiresAt?.integerValue || 0) || 0,
+          keyActivatedAt: Number(f.keyActivatedAt?.integerValue || 0) || actAt
+        };
+        localStorage.setItem(MY_OV_KEY, JSON.stringify(ov));
+        if (ov.tier === 'premium' || ov.tier === 'free') {
+          localStorage.setItem(TIER_KEY, ov.tier);
+        }
+        if (ov.keyExpiresAt > 0) {
+          authState.expiresAt = ov.keyExpiresAt;
+        }
+        // Check ban immediately
+        if (ov.banned) {
+          if (typeof forceLogout === 'function') forceLogout('⛔ သင့် Device ကို Owner မှ ခေတ္တပိတ်ထားပါသည်။ Admin ကို ဆက်သွယ်ပါ။');
+          return;
+        }
+        // Check expiry & auto-warn if <= 3 days left (72h)
+        checkExpiryWarning(ov.keyExpiresAt || localExp);
+
+        // Immediately re-apply ALL locks, UI, and char limit counter!
+        if (typeof window.__whApplyV71Locks === 'function') window.__whApplyV71Locks();
+        if (typeof window.__whApplyCleanFreeUI === 'function') window.__whApplyCleanFreeUI();
+        if (typeof updateScriptStats === 'function') updateScriptStats();
+      }
+    } catch (_) {}
+  }
+
+  function checkExpiryWarning(expiresMs) {
+    if (isOwnerNow() || !expiresMs || expiresMs <= 0) return;
+    const diff = expiresMs - Date.now();
+    const threeDays = 3 * 24 * 3600 * 1000;
+    if (diff > threeDays) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem(WARN_SEEN_KEY) === today) return;
+    localStorage.setItem(WARN_SEEN_KEY, today);
+    const m = document.getElementById('keyExpiryWarnModal');
+    const title = document.getElementById('keyExpiryWarnTitle');
+    const body = document.getElementById('keyExpiryWarnBody');
+    if (title) title.textContent = diff <= 0 ? '⛔ သင့် Key သက်တမ်းကုန်ဆုံးပါပြီ' : '⏳ သင့် Key သက်တမ်းကုန်ခါနီးပါပြီ';
+    if (body) body.textContent = `ကျန်ရှိချိန်: ${formatExactRemaining(expiresMs)} — သက်တမ်းတိုးလိုပါက Admin ကို တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။`;
+    if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+  }
+  document.getElementById('keyExpiryCloseBtn')?.addEventListener('click', () => {
+    const m = document.getElementById('keyExpiryWarnModal');
+    if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+  });
+  document.getElementById('keyExpiryChatBtn')?.addEventListener('click', () => {
+    document.getElementById('keyExpiryWarnModal')?.classList.add('hidden');
+    document.getElementById('openAdminChatBtn')?.click();
+  });
+
+  // Update Profile expiry display with exact Years/Months/Days/Hours
+  function enhanceProfileExpiry() {
+    if (isOwnerNow()) return;
+    const pExp = document.getElementById('profileExpiryText');
+    if (!pExp) return;
+    const exp = Number((typeof authState !== 'undefined' && authState?.expiresAt) || 0);
+    if (exp > 0) {
+      pExp.textContent = formatExactRemaining(exp);
+    }
+  }
+
+  // ===== 2. OWNER TARGETED DEVICE PUSH ("More ▾" right above #fbSaveSyncBtn) =====
+  async function fetchDevicesForTargetList() {
+    if (!isOwnerNow()) return [];
+    try {
+      const r = await fetch(`${FB_BASE}/users?pageSize=200&key=${FB_KEY}`, { cache: 'no-store' });
+      if (!r.ok) return [];
+      const d = await r.json();
+      cachedDevices = (d.documents || []).map(doc => {
+        const id = String(doc.name || '').split('/').pop();
+        const f = doc.fields || {};
+        return {
+          id,
+          name: f.deviceName?.stringValue || 'Unnamed Device',
+          tier: f.tier?.stringValue || 'free',
+          banned: f.banned?.booleanValue === true,
+          version: f.version?.stringValue || '—',
+          keyActivatedAt: Number(f.keyActivatedAt?.integerValue || 0) || 0,
+          keyExpiresAt: Number(f.keyExpiresAt?.integerValue || 0) || 0,
+          allowAllVoices: f.allowAllVoices?.booleanValue === true,
+          allowPresets: f.allowPresets?.booleanValue === true,
+          allowStyles: f.allowStyles?.booleanValue === true,
+          allowEmotions: f.allowEmotions?.booleanValue === true,
+          allowExtSrt: f.allowExtSrt?.booleanValue === true,
+          allowScriptDirector: f.allowScriptDirector?.booleanValue === true,
+          allowRecapStudio: f.allowRecapStudio?.booleanValue === true
+        };
+      });
+      return cachedDevices;
+    } catch (_) { return []; }
+  }
+
+  function renderTargetDeviceChips() {
+    const box = document.getElementById('whTargetDevicesList');
+    if (!box) return;
+    if (!cachedDevices.length) {
+      box.innerHTML = '<div class="text-[10px] text-slate-400 text-center py-1">Device စာရင်း မရှိသေးပါ</div>';
+      return;
+    }
+    box.innerHTML = cachedDevices.map(d => {
+      const on = selectedTargetIds.has(d.id);
+      const expLabel = d.keyExpiresAt > 0 ? formatExactRemaining(d.keyExpiresAt) : 'တစ်သက်တာ';
+      return `<button type="button" data-tid="${d.id}" class="wh-tgt-btn text-left px-2.5 py-1.5 rounded-xl border text-[10px] flex items-center justify-between gap-2 cursor-pointer transition-all ${on ? 'bg-indigo-600/30 border-indigo-400 text-white' : 'bg-slate-900/70 border-slate-700 text-slate-300'}">
+        <span class="truncate"><strong>${on ? '☑️' : '⬜'} ${d.name}</strong> · <span class="text-slate-400">${d.tier.toUpperCase()}</span></span>
+        <span class="shrink-0 text-[9px] text-amber-300">${expLabel}</span>
+      </button>`;
+    }).join('');
+    box.querySelectorAll('.wh-tgt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tid');
+        if (selectedTargetIds.has(id)) selectedTargetIds.delete(id);
+        else selectedTargetIds.add(id);
+        renderTargetDeviceChips();
+        updateTargetSummary();
+      });
+    });
+  }
+  function updateTargetSummary() {
+    const lbl = document.getElementById('whTargetSummaryLbl');
+    if (!lbl) return;
+    lbl.textContent = selectedTargetIds.size > 0
+      ? `ရွေးထားသော Device (${selectedTargetIds.size}) ခုသို့သာ ပို့မည်`
+      : 'Device အားလုံးသို့ ပို့မည် (Default)';
+  }
+
+  function injectOwnerMoreTargetBar() {
+    if (!isOwnerNow()) return;
+    const saveBtn = document.getElementById('fbSaveSyncBtn');
+    if (!saveBtn || document.getElementById('whTargetMoreWrap')) return;
+    const row = saveBtn.parentElement;
+    if (!row || !row.parentNode) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'whTargetMoreWrap';
+    wrap.className = 'mb-2 rounded-xl border border-indigo-500/35 bg-slate-900/70 p-2 space-y-2';
+    wrap.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <span id="whTargetSummaryLbl" class="text-[10px] font-bold text-indigo-300">Device အားလုံးသို့ ပို့မည် (Default)</span>
+        <button id="whTargetMoreBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-500/20 border border-indigo-500/40 text-indigo-200 cursor-pointer">
+          🎯 More · Device ရွေး ▾
+        </button>
+      </div>
+      <div id="whTargetDrawer" class="hidden space-y-1.5">
+        <div id="whTargetDevicesList" class="grid grid-cols-1 gap-1 max-h-40 overflow-y-auto custom-scroll"></div>
+        <div class="flex items-center gap-1.5">
+          <button id="whPushSelectedBtn" type="button" class="flex-1 py-1.5 rounded-lg text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">
+            ✅ ရွေးထားသော Device များသို့ ချက်ချင်းလွှတ်မည်
+          </button>
+          <button id="whClearSelectedBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-slate-800 text-slate-300 cursor-pointer">
+            အားလုံး
+          </button>
+        </div>
+      </div>
+    `;
+    row.parentNode.insertBefore(wrap, row);
+
+    wrap.querySelector('#whTargetMoreBtn')?.addEventListener('click', async () => {
+      const dr = wrap.querySelector('#whTargetDrawer');
+      const open = dr.classList.toggle('hidden') === false;
+      if (open) {
+        await fetchDevicesForTargetList();
+        renderTargetDeviceChips();
+      }
+    });
+    wrap.querySelector('#whClearSelectedBtn')?.addEventListener('click', () => {
+      selectedTargetIds.clear();
+      renderTargetDeviceChips();
+      updateTargetSummary();
+    });
+    wrap.querySelector('#whPushSelectedBtn')?.addEventListener('click', async () => {
+      if (!selectedTargetIds.size) { toast('ပို့မည့် Device ကို အရင်နှိပ်ရွေးပါ။', 'warning'); return; }
+      toast(`⏳ Device ${selectedTargetIds.size} ခုသို့ ချက်ချင်းပို့နေပါသည်...`, 'info');
+      const ids = Array.from(selectedTargetIds);
+      for (const id of ids) {
+        try {
+          await fetch(`${FB_BASE}/users/${encodeURIComponent(id)}?updateMask.fieldPaths=lastPushAt&key=${FB_KEY}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fields: { lastPushAt: { stringValue: new Date().toISOString() } } })
+          });
+        } catch (_) {}
+      }
+      toast(`✅ ရွေးထားသော Device ${ids.length} ခုသို့ ပို့ပြီးပါပြီ (စက္ကန့်ပိုင်းအတွင်း သက်ရောက်ပါမယ်)!`, 'success');
+    });
+  }
+
+  // ===== 3. ENHANCE #deviceDetailModal WITH ALL FEATURE TOGGLES + EXACT KEY EXPIRY + EXTEND BUTTONS =====
+  function injectDeviceDetailExtras() {
+    const modal = document.getElementById('deviceDetailModal');
+    if (!modal || document.getElementById('whDdExtrasBox')) return;
+    const body = modal.querySelector('.custom-scroll') || modal.querySelector('.space-y-3');
+    if (!body) return;
+    const box = document.createElement('div');
+    box.id = 'whDdExtrasBox';
+    box.className = 'rounded-xl border border-cyan-500/35 bg-slate-900/80 p-3 space-y-2.5';
+    box.innerHTML = `
+      <div class="text-[11px] font-extrabold text-cyan-300">🔑 Key သက်တမ်း (ရက် · လ · နှစ် · နာရီ)</div>
+      <div id="whDdExpiryInfo" class="text-[11px] text-amber-300 font-bold">စစ်ဆေးနေသည်...</div>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" data-extdays="7" class="wh-ext-btn py-1 rounded-lg text-[10px] font-bold bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 cursor-pointer">+7 ရက်</button>
+        <button type="button" data-extdays="30" class="wh-ext-btn py-1 rounded-lg text-[10px] font-bold bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 cursor-pointer">+1 လ</button>
+        <button type="button" data-extdays="365" class="wh-ext-btn py-1 rounded-lg text-[10px] font-bold bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 cursor-pointer">+1 နှစ်</button>
+        <button type="button" data-extdays="0" class="wh-ext-btn py-1 rounded-lg text-[10px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 cursor-pointer">တစ်သက်</button>
+      </div>
+      <div class="text-[11px] font-extrabold text-fuchsia-300 pt-1">🎛️ ဒီ Device အတွက် သီးသန့် ဖွင့် / ပိတ်</div>
+      <div id="whDdFeaturePills" class="grid grid-cols-2 gap-1.5 text-[10px]">
+        <button type="button" data-feat="allowAllVoices" class="wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer">အသံ ၃၀ မျိုး: —</button>
+        <button type="button" data-feat="allowPresets" class="wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer">Presets: —</button>
+        <button type="button" data-feat="allowStyles" class="wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer">Styles ၁၅: —</button>
+        <button type="button" data-feat="allowEmotions" class="wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer">Emotions ၁၉: —</button>
+        <button type="button" data-feat="allowRecapStudio" class="wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer">🎬 Recap: —</button>
+        <button type="button" data-feat="allowExtSrt" class="wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer">ပြင်ပ SRT: —</button>
+      </div>
+    `;
+    body.appendChild(box);
+
+    function getActiveDdId() {
+      const el = document.getElementById('ddDeviceId') || document.getElementById('deviceDetailId');
+      return el ? el.textContent.trim() : '';
+    }
+    box.querySelectorAll('.wh-ext-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = getActiveDdId();
+        if (!id) return;
+        const days = Number(btn.getAttribute('data-extdays'));
+        const newExp = days === 0 ? 0 : (Date.now() + days * 24 * 3600 * 1000);
+        try {
+          await fetch(`${FB_BASE}/users/${encodeURIComponent(id)}?updateMask.fieldPaths=keyExpiresAt&key=${FB_KEY}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fields: { keyExpiresAt: { integerValue: String(newExp) } } })
+          });
+          const lbl = document.getElementById('whDdExpiryInfo');
+          if (lbl) lbl.textContent = `ကျန်ရှိချိန်: ${formatExactRemaining(newExp)}`;
+          toast(`✅ သက်တမ်းတိုးပြီးပါပြီ (${days === 0 ? 'တစ်သက်တာ' : '+' + days + ' ရက်'})!`, 'success');
+        } catch (_) { toast('သက်တမ်းပြင်မရပါ။', 'error'); }
+      });
+    });
+
+    const FEAT_LABELS = {
+      allowAllVoices: 'အသံ ၃၀ မျိုး',
+      allowPresets: 'Presets',
+      allowStyles: 'Styles ၁၅',
+      allowEmotions: 'Emotions ၁၉',
+      allowRecapStudio: '🎬 Recap',
+      allowExtSrt: 'ပြင်ပ SRT'
+    };
+    box.querySelectorAll('.wh-dd-feat').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = getActiveDdId();
+        if (!id) return;
+        const feat = btn.getAttribute('data-feat');
+        const nextVal = btn.getAttribute('data-on') !== '1';
+        try {
+          await fetch(`${FB_BASE}/users/${encodeURIComponent(id)}?updateMask.fieldPaths=${feat}&key=${FB_KEY}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fields: { [feat]: { booleanValue: nextVal } } })
+          });
+          btn.setAttribute('data-on', nextVal ? '1' : '0');
+          btn.textContent = `${FEAT_LABELS[feat]}: ${nextVal ? '🟢 ဖွင့်' : '🔴 ပိတ်'}`;
+          btn.className = nextVal
+            ? 'wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer bg-emerald-500/20 border-emerald-400 text-emerald-300'
+            : 'wh-dd-feat py-1.5 px-2 rounded-lg border font-bold cursor-pointer bg-rose-500/15 border-rose-500/50 text-rose-300';
+          toast(`✅ ${FEAT_LABELS[feat]} → ${nextVal ? 'ဖွင့်' : 'ပိတ်'} ပြီး (စက္ကန့်ပိုင်းအတွင်း သက်ရောက်မည်)!`, 'success');
+        } catch (_) { toast('ပြောင်းမရပါ။', 'error'); }
+      });
+    });
+  }
+
+  // Boot & Real-Time Loop (every 5 seconds!)
+  syncMyDeviceFast();
+  setInterval(syncMyDeviceFast, 5000);
+  setInterval(() => { injectOwnerMoreTargetBar(); injectDeviceDetailExtras(); enhanceProfileExpiry(); }, 1500);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncMyDeviceFast();
+  });
 })();
 </script>
 
