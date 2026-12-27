@@ -45,8 +45,8 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '7.1.1';
-    const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
+    const APP_VERSION = '7.3.1';
+    const OWNER_KEY_SHA256 = 'effe54f274566f1c5208732cf6a836a8465f052aff0c3f690e590d6250b09909';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
     const LAST_LOGIN_KEY_STORE = 'mr_wai_hla_last_login_key_v6';
@@ -726,7 +726,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.1.1</span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.3.1</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -756,6 +756,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <button id="jumpExtSrtBtn" type="button" title="ပြင်ပအသံဖိုင် → SRT ထုတ်ရန်" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40 hover:bg-cyan-500/25">
           <i data-lucide="file-audio" class="w-4 h-4"></i>
           <span>ပြင်ပ SRT</span>
+        </button>
+
+        <!-- Premium: 1GB Recap & Transcript Studio -->
+        <button id="openRecapStudioBtn" type="button" title="1GB Video/Audio → Transcript & Gemini ဘာသာပြန် Studio" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-gradient-to-r from-fuchsia-500/20 to-indigo-500/20 text-fuchsia-300 border-fuchsia-500/40 hover:border-fuchsia-400">
+          <span>🎬</span>
+          <span id="openRecapStudioLabel">Recap Studio</span>
         </button>
 
         <!-- Install / App Guide Button -->
@@ -907,7 +913,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       </div>
 
       <!-- SAVED VOICE + STYLE + EMOTION PRESETS -->
-      <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-2xl p-3 sm:p-3.5 shadow-sm space-y-2.5">
+      <div id="presetCardBox" class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-2xl p-3 sm:p-3.5 shadow-sm space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5">
             <span class="text-sm">⭐</span>
@@ -1019,7 +1025,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4 text-indigo-500"></i>
-            <h2 class="text-sm font-bold">အသံဖတ်မည့် စာသား (စာလုံးရေ ၅၀,၀၀၀ အထိ)</h2>
+            <h2 id="scriptCardTitle" class="text-sm font-bold">အသံဖတ်မည့် စာသား (စာလုံးရေ ၅၀,၀၀၀ အထိ)</h2>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <select id="languageSelect" title="ဘာသာစကား ရွေးချယ်ရန် (၁၀ မျိုး)" class="bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 rounded-lg px-2 py-1 text-[11px] font-semibold cursor-pointer">
@@ -1590,7 +1596,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     // =========================================================================
     (function setupPwa() {
       try {
-        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.1.1.1';
+        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.3.1.1';
         if (isHttp && 'serviceWorker' in navigator) {
           window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
@@ -3022,13 +3028,14 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     }
 
     function updateScriptStats() {
+      const maxC = (typeof window.__whGetMaxScriptChars === 'function') ? window.__whGetMaxScriptChars() : 50000;
       const len = dom.scriptInput.value.length;
-      const pct = Math.min(100, (len / 30000) * 100);
-      dom.charCountText.textContent = `${len.toLocaleString()} / 50,000`;
+      const pct = Math.min(100, (len / Math.max(1, maxC)) * 100);
+      dom.charCountText.textContent = `${len.toLocaleString()} / ${maxC.toLocaleString()}`;
       dom.charProgressBar.style.width = `${pct}%`;
       dom.charProgressBar.classList.remove('bg-indigo-500', 'bg-amber-500', 'bg-rose-500');
-      if (len > 9000) dom.charProgressBar.classList.add('bg-rose-500');
-      else if (len > 7500) dom.charProgressBar.classList.add('bg-amber-500');
+      if (len >= maxC * 0.9) dom.charProgressBar.classList.add('bg-rose-500');
+      else if (len >= maxC * 0.75) dom.charProgressBar.classList.add('bg-amber-500');
       else dom.charProgressBar.classList.add('bg-indigo-500');
 
       const spd = Math.max(0.5, Number(state.speechSpeed || 1.0));
@@ -4222,7 +4229,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const el = dom.scriptInput, start = el.selectionStart ?? el.value.length, end = el.selectionEnd ?? el.value.length;
         const next = el.value.slice(0, start) + tag + el.value.slice(end);
         if (next.length <= 30000) { el.value = next; el.focus(); el.setSelectionRange(start + tag.length, start + tag.length); updateScriptStats(); }
-        else showToast('စာလုံးရေ ၅၀,၀၀၀ ပြည့်နေပြီ ဖြစ်ပါသည်။', 'warning');
+        else { const _mc = (typeof window.__whGetMaxScriptChars === 'function') ? window.__whGetMaxScriptChars() : 50000; showToast(`စာလုံးရေ ${_mc.toLocaleString()} ပြည့်နေပြီ ဖြစ်ပါသည်။`, 'warning'); }
       });
 
       dom.scriptInput.addEventListener('input', updateScriptStats);
@@ -4414,7 +4421,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.1.1 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.3.1 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -6105,7 +6112,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1">
-          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v7.1.1 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v7.3.1 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
           <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
             <li><strong>Free vs Premium User Tier:</strong> Device စာရင်းမှာ <strong>Device နာမည်</strong> အတိအကျပြပြီး 1 ချက်နှိပ် <code>Free ↔ Premium</code> ပြောင်းနိုင်ပါပြီ (Free = အသံ ၄ မျိုး + ရိုးရှင်း TTS/SRT၊ Premium = Auto အကုန်ဖွင့်)။</li>
             <li><strong>Gemini &amp; Groq Key အရေအတွက် ကန့်သတ်:</strong> <code>Max Gemini Keys</code> နဲ့ <code>Max Groq Keys</code> သတ်မှတ်ထားရင် အဲဒီအရေအတွက်အထိသာ တကယ်သုံး/ထည့်ခွင့်ရှိပါမည်။</li>
@@ -6710,7 +6717,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const scriptEl = document.getElementById('scriptInput');
         if (scriptEl) {
           if (!isOwner && rc.maxScriptChars > 0) scriptEl.setAttribute('maxlength', String(rc.maxScriptChars));
-          else scriptEl.setAttribute('maxlength', '50000');
+          else { const _mc = (typeof window.__whGetMaxScriptChars === 'function') ? window.__whGetMaxScriptChars() : 50000; scriptEl.setAttribute('maxlength', String(_mc)); }
         }
 
         applyModelFilters();
@@ -6775,7 +6782,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const lastPing = localStorage.getItem('wh_fb_ping_day');
         const today = new Date().toISOString().slice(0, 10);
         if (lastPing !== today) {
-          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.1.1' } }).then(ok => {
+          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.3.1' } }).then(ok => {
             if (ok) localStorage.setItem('wh_fb_ping_day', today);
           }).catch(() => {});
         }
@@ -6833,7 +6840,14 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         fbBtn.type = 'button';
         fbBtn.className = 'w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/35 cursor-pointer transition-colors';
         fbBtn.textContent = '🔥 Owner Full Remote Control';
-        fbBtn.addEventListener('click', async () => {
+        fbBtn.classList.add('hidden');
+        fbBtn.addEventListener('click', async (ev) => {
+          if (typeof authState === 'undefined' || !authState || !authState.isOwner) {
+            ev.stopImmediatePropagation();
+            ev.preventDefault();
+            if (typeof showToast === 'function') showToast('⛔ Owner Only — ဝင်ရောက်ခွင့်မရှိပါ။', 'error');
+            return;
+          }
           const m = document.getElementById('fbControlModal');
           fillModalFromRc(getRemoteState());
           if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
@@ -8283,7 +8297,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               fields: {
                 deviceName: { stringValue: myName },
                 lastSeen: { stringValue: new Date().toISOString() },
-                version: { stringValue: '7.1.1' }
+                version: { stringValue: '7.3.1' }
               }
             })
           }).catch(() => {});
@@ -8367,7 +8381,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.1.1) -->
+  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.3.1) -->
   <div id="deviceDetailModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="h-1 w-full rainbow-bar"></div>
@@ -8535,7 +8549,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           const rawKey = (keyEl?.value || '').trim();
           const rawName = (nameEl?.value || '').trim();
           // Skip strict check for Owner master key if user is Owner
-          if (rawKey.toUpperCase().startsWith('WH-OWNER-')) return;
+          if (rawKey.toUpperCase().startsWith('WH-OWNER-') || rawKey.toUpperCase().startsWith('WS-OWNER-')) return;
           if (isInvalidName(rawName)) {
             ev.stopImmediatePropagation();
             ev.preventDefault();
@@ -8659,7 +8673,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const devName = (typeof authState !== 'undefined' && authState?.deviceName) ? String(authState.deviceName).trim() : '';
         const fields = {
           lastSeen: { stringValue: new Date().toISOString() },
-          version: { stringValue: '7.1.1' },
+          version: { stringValue: '7.3.1' },
           todayGens: { integerValue: String(todayGens) },
           todayChars: { integerValue: String(todayChars) },
           totalGens: { integerValue: String(totalGens) },
@@ -9031,7 +9045,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.1.1');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.3.1');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -9054,7 +9068,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-<!-- ===== v7.1.1 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
+<!-- ===== v7.3.1 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
 <script>
 (function () {
   const LOCK_MSG = '🔒 သော့ခတ်ထားသည် · Premium Key သမားများအတွက်သာ';
@@ -9452,6 +9466,837 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     }
     return { ok: true };
   };
+})();
+</script>
+
+
+<!-- ===== v7.3.1 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
+<script>
+(function () {
+  const FREE_VOICES = new Set(['Kore', 'Charon', 'Zephyr', 'Puck']);
+  const TIER_KEY = 'wh_my_device_tier_v69';
+  const MY_OV_KEY = 'wh_my_device_override_v7';
+  const TG_URL = 'https://t.me/waihla42';
+
+  function isOwnerNow() {
+    try { return !!(typeof authState !== 'undefined' && authState && authState.isOwner); } catch (_) { return false; }
+  }
+  function getMyOv() {
+    try { return JSON.parse(localStorage.getItem(MY_OV_KEY) || 'null') || {}; } catch (_) { return {}; }
+  }
+  function getTierNow() {
+    if (isOwnerNow()) return 'owner';
+    const ov = getMyOv();
+    if (ov.tier === 'premium' || ov.tier === 'free') return ov.tier;
+    try {
+      const rt = localStorage.getItem(TIER_KEY);
+      if (rt === 'premium' || rt === 'free') return rt;
+    } catch (_) {}
+    try {
+      const k = (typeof authState !== 'undefined' && authState && authState.key) ? String(authState.key).toUpperCase() : '';
+      if (k.includes('PRO') || k.includes('PREM') || k.includes('VIP')) return 'premium';
+    } catch (_) {}
+    return 'free';
+  }
+  function isFreeNow() {
+    return getTierNow() === 'free';
+  }
+  function toBurmeseDigits(n) {
+    const map = '၀၁၂၃၄၅၆၇၈၉';
+    return String(n).replace(/\d/g, d => map[Number(d)]);
+  }
+
+  // Global helper used by updateScriptStats(), maxlength, placeholder & toast
+  window.__whGetMaxScriptChars = function () {
+    if (isOwnerNow()) return 50000;
+    const ov = getMyOv();
+    if (Number(ov.maxChars) > 0) return Number(ov.maxChars);
+    if (isFreeNow()) return 3000;
+    return 50000;
+  };
+
+  function syncScriptLimitUI() {
+    const maxC = window.__whGetMaxScriptChars();
+    const maxMy = toBurmeseDigits(maxC.toLocaleString());
+    const ta = document.getElementById('scriptInput');
+    if (ta) {
+      ta.setAttribute('maxlength', String(maxC));
+      if (isFreeNow()) {
+        ta.setAttribute('placeholder', `ဒီနေရာမှာ အသံထုတ်လိုတဲ့ မြန်မာစာ သို့မဟုတ် အင်္ဂလိပ်စာကို ရိုက်ထည့်ပါ (Free Key: စာလုံးရေ ${maxMy} အထိ)...`);
+        if (ta.value.length > maxC) {
+          ta.value = ta.value.slice(0, maxC);
+        }
+      } else {
+        ta.setAttribute('placeholder', `ဒီနေရာမှာ အသံထုတ်လိုတဲ့ မြန်မာစာ သို့မဟုတ် အင်္ဂလိပ်စာကို ရိုက်ထည့်ပါ (စာလုံးရေ ${maxMy} အထိ)...`);
+      }
+    }
+    const h2 = document.getElementById('scriptCardTitle');
+    if (h2) {
+      h2.textContent = isFreeNow()
+        ? `အသံဖတ်မည့် စာသား (Free Key: ${maxMy} အထိ)`
+        : `အသံဖတ်မည့် စာသား (စာလုံးရေ ${maxMy} အထိ)`;
+    }
+    const cnt = document.getElementById('charCountText');
+    if (cnt && ta) {
+      cnt.textContent = `${ta.value.length.toLocaleString()} / ${maxC.toLocaleString()}`;
+    }
+  }
+
+  function ensureMoreBar() {
+    const existing = document.getElementById('whFreeMoreWrap');
+    if (existing) return existing;
+    const anchor = document.getElementById('presetCardBox')
+      || document.getElementById('contentStyleCardBox')
+      || document.getElementById('contentModeGrid')?.closest('.rounded-2xl');
+    if (!anchor || !anchor.parentNode) return null;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'whFreeMoreWrap';
+    wrap.className = 'hidden bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-2xl p-3 shadow-sm space-y-2.5';
+    wrap.innerHTML = `
+      <button id="whFreeMoreToggleBtn" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-between gap-2 bg-slate-100 dark:bg-studio-panel/80 border border-slate-300/60 dark:border-studio-border text-slate-700 dark:text-slate-200 hover:border-indigo-500/60 cursor-pointer transition-all">
+        <span class="flex items-center gap-1.5"><span>🔒</span><span>More · ပိတ်ထားသော Premium Feature များ ကြည့်ရန်</span></span>
+        <span id="whFreeMoreArrow" class="text-indigo-400">▾</span>
+      </button>
+      <div id="whFreeMoreDrawer" class="hidden space-y-2.5 pt-1">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] font-bold">
+          <div class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-studio-panel/60 border border-amber-500/30 text-amber-300">🔒 အသံမော်ဒယ် ၂၆ မျိုး</div>
+          <div class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-studio-panel/60 border border-amber-500/30 text-amber-300">🔒 Preset သိမ်းခြင်း</div>
+          <div class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-studio-panel/60 border border-amber-500/30 text-amber-300">🔒 Content Style ၁၅ မျိုး</div>
+          <div class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-studio-panel/60 border border-amber-500/30 text-amber-300">🔒 Emotion ၁၉ မျိုး</div>
+          <div class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-studio-panel/60 border border-amber-500/30 text-amber-300">🔒 Tone · Custom · Tags</div>
+          <div class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-studio-panel/60 border border-amber-500/30 text-amber-300">🔒 ပြင်ပ SRT · Script စီ</div>
+        </div>
+        <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/35 space-y-2 text-center">
+          <div class="text-xs font-extrabold text-indigo-300">Premium Key လိုချင်ပါက Admin ကို ဆက်သွယ်ပါ</div>
+          <div class="text-[10px] text-slate-400">Owner ဖွင့်ပေးတာနဲ့ အထက်ပါ Feature တွေ အလိုအလျောက် ပြန်ပေါ်လာပါမယ်။</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+            <button id="whMoreChatAdminBtn" type="button" class="py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 cursor-pointer">
+              💬 Admin နှင့် တိုက်ရိုက် Chat ပို့ရန်
+            </button>
+            <a id="whMoreTelegramAdminBtn" href="${TG_URL}" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-sky-500 to-cyan-500 hover:opacity-95 inline-flex items-center justify-center">
+              ✈️ စော်ချစ်ကောင် Admin ကို ဆက်သွယ်ရန်
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+    anchor.parentNode.insertBefore(wrap, anchor);
+
+    const tBtn = wrap.querySelector('#whFreeMoreToggleBtn');
+    const drawer = wrap.querySelector('#whFreeMoreDrawer');
+    const arrow = wrap.querySelector('#whFreeMoreArrow');
+    tBtn?.addEventListener('click', () => {
+      const open = drawer.classList.toggle('hidden') === false;
+      if (arrow) arrow.textContent = open ? '▴' : '▾';
+    });
+    wrap.querySelector('#whMoreChatAdminBtn')?.addEventListener('click', () => {
+      const cBtn = document.getElementById('openAdminChatBtn');
+      if (cBtn) cBtn.click();
+      else if (typeof showToast === 'function') showToast('Profile ထဲမှ Chat ခလုတ်ကို ဖွင့်နိုင်ပါသည်', 'info');
+    });
+    return wrap;
+  }
+
+  function applyCleanFreeUI() {
+    const free = isFreeNow();
+    const ov = getMyOv();
+
+    // 1. Dynamic 3,000 / 50,000 script limit UI
+    syncScriptLimitUI();
+
+    // 2. Cleanly hide cluttered locked cards behind single More ▾ bar for Free users
+    const presetCard = document.getElementById('presetCardBox');
+    if (presetCard) presetCard.classList.toggle('hidden', free && ov.allowPresets !== true);
+
+    const styleCard = document.getElementById('contentStyleCardBox') || document.getElementById('contentModeGrid')?.closest('.rounded-2xl');
+    if (styleCard) styleCard.classList.toggle('hidden', free && ov.allowStyles !== true);
+
+    // Emotion & Delivery card: keep Speed Slider VISIBLE, hide Emotion/Tone/Custom/VocalTags/LockBanners!
+    const emGrid = document.getElementById('emotionGrid');
+    if (emGrid) emGrid.classList.toggle('hidden', free && ov.allowEmotions !== true);
+    const emBanner = document.getElementById('whV71EmotionLock');
+    if (emBanner) emBanner.classList.toggle('hidden', free);
+    const stBanner = document.getElementById('whV71StyleLock');
+    if (stBanner) stBanner.classList.toggle('hidden', free);
+
+    const energyBox = document.getElementById('energyButtons')?.parentElement;
+    if (energyBox) energyBox.classList.toggle('hidden', free && ov.allowEmotions !== true);
+    const customBox = document.getElementById('customStyleInput')?.parentElement;
+    if (customBox) customBox.classList.toggle('hidden', free && ov.allowEmotions !== true);
+    const vocalBar = document.getElementById('vocalTagsBar');
+    if (vocalBar) vocalBar.classList.toggle('hidden', free && ov.allowEmotions !== true);
+    const vocalBanner = document.getElementById('whV71VocalLock');
+    if (vocalBanner) vocalBanner.classList.toggle('hidden', free);
+    const energyBanner = document.getElementById('whV71EnergyLock');
+    if (energyBanner) energyBanner.classList.toggle('hidden', free);
+
+    // Hide the 26 locked voice cards in the list so only the 4 allowed voices show cleanly!
+    const vList = document.getElementById('voiceListContainer');
+    if (vList) {
+      vList.querySelectorAll('.voice-card').forEach(card => {
+        const vid = card.getAttribute('data-voice-id') || '';
+        const locked = free && ov.allowAllVoices !== true && !FREE_VOICES.has(vid);
+        card.classList.toggle('hidden', locked);
+      });
+    }
+
+    // Show/hide single clean More ▾ bar
+    const moreWrap = ensureMoreBar();
+    if (moreWrap) {
+      moreWrap.classList.toggle('hidden', !free);
+    }
+
+    // Also block Preset save click for Free users (defense in depth)
+    const savePresetBtn = document.getElementById('savePresetBtn');
+    if (savePresetBtn) {
+      savePresetBtn.disabled = free && ov.allowPresets !== true;
+      savePresetBtn.setAttribute('data-wh-locked', (free && ov.allowPresets !== true) ? '1' : '0');
+    }
+  }
+
+  // Block any locked Preset save click
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (!t || !t.closest || isOwnerNow()) return;
+    if (t.closest('#savePresetBtn[data-wh-locked="1"]')) {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      if (typeof showToast === 'function') showToast('🔒 Preset သိမ်းခြင်းသည် Premium Key သမားများအတွက်သာ ဖြစ်ပါသည်', 'warning');
+    }
+  }, true);
+
+  applyCleanFreeUI();
+  setTimeout(applyCleanFreeUI, 500);
+  setTimeout(applyCleanFreeUI, 1600);
+  setTimeout(applyCleanFreeUI, 3600);
+  setInterval(applyCleanFreeUI, 4000);
+  window.addEventListener('storage', applyCleanFreeUI);
+  document.getElementById('scriptInput')?.addEventListener('input', syncScriptLimitUI);
+  window.__whApplyCleanFreeUI = applyCleanFreeUI;
+})();
+</script>
+
+
+<!-- ===== v7.3.1 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
+<div id="recapStudioModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
+  <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-fuchsia-500/40 bg-slate-950/95 text-slate-100 shadow-2xl overflow-hidden">
+    <!-- Top bar -->
+    <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-indigo-950/80 via-slate-950 to-fuchsia-950/70">
+      <div class="min-w-0">
+        <div class="text-sm sm:text-base font-extrabold bg-gradient-to-r from-cyan-300 via-indigo-300 to-fuchsia-300 bg-clip-text text-transparent truncate">
+          🎬 Recap &amp; Transcript Studio
+        </div>
+        <div class="text-[10px] sm:text-[11px] text-slate-400">
+          1GB အထိ MP3/MP4 · Step 1 မူလ Transcript (Groq 20MB) → Step 2 Gemini ဘာသာပြန်/Recap
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="recapMinBtn" type="button" title="Background ထဲ လုပ်ဆောင်ရန် ခဏလျှော့ထားမည်" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+          ─ နောက်ခံ
+        </button>
+        <button id="recapCloseBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500/30 text-slate-200 flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean 2-Step Tabs -->
+    <div class="px-4 pt-3 pb-2 border-b border-slate-800/80 bg-slate-900/50">
+      <div class="grid grid-cols-2 gap-2">
+        <button id="recapTab1Btn" type="button" class="py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-indigo-600 text-white border-indigo-400">
+          ① မူလ Transcript (Groq)
+        </button>
+        <button id="recapTab2Btn" type="button" class="py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:border-indigo-500/60">
+          ② Gemini ဘာသာပြန် &amp; စတိုင်
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll">
+      <!-- STEP 1 PANEL -->
+      <div id="recapPanel1" class="space-y-3">
+        <div class="rounded-2xl border border-dashed border-cyan-500/50 bg-cyan-500/5 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="recapFileInput" class="text-xs font-extrabold text-cyan-300">
+              📁 Video / Audio ဖိုင်ရွေးရန် (MP3, M4A, WAV, OGG, MP4 · 1GB အထိ)
+            </label>
+            <span id="recapFileInfo" class="text-[10px] text-slate-400">ဖိုင်မရွေးရသေးပါ</span>
+          </div>
+          <input id="recapFileInput" type="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.wav,.ogg,.mp4,.mkv" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-600 file:text-white hover:file:bg-cyan-500 cursor-pointer" />
+          <div id="recapMp4Hint" class="hidden text-[10px] px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200">
+            ⚠️ ဖုန်းသုံးသူများ 500MB–1GB MP4 ဆိုလျှင် RAM မလေးစေရန် MP3 အဖြစ် အရင်ပြောင်းထည့်ပါက ပိုမြန်ပြီး စိတ်ချရပါသည်။ (20MB စီ auto ခွဲပို့ပါမည်)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">မူလဘာသာစကား (Source Language)</label>
+              <select id="recapSrcLang" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
+                <option value="">🌐 Auto Detect (အလိုအလျောက် သိမည်)</option>
+                <option value="en">🇺🇸 English</option>
+                <option value="zh">🇨🇳 Chinese (中文)</option>
+                <option value="my">🇲🇲 Burmese (မြန်မာ)</option>
+                <option value="th">🇹🇭 Thai (ไทย)</option>
+                <option value="ja">🇯🇵 Japanese</option>
+                <option value="ko">🇰🇷 Korean</option>
+              </select>
+            </div>
+            <div class="flex items-end gap-2">
+              <button id="recapStartStep1Btn" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-cyan-600 to-indigo-600 hover:opacity-95 cursor-pointer">
+                ▶ မူလ Transcript စထုတ်မည်
+              </button>
+              <button id="recapStopBtn" type="button" class="hidden py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">
+                ■ ရပ်
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1 Progress -->
+        <div id="recapProgBox" class="hidden rounded-xl border border-indigo-500/40 bg-indigo-500/10 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span id="recapProgText" class="text-indigo-200 truncate">အသင့်ဖြစ်ပြီ...</span>
+            <span id="recapProgPct" class="text-cyan-300 font-en">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="recapProgBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-300"></div>
+          </div>
+        </div>
+
+        <!-- Original Transcript Box -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold text-slate-200">📝 မူလဘာသာစကား Transcript (Original)</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="recapDlOrigSrtBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">⬇ မူလ SRT</button>
+              <button id="recapDlOrigTxtBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">⬇ TXT</button>
+              <button id="recapGoStep2Btn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-fuchsia-600 hover:bg-fuchsia-500 text-white cursor-pointer">② ဘာသာပြန်ရန် →</button>
+            </div>
+          </div>
+          <textarea id="recapOrigText" rows="8" placeholder="Step 1 မှ ထွက်လာသော မူလ Transcript ဤနေရာတွင် ပေါ်ပါမည် (သို့) ကိုယ်ပိုင်စာသား တိုက်ရိုက်ကူးထည့်ပြီး Step 2 တွင် ဘာသာပြန်နိုင်ပါသည်။" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-xs leading-relaxed text-slate-100 focus:outline-none focus:border-cyan-500"></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 2 PANEL -->
+      <div id="recapPanel2" class="hidden space-y-3">
+        <div class="rounded-2xl border border-fuchsia-500/40 bg-fuchsia-500/5 p-3.5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">ဘာသာပြန်မည့် ဘာသာစကား (Target Language)</label>
+              <select id="recapTargetLang" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-fuchsia-500">
+                <option value="Burmese (မြန်မာ)" selected>🇲🇲 မြန်မာ (Burmese)</option>
+                <option value="English">🇺🇸 English</option>
+                <option value="Chinese (Simplified 中文)">🇨🇳 Chinese (中文)</option>
+                <option value="Thai (ไทย)">🇹🇭 Thai (ไทย)</option>
+                <option value="Japanese">🇯🇵 Japanese</option>
+                <option value="Korean">🇰🇷 Korean</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">ဘာသာပြန် / Script စတိုင် (၅ မျိုး)</label>
+              <select id="recapStyleSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-fuchsia-500">
+                <option value="faithful">① တိတိကျကျ ဘာသာပြန် (Faithful Translation)</option>
+                <option value="rewrite">② ကိုယ်ပိုင်ဟန် ပြန်ရေး (Storytelling Rewrite)</option>
+                <option value="movie_recap">③ Movie Recap Script (Hook + Plot + Climax)</option>
+                <option value="viral_short">④ Short / Viral Narration (TikTok/Reels)</option>
+                <option value="documentary">⑤ Documentary / News ဟန်</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Minute Selector -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[10px] font-bold text-slate-400">⏱️ အရှည် / မိနစ် ရွေးချယ်ရန် (Recap / Script အတွက်)</span>
+              <span id="recapTargetBudget" class="text-[10px] font-bold text-fuchsia-300">ပုံမှန် အပြည့်အစုံ</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-rmin="0" class="recap-min-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-fuchsia-600 text-white border border-fuchsia-400 cursor-pointer">အပြည့်</button>
+              <button type="button" data-rmin="5" class="recap-min-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">5 မိနစ်</button>
+              <button type="button" data-rmin="10" class="recap-min-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">10 မိနစ်</button>
+              <button type="button" data-rmin="15" class="recap-min-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">15 မိနစ်</button>
+              <button type="button" data-rmin="20" class="recap-min-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">20 မိနစ်</button>
+              <input id="recapCustomMin" type="number" min="1" max="120" placeholder="Custom" class="w-20 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-100 focus:outline-none focus:border-fuchsia-500" />
+            </div>
+          </div>
+
+          <div>
+            <input id="recapCustomPrompt" type="text" placeholder="အပိုညွှန်ကြားချက် (Optional — ဥပမာ - စိတ်လှုပ်ရှားစရာကောင်းအောင် သူငယ်ချင်းကို ပြောပြသလို ရေးပါ...)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-fuchsia-500" />
+          </div>
+
+          <button id="recapRunStep2Btn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-cyan-600 hover:opacity-95 shadow-lg cursor-pointer">
+            ✨ Gemini ဖြင့် ဘာသာပြန် / Script ရေးမည်
+          </button>
+        </div>
+
+        <!-- Step 2 Result -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold text-slate-200">✨ ရလာဒ် (Translated / Recap Script)</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="recapCopyResultBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">📋 Copy</button>
+              <button id="recapDlResultTxtBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">⬇ TXT</button>
+              <button id="recapSendToTtsBtn" type="button" class="px-3 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">🎙️ Voice ထုတ်မည့်နေရာသို့ ပို့မည်</button>
+            </div>
+          </div>
+          <textarea id="recapResultText" rows="9" placeholder="Gemini ဘာသာပြန် / Recap Script ဤနေရာတွင် ပေါ်ပါမည်။" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-xs leading-relaxed text-slate-100 focus:outline-none focus:border-fuchsia-500"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Non-blocking Floating Progress Pill (when working in background while generating Voice TTS) -->
+<button id="recapFloatingPill" type="button" class="hidden fixed bottom-16 right-3 z-[78] px-3 py-2 rounded-full bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white text-[11px] font-extrabold shadow-xl border border-white/20 items-center gap-2 cursor-pointer">
+  <span class="animate-pulse">🎬</span>
+  <span id="recapFloatingText">Recap: 0%</span>
+</button>
+
+<script>
+(function () {
+  const CHUNK_BYTES = 20 * 1024 * 1024; // 20 MB chunk size for Groq Free API
+  const SAVE_KEY = 'wh_recap_studio_draft_v73';
+  const TIER_KEY = 'wh_my_device_tier_v69';
+  const MY_OV_KEY = 'wh_my_device_override_v7';
+
+  let running = false;
+  let cancelFlag = false;
+  let selectedMinutes = 0;
+  let srtSegments = [];
+
+  function isOwnerNow() {
+    try { return !!(typeof authState !== 'undefined' && authState && authState.isOwner); } catch (_) { return false; }
+  }
+  function isFreeNow() {
+    if (isOwnerNow()) return false;
+    try {
+      const ov = JSON.parse(localStorage.getItem(MY_OV_KEY) || 'null');
+      if (ov && (ov.tier === 'premium' || ov.tier === 'free')) return ov.tier === 'free';
+    } catch (_) {}
+    try {
+      const rt = localStorage.getItem(TIER_KEY);
+      if (rt === 'premium' || rt === 'free') return rt === 'free';
+    } catch (_) {}
+    try {
+      const k = (typeof authState !== 'undefined' && authState && authState.key) ? String(authState.key).toUpperCase() : '';
+      if (k.includes('PRO') || k.includes('PREM') || k.includes('VIP')) return false;
+    } catch (_) {}
+    return true;
+  }
+  function getGroqKeyNow() {
+    try { if (typeof state !== 'undefined' && state.groqApiKey && state.groqApiKey.trim()) return state.groqApiKey.trim(); } catch (_) {}
+    const inp = document.getElementById('groqKeyInput') || document.getElementById('groqApiKeyInput');
+    if (inp && inp.value.trim()) return inp.value.split(/[\s,;]+/)[0].trim();
+    try {
+      const saved = localStorage.getItem('wh_groq_api_key') || localStorage.getItem('mr_wai_hla_groq_key') || '';
+      if (saved.trim()) return saved.split(/[\s,;]+/)[0].trim();
+    } catch (_) {}
+    return '';
+  }
+  function getGeminiKeysNow() {
+    try {
+      if (typeof state !== 'undefined' && Array.isArray(state.apiKeys)) {
+        return state.apiKeys.map(k => String(k || '').trim()).filter(Boolean);
+      }
+    } catch (_) {}
+    return [];
+  }
+  function toast(msg, type) {
+    if (typeof showToast === 'function') showToast(msg, type || 'info');
+  }
+  function fmtSrtTime(sec) {
+    const ms = Math.max(0, Math.round(sec * 1000));
+    const h = Math.floor(ms / 3600000);
+    const m = Math.floor((ms % 3600000) / 60000);
+    const s = Math.floor((ms % 60000) / 1000);
+    const r = ms % 1000;
+    const p = (n, w = 2) => String(n).padStart(w, '0');
+    return `${p(h)}:${p(m)}:${p(s)},${p(r, 3)}`;
+  }
+  function buildSrtFromSegments(segs) {
+    return segs.map((s, i) => `${i + 1}\n${fmtSrtTime(s.start)} --> ${fmtSrtTime(s.end)}\n${String(s.text || '').trim()}\n`).join('\n');
+  }
+  function downloadTextFile(text, filename) {
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function saveDraft() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        orig: document.getElementById('recapOrigText')?.value || '',
+        result: document.getElementById('recapResultText')?.value || '',
+        segs: srtSegments.slice(0, 2000)
+      }));
+    } catch (_) {}
+  }
+  function loadDraft() {
+    try {
+      const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      if (!d) return;
+      const o = document.getElementById('recapOrigText');
+      const r = document.getElementById('recapResultText');
+      if (o && !o.value && d.orig) o.value = d.orig;
+      if (r && !r.value && d.result) r.value = d.result;
+      if (Array.isArray(d.segs)) srtSegments = d.segs;
+    } catch (_) {}
+  }
+
+  const modal = document.getElementById('recapStudioModal');
+  const openBtn = document.getElementById('openRecapStudioBtn');
+  const floatPill = document.getElementById('recapFloatingPill');
+  const floatText = document.getElementById('recapFloatingText');
+  const progBox = document.getElementById('recapProgBox');
+  const progText = document.getElementById('recapProgText');
+  const progPct = document.getElementById('recapProgPct');
+  const progBar = document.getElementById('recapProgBar');
+
+  function setProgress(text, pct) {
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    if (progBox) progBox.classList.remove('hidden');
+    if (progText) progText.textContent = text;
+    if (progPct) progPct.textContent = `${p}%`;
+    if (progBar) progBar.style.width = `${p}%`;
+    if (floatText) floatText.textContent = `Recap: ${p}%`;
+  }
+  function showTab(n) {
+    const t1 = document.getElementById('recapTab1Btn');
+    const t2 = document.getElementById('recapTab2Btn');
+    const p1 = document.getElementById('recapPanel1');
+    const p2 = document.getElementById('recapPanel2');
+    if (n === 1) {
+      p1?.classList.remove('hidden'); p2?.classList.add('hidden');
+      if (t1) t1.className = 'py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-indigo-600 text-white border-indigo-400';
+      if (t2) t2.className = 'py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:border-indigo-500/60';
+    } else {
+      p1?.classList.add('hidden'); p2?.classList.remove('hidden');
+      if (t2) t2.className = 'py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-fuchsia-600 text-white border-fuchsia-400';
+      if (t1) t1.className = 'py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:border-indigo-500/60';
+    }
+  }
+  function openModal() {
+    if (isFreeNow()) {
+      toast('🔒 Recap & Transcript Studio သည် Premium Key သမားများအတွက်သာ ဖြစ်ပါသည် (More ▾ ထဲတွင် Admin ကို ဆက်သွယ်နိုင်ပါသည်)', 'warning');
+      return;
+    }
+    loadDraft();
+    modal?.classList.remove('hidden'); modal?.classList.add('flex');
+    floatPill?.classList.add('hidden'); floatPill?.classList.remove('flex');
+  }
+  function minimizeModal() {
+    modal?.classList.add('hidden'); modal?.classList.remove('flex');
+    if (running && floatPill) {
+      floatPill.classList.remove('hidden'); floatPill.classList.add('flex');
+    }
+  }
+
+  openBtn?.addEventListener('click', openModal);
+  floatPill?.addEventListener('click', openModal);
+  document.getElementById('recapCloseBtn')?.addEventListener('click', minimizeModal);
+  document.getElementById('recapMinBtn')?.addEventListener('click', minimizeModal);
+  document.getElementById('recapTab1Btn')?.addEventListener('click', () => showTab(1));
+  document.getElementById('recapTab2Btn')?.addEventListener('click', () => showTab(2));
+  document.getElementById('recapGoStep2Btn')?.addEventListener('click', () => showTab(2));
+
+  // Sync lock icon on header button for Free users
+  function syncHeaderBadge() {
+    const lbl = document.getElementById('openRecapStudioLabel');
+    if (lbl) lbl.textContent = isFreeNow() ? '🔒 Recap' : 'Recap Studio';
+    if (openBtn) openBtn.classList.toggle('opacity-50', isFreeNow());
+  }
+  syncHeaderBadge();
+  setInterval(syncHeaderBadge, 3000);
+
+  // File selector info + MP4 hint
+  document.getElementById('recapFileInput')?.addEventListener('change', (ev) => {
+    const f = ev.target.files?.[0];
+    const info = document.getElementById('recapFileInfo');
+    const hint = document.getElementById('recapMp4Hint');
+    if (!f) { if (info) info.textContent = 'ဖိုင်မရွေးရသေးပါ'; hint?.classList.add('hidden'); return; }
+    const mb = (f.size / (1024 * 1024)).toFixed(1);
+    const parts = Math.max(1, Math.ceil(f.size / CHUNK_BYTES));
+    if (info) info.textContent = `${f.name} · ${mb} MB (${parts} ပိုင်း)`;
+    const isBigVideo = (f.type.startsWith('video/') || /\.(mp4|mkv|webm)$/i.test(f.name)) && f.size > 25 * 1024 * 1024;
+    hint?.classList.toggle('hidden', !isBigVideo);
+  });
+
+  // Step 1: 20MB Chunked Groq Whisper verbose_json (high-accuracy SRT + Original Transcript)
+  document.getElementById('recapStartStep1Btn')?.addEventListener('click', async () => {
+    if (running) return;
+    const f = document.getElementById('recapFileInput')?.files?.[0];
+    if (!f) { toast('Video / Audio ဖိုင် အရင်ရွေးပါ။', 'warning'); return; }
+    const gKey = getGroqKeyNow();
+    if (!gKey) { toast('Keys ထဲမှာ Groq API Key အရင်ထည့်ပါ။', 'warning'); return; }
+    if (f.size > 1024 * 1024 * 1024) { toast('1GB ထက်ကျော်သော ဖိုင်ကို မထောက်ပံ့သေးပါ။', 'error'); return; }
+
+    running = true; cancelFlag = false;
+    srtSegments = [];
+    const origEl = document.getElementById('recapOrigText');
+    const stopBtn = document.getElementById('recapStopBtn');
+    const startBtn = document.getElementById('recapStartStep1Btn');
+    if (origEl) origEl.value = '';
+    stopBtn?.classList.remove('hidden');
+    if (startBtn) startBtn.disabled = true;
+
+    const lang = document.getElementById('recapSrcLang')?.value || '';
+    const totalChunks = Math.max(1, Math.ceil(f.size / CHUNK_BYTES));
+    let timeOffset = 0;
+
+    try {
+      for (let i = 0; i < totalChunks; i++) {
+        if (cancelFlag) { toast('လုပ်ဆောင်မှု ရပ်တန့်လိုက်ပါပြီ။', 'warning'); break; }
+        const start = i * CHUNK_BYTES;
+        const end = Math.min(f.size, start + CHUNK_BYTES);
+        const slice = f.slice(start, end, f.type || 'audio/mpeg');
+        const ext = (f.name.split('.').pop() || 'mp3').toLowerCase();
+        setProgress(`Groq နားထောင်နေသည်... (${i + 1}/${totalChunks} ပိုင်း)`, (i / totalChunks) * 100);
+
+        const fd = new FormData();
+        fd.append('file', slice, `chunk_${i + 1}.${ext}`);
+        fd.append('model', 'whisper-large-v3-turbo');
+        fd.append('response_format', 'verbose_json');
+        fd.append('timestamp_granularities[]', 'segment');
+        if (lang) fd.append('language', lang);
+
+        const resp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${gKey}` },
+          body: fd
+        });
+        if (!resp.ok) {
+          const errTxt = await resp.text().catch(() => '');
+          throw new Error(`Groq Error (${resp.status}): ${errTxt.slice(0, 120)}`);
+        }
+        const data = await resp.json();
+        const segs = Array.isArray(data.segments) ? data.segments : [];
+        let maxEnd = 0;
+        segs.forEach(s => {
+          const sEnd = Number(s.end || 0);
+          if (sEnd > maxEnd) maxEnd = sEnd;
+          srtSegments.push({
+            start: timeOffset + Number(s.start || 0),
+            end: timeOffset + sEnd,
+            text: String(s.text || '').trim()
+          });
+        });
+        const chunkText = String(data.text || '').trim();
+        if (origEl && chunkText) {
+          origEl.value += (origEl.value ? '\n\n' : '') + chunkText;
+        }
+        timeOffset += Number(data.duration || maxEnd || 0);
+        saveDraft();
+        setProgress(`ပြီးစီး: ${i + 1}/${totalChunks} ပိုင်း`, ((i + 1) / totalChunks) * 100);
+      }
+      if (!cancelFlag) toast('✅ မူလ Transcript + တိကျသော SRT ထုတ်ပြီးပါပြီ! Step 2 တွင် ဘာသာပြန်နိုင်ပါသည်။', 'success');
+    } catch (err) {
+      toast(String(err.message || err), 'error');
+      setProgress(`အမှားဖြစ်ပေါ်သည်: ${err.message}`, 0);
+    } finally {
+      running = false;
+      stopBtn?.classList.add('hidden');
+      if (startBtn) startBtn.disabled = false;
+      floatPill?.classList.add('hidden'); floatPill?.classList.remove('flex');
+    }
+  });
+
+  document.getElementById('recapStopBtn')?.addEventListener('click', () => { cancelFlag = true; });
+  document.getElementById('recapDlOrigSrtBtn')?.addEventListener('click', () => {
+    if (!srtSegments.length) { toast('ထုတ်ထားသော SRT မရှိသေးပါ။', 'warning'); return; }
+    downloadTextFile(buildSrtFromSegments(srtSegments), 'Wai-Hla-Original.srt');
+  });
+  document.getElementById('recapDlOrigTxtBtn')?.addEventListener('click', () => {
+    const t = document.getElementById('recapOrigText')?.value.trim();
+    if (!t) { toast('Transcript စာသား မရှိသေးပါ။', 'warning'); return; }
+    downloadTextFile(t, 'Wai-Hla-Original-Transcript.txt');
+  });
+
+  // Minute buttons
+  const budgetLbl = document.getElementById('recapTargetBudget');
+  function updateMinuteBudget(mins) {
+    selectedMinutes = Math.max(0, Number(mins) || 0);
+    if (!budgetLbl) return;
+    if (selectedMinutes > 0) {
+      const approxChars = selectedMinutes * 700;
+      budgetLbl.textContent = `ပစ်မှတ်: ${selectedMinutes} မိနစ် (~${approxChars.toLocaleString()} စာလုံး)`;
+    } else {
+      budgetLbl.textContent = 'ပုံမှန် အပြည့်အစုံ';
+    }
+  }
+  document.querySelectorAll('.recap-min-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.recap-min-btn').forEach(b => {
+        b.className = 'recap-min-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer';
+      });
+      btn.className = 'recap-min-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-fuchsia-600 text-white border border-fuchsia-400 cursor-pointer';
+      const customInp = document.getElementById('recapCustomMin');
+      if (customInp) customInp.value = '';
+      updateMinuteBudget(btn.getAttribute('data-rmin'));
+    });
+  });
+  document.getElementById('recapCustomMin')?.addEventListener('input', (ev) => {
+    updateMinuteBudget(ev.target.value);
+  });
+
+  // Step 2: Gemini Translate & Style Studio
+  const STYLE_PROMPTS = {
+    faithful: 'Translate accurately and naturally sentence by sentence without dropping key facts or dialogue meaning.',
+    rewrite: 'Rewrite naturally in engaging, fluent storytelling prose in your own captivating voice while keeping all facts accurate.',
+    movie_recap: 'Write an exciting Movie Recap narration script with a strong opening Hook, clear chronological Plot summary, tense Climax, and satisfying Ending.',
+    viral_short: 'Write a punchy, high-retention TikTok/Reels/Shorts voice-over script with an instant 3-second hook and tight pacing.',
+    documentary: 'Write a calm, authoritative, well-paced documentary/news narration script.'
+  };
+
+  document.getElementById('recapRunStep2Btn')?.addEventListener('click', async () => {
+    const orig = (document.getElementById('recapOrigText')?.value || '').trim();
+    if (!orig) { toast('Step 1 မူလ Transcript စာသား အရင်ထည့်ပါ။', 'warning'); showTab(1); return; }
+    const gKeys = getGeminiKeysNow();
+    if (!gKeys.length) { toast('Keys ထဲမှာ Gemini API Key အရင်ထည့်ပါ။', 'warning'); return; }
+
+    const targetLang = document.getElementById('recapTargetLang')?.value || 'Burmese (မြန်မာ)';
+    const styleKey = document.getElementById('recapStyleSelect')?.value || 'faithful';
+    const customNote = (document.getElementById('recapCustomPrompt')?.value || '').trim();
+    const minNote = selectedMinutes > 0
+      ? `Target spoken duration: approximately ${selectedMinutes} minutes (~${selectedMinutes * 700} characters in ${targetLang}).`
+      : 'Keep the full detail and pacing proportional to the source transcript.';
+
+    const btn = document.getElementById('recapRunStep2Btn');
+    const outEl = document.getElementById('recapResultText');
+    if (btn) btn.disabled = true;
+    if (outEl) outEl.value = 'Gemini ဘာသာပြန် / Script ရေးနေပါသည်...';
+
+    const prompt = [
+      `You are an expert professional script writer and translator.`,
+      `Target language: ${targetLang}.`,
+      `Style instruction: ${STYLE_PROMPTS[styleKey] || STYLE_PROMPTS.faithful}`,
+      minNote,
+      customNote ? `Extra user instruction: ${customNote}` : '',
+      `Output ONLY the final ready-to-read script in ${targetLang} (no markdown headers, no notes, no preamble).`,
+      `\nSOURCE TRANSCRIPT:\n${orig.slice(0, 120000)}`
+    ].filter(Boolean).join('\n');
+
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    let successText = '';
+    let lastErr = '';
+
+    try {
+      outer: for (let ki = 0; ki < gKeys.length; ki++) {
+        for (const m of models) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(gKeys[ki])}`;
+            const r = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            if (!r.ok) { lastErr = `HTTP ${r.status}`; continue; }
+            const j = await r.json();
+            const txt = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+            if (txt) { successText = txt; break outer; }
+          } catch (e) { lastErr = String(e.message || e); }
+        }
+      }
+      if (!successText) throw new Error(lastErr || 'Gemini မှ အဖြေမရပါ။');
+      if (outEl) outEl.value = successText;
+      saveDraft();
+      toast('✅ Gemini ဘာသာပြန် / Script ရေးပြီးပါပြီ!', 'success');
+    } catch (e) {
+      if (outEl) outEl.value = '';
+      toast(`Gemini Error: ${e.message}`, 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  document.getElementById('recapCopyResultBtn')?.addEventListener('click', () => {
+    const t = document.getElementById('recapResultText')?.value || '';
+    if (!t) return;
+    navigator.clipboard?.writeText(t).then(() => toast('📋 Copy ကူးပြီးပါပြီ!', 'success'));
+  });
+  document.getElementById('recapDlResultTxtBtn')?.addEventListener('click', () => {
+    const t = document.getElementById('recapResultText')?.value.trim();
+    if (!t) { toast('ဘာသာပြန်စာသား မရှိသေးပါ။', 'warning'); return; }
+    downloadTextFile(t, 'Wai-Hla-Recap-Script.txt');
+  });
+  document.getElementById('recapSendToTtsBtn')?.addEventListener('click', () => {
+    const t = document.getElementById('recapResultText')?.value.trim() || document.getElementById('recapOrigText')?.value.trim();
+    if (!t) { toast('ပို့ရန် စာသား မရှိသေးပါ။', 'warning'); return; }
+    const sc = document.getElementById('scriptInput');
+    if (sc) {
+      sc.value = t;
+      sc.dispatchEvent(new Event('input', { bubbles: true }));
+      if (typeof updateScriptStats === 'function') updateScriptStats();
+      minimizeModal();
+      sc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('🎙️ Voice ထုတ်မည့်နေရာသို့ ပို့ပြီးပါပြီ! Script စီ / အသံထုတ်နိုင်ပါသည်။', 'success');
+    }
+  });
+
+  document.getElementById('recapOrigText')?.addEventListener('input', saveDraft);
+  document.getElementById('recapResultText')?.addEventListener('input', saveDraft);
+})();
+</script>
+
+
+<!-- ===== v7.3.1 STRICT OWNER-ONLY SECURITY LOCK ===== -->
+<script>
+(function () {
+  function isRealOwner() {
+    try { return !!(typeof authState !== 'undefined' && authState && authState.loggedIn && authState.isOwner === true); }
+    catch (_) { return false; }
+  }
+  function enforceOwnerOnlyUI() {
+    const owner = isRealOwner();
+    const fbBtn = document.getElementById('openFbControlBtn');
+    if (fbBtn) {
+      fbBtn.classList.toggle('hidden', !owner);
+      fbBtn.style.display = owner ? '' : 'none';
+    }
+    const ownerPanelBtn = document.getElementById('ownerPanelBtn');
+    if (ownerPanelBtn) {
+      ownerPanelBtn.classList.toggle('hidden', !owner);
+      ownerPanelBtn.style.display = owner ? '' : 'none';
+    }
+    if (!owner) {
+      const fbModal = document.getElementById('fbControlModal');
+      if (fbModal && !fbModal.classList.contains('hidden')) {
+        fbModal.classList.add('hidden');
+        fbModal.classList.remove('flex');
+      }
+      const opModal = document.getElementById('ownerPanelModal');
+      if (opModal && !opModal.classList.contains('hidden')) {
+        opModal.classList.add('hidden');
+        opModal.classList.remove('flex');
+      }
+      const ddModal = document.getElementById('deviceDetailModal');
+      if (ddModal && !ddModal.classList.contains('hidden')) {
+        ddModal.classList.add('hidden');
+        ddModal.classList.remove('flex');
+      }
+    }
+  }
+  // Capture-phase guard on any Owner-only buttons/actions
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    if (isRealOwner()) return;
+    if (t.closest('#openFbControlBtn, #ownerPanelBtn, #fbSaveSyncBtn, #ownerAllOnBtn, #ownerAllOffBtn')) {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      enforceOwnerOnlyUI();
+      if (typeof showToast === 'function') showToast('⛔ Owner Only — ဝင်ရောက်ခွင့်မရှိပါ။', 'error');
+    }
+  }, true);
+
+  // Also ensure old WH-OWNER- prefix bypass in v7.0 login name check accepts new WS-OWNER-
+  enforceOwnerOnlyUI();
+  setTimeout(enforceOwnerOnlyUI, 300);
+  setTimeout(enforceOwnerOnlyUI, 1200);
+  setInterval(enforceOwnerOnlyUI, 1500);
+  window.addEventListener('storage', enforceOwnerOnlyUI);
+  document.addEventListener('visibilitychange', enforceOwnerOnlyUI);
 })();
 </script>
 

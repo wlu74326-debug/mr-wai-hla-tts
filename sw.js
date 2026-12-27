@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr-wai-hla-v7.1.1';
+const CACHE_NAME = 'mr-wai-hla-v7.3.1';
 const CORE_ASSETS = [
   './',
   './index.html',
