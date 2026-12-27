@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '7.0.0';
+    const APP_VERSION = '7.1.1';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -726,7 +726,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.0.0</span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.1.1</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -1590,7 +1590,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     // =========================================================================
     (function setupPwa() {
       try {
-        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.1.1.1';
         if (isHttp && 'serviceWorker' in navigator) {
           window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
@@ -4414,7 +4414,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.0.0 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.1.1 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -6105,7 +6105,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1">
-          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v7.0.0 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v7.1.1 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
           <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
             <li><strong>Free vs Premium User Tier:</strong> Device စာရင်းမှာ <strong>Device နာမည်</strong> အတိအကျပြပြီး 1 ချက်နှိပ် <code>Free ↔ Premium</code> ပြောင်းနိုင်ပါပြီ (Free = အသံ ၄ မျိုး + ရိုးရှင်း TTS/SRT၊ Premium = Auto အကုန်ဖွင့်)။</li>
             <li><strong>Gemini &amp; Groq Key အရေအတွက် ကန့်သတ်:</strong> <code>Max Gemini Keys</code> နဲ့ <code>Max Groq Keys</code> သတ်မှတ်ထားရင် အဲဒီအရေအတွက်အထိသာ တကယ်သုံး/ထည့်ခွင့်ရှိပါမည်။</li>
@@ -6775,7 +6775,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const lastPing = localStorage.getItem('wh_fb_ping_day');
         const today = new Date().toISOString().slice(0, 10);
         if (lastPing !== today) {
-          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.0.0' } }).then(ok => {
+          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.1.1' } }).then(ok => {
             if (ok) localStorage.setItem('wh_fb_ping_day', today);
           }).catch(() => {});
         }
@@ -8283,7 +8283,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               fields: {
                 deviceName: { stringValue: myName },
                 lastSeen: { stringValue: new Date().toISOString() },
-                version: { stringValue: '7.0.0' }
+                version: { stringValue: '7.1.1' }
               }
             })
           }).catch(() => {});
@@ -8367,7 +8367,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.0.0) -->
+  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.1.1) -->
   <div id="deviceDetailModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="h-1 w-full rainbow-bar"></div>
@@ -8494,24 +8494,37 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       }
 
       // Auto-logout existing regular users who logged in without a real name
-      setTimeout(() => {
+      function enforceUniqueNameLogout() {
         try {
           if (typeof authState !== 'undefined' && authState && authState.loggedIn && !authState.isOwner) {
             if (isInvalidName(authState.deviceName)) {
               const oldKey = authState.key || '';
-              if (typeof logoutSession === 'function') logoutSession();
-              else {
-                localStorage.removeItem('mr_wai_hla_auth_v6');
+              const msg = 'နာမည်အစစ် (Unique Name) မဖြစ်မနေ ထည့်ပြီး Key အဟောင်းနဲ့ ပြန်ဝင်ပေးပါ။';
+              if (typeof forceLogout === 'function') {
+                forceLogout(msg);
+              } else {
+                try { localStorage.removeItem('mr_wai_hla_auth_session_v6'); } catch (_) {}
+                try { if (typeof idbSettingDelete === 'function') idbSettingDelete('auth_session_v6'); } catch (_) {}
+                authState.loggedIn = false;
+                authState.isOwner = false;
+                authState.key = '';
                 const gate = document.getElementById('loginGateOverlay');
                 if (gate) { gate.classList.remove('hidden'); gate.classList.add('flex'); }
               }
               const keyInp = document.getElementById('loginKeyInput');
               if (keyInp && oldKey) keyInp.value = oldKey;
-              if (typeof showToast === 'function') showToast('နာမည်အစစ် (Unique Name) ထည့်ပြီး Key အဟောင်းနဲ့ ပြန်ဝင်ပေးပါ!', 'warning');
+              const nameInp = document.getElementById('loginDeviceNameInput');
+              if (nameInp && isInvalidName(nameInp.value)) nameInp.value = '';
+              if (typeof showToast === 'function') showToast(msg, 'warning');
             }
           }
         } catch (_) {}
-      }, 1200);
+      }
+      setTimeout(enforceUniqueNameLogout, 1200);
+      setTimeout(enforceUniqueNameLogout, 3500);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') enforceUniqueNameLogout();
+      });
 
       // Intercept login submit to enforce required + unique name
       const loginBtn = document.getElementById('loginSubmitBtn');
@@ -8646,7 +8659,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const devName = (typeof authState !== 'undefined' && authState?.deviceName) ? String(authState.deviceName).trim() : '';
         const fields = {
           lastSeen: { stringValue: new Date().toISOString() },
-          version: { stringValue: '7.0.0' },
+          version: { stringValue: '7.1.1' },
           todayGens: { integerValue: String(todayGens) },
           todayChars: { integerValue: String(todayChars) },
           totalGens: { integerValue: String(totalGens) },
@@ -9018,7 +9031,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.0.0');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.1.1');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -9040,5 +9053,407 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       setInterval(() => { pollMyDeviceDoc(); }, 20000);
     })();
   </script>
+
+<!-- ===== v7.1.1 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
+<script>
+(function () {
+  const LOCK_MSG = '🔒 သော့ခတ်ထားသည် · Premium Key သမားများအတွက်သာ';
+  const FREE_VOICES = new Set(['Kore', 'Charon', 'Zephyr', 'Puck']);
+  const TIER_KEY = 'wh_my_device_tier_v69';
+  const V69_KEY = 'wh_v69_control_state';
+  const MY_OV_KEY = 'wh_my_device_override_v7';
+
+  function isOwnerNow() {
+    try { return !!(typeof authState !== 'undefined' && authState && authState.isOwner); } catch (_) { return false; }
+  }
+  function getTierNow() {
+    if (isOwnerNow()) return 'owner';
+    try {
+      const ov = JSON.parse(localStorage.getItem(MY_OV_KEY) || 'null');
+      if (ov && (ov.tier === 'premium' || ov.tier === 'free')) return ov.tier;
+    } catch (_) {}
+    try {
+      const rt = localStorage.getItem(TIER_KEY);
+      if (rt === 'premium' || rt === 'free') return rt;
+    } catch (_) {}
+    try {
+      const k = (typeof authState !== 'undefined' && authState && authState.key) ? String(authState.key).toUpperCase() : '';
+      if (k.includes('PRO') || k.includes('PREM') || k.includes('VIP')) return 'premium';
+    } catch (_) {}
+    return 'free';
+  }
+  function getMyOverride() {
+    try { return JSON.parse(localStorage.getItem(MY_OV_KEY) || 'null') || {}; } catch (_) { return {}; }
+  }
+  function getV69State() {
+    try { return JSON.parse(localStorage.getItem(V69_KEY) || 'null') || {}; } catch (_) { return {}; }
+  }
+  function getGlobalDisabledVoices() {
+    try {
+      const c = JSON.parse(localStorage.getItem('wh_remote_rules_v68') || 'null');
+      return new Set(Array.isArray(c?.disabledVoices) ? c.disabledVoices : []);
+    } catch (_) { return new Set(); }
+  }
+  function notifyLocked() {
+    if (typeof showToast === 'function') showToast(LOCK_MSG, 'warning');
+  }
+  function isFreeUser() {
+    return getTierNow() === 'free';
+  }
+  function isVoiceAllowedForMe(voiceId) {
+    if (isOwnerNow()) return true;
+    const dis = getGlobalDisabledVoices();
+    if (dis.has(voiceId)) return false;
+    if (isFreeUser()) {
+      const ov = getMyOverride();
+      if (ov.allowAllVoices === true) return true;
+      return FREE_VOICES.has(voiceId);
+    }
+    return true;
+  }
+  function isExtSrtAllowedForMe() {
+    if (isOwnerNow()) return true;
+    const ov = getMyOverride();
+    if (typeof ov.allowExtSrt === 'boolean') return ov.allowExtSrt;
+    if (isFreeUser()) return false;
+    return getV69State().allowExtSrt !== false;
+  }
+  function isDirectorAllowedForMe() {
+    if (isOwnerNow()) return true;
+    const ov = getMyOverride();
+    if (typeof ov.allowScriptDirector === 'boolean') return ov.allowScriptDirector;
+    if (isFreeUser()) return false;
+    return getV69State().allowScriptDirector !== false;
+  }
+
+  function makeLockBanner(id) {
+    const d = document.createElement('div');
+    d.id = id;
+    d.className = 'wh-v71-lock-banner mb-2 px-3 py-2 rounded-xl border border-amber-500/50 bg-amber-500/15 text-amber-300 text-[11px] font-bold flex items-center justify-center gap-1.5 text-center cursor-pointer';
+    d.textContent = LOCK_MSG;
+    d.addEventListener('click', (e) => { e.stopPropagation(); notifyLocked(); });
+    return d;
+  }
+
+  function lockSection(container, locked, bannerId, lockButtonsSelector) {
+    if (!container) return;
+    const existing = document.getElementById(bannerId);
+    if (locked) {
+      if (!existing && container.parentNode) {
+        container.parentNode.insertBefore(makeLockBanner(bannerId), container);
+      }
+      container.classList.add('opacity-40', 'select-none');
+      container.setAttribute('data-wh-locked', '1');
+      if (lockButtonsSelector) {
+        container.querySelectorAll(lockButtonsSelector).forEach(el => {
+          el.setAttribute('data-wh-locked', '1');
+          el.classList.add('cursor-not-allowed');
+          if ('disabled' in el) el.disabled = true;
+        });
+      }
+    } else {
+      if (existing) existing.remove();
+      container.classList.remove('opacity-40', 'select-none');
+      container.removeAttribute('data-wh-locked');
+      if (lockButtonsSelector) {
+        container.querySelectorAll(lockButtonsSelector).forEach(el => {
+          el.removeAttribute('data-wh-locked');
+          el.classList.remove('cursor-not-allowed');
+          if ('disabled' in el) el.disabled = false;
+        });
+      }
+    }
+  }
+
+  function applyVoiceLocks() {
+    const list = document.getElementById('voiceListContainer');
+    if (!list) return;
+    const free = isFreeUser();
+    const cards = list.querySelectorAll('.voice-card');
+    let allowedCount = 0;
+    cards.forEach(card => {
+      const vid = card.getAttribute('data-voice-id') || '';
+      const ok = isVoiceAllowedForMe(vid);
+      if (ok) allowedCount++;
+      let badge = card.querySelector('.wh-v71-voice-lock');
+      if (!ok) {
+        card.classList.add('opacity-45', 'grayscale', 'cursor-not-allowed');
+        card.setAttribute('data-wh-locked', '1');
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.className = 'wh-v71-voice-lock mt-1 text-[10px] font-bold text-amber-300';
+          badge.textContent = LOCK_MSG;
+          const infoBox = card.querySelector('.min-w-0.flex-1');
+          if (infoBox) infoBox.appendChild(badge);
+          else card.appendChild(badge);
+        }
+        const pBtn = card.querySelector('.voice-preview-btn');
+        if (pBtn) { pBtn.setAttribute('data-wh-locked', '1'); }
+      } else {
+        card.classList.remove('opacity-45', 'grayscale', 'cursor-not-allowed');
+        card.removeAttribute('data-wh-locked');
+        if (badge) badge.remove();
+        const pBtn = card.querySelector('.voice-preview-btn');
+        if (pBtn) { pBtn.removeAttribute('data-wh-locked'); }
+      }
+    });
+
+    // Notice bar above voice list for Free users
+    const vBanner = document.getElementById('whV71VoiceBanner');
+    if (free) {
+      if (!vBanner && list.parentNode) {
+        const b = document.createElement('div');
+        b.id = 'whV71VoiceBanner';
+        b.className = 'mx-3 mt-2 px-3 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 text-[10px] font-bold text-center';
+        b.textContent = '🔒 Free Key: အသံ ၄ မျိုး · တစ်ခါထုတ် 3,000 · တစ်ရက် 5 ကြိမ်သာ (ကျန် ၂၆ မျိုး Premium Only)';
+        list.parentNode.insertBefore(b, list);
+      }
+    } else if (vBanner) {
+      vBanner.remove();
+    }
+
+    // Force-reset selected voice if currently on a locked voice!
+    if (free && typeof state !== 'undefined' && state.selectedVoiceId && !isVoiceAllowedForMe(state.selectedVoiceId)) {
+      state.selectedVoiceId = 'Kore';
+      const lbl = document.getElementById('selectedVoiceBadge') || document.getElementById('currentVoiceLabel');
+      if (lbl) lbl.textContent = 'Kore · ကိုရီ';
+      if (typeof renderVoices === 'function') {
+        try {
+          if (!window.__whV71InRender) {
+            window.__whV71InRender = true;
+            renderVoices();
+            window.__whV71InRender = false;
+          }
+        } catch (_) { window.__whV71InRender = false; }
+      }
+    }
+  }
+
+  function applyAllV71Locks() {
+    const owner = isOwnerNow();
+    const free = isFreeUser();
+
+    // 1. Voices (Free = 4 basic voices only, rest locked!)
+    applyVoiceLocks();
+
+    // 2. Content Styles (Free = locked to plain 'news'!)
+    const cmGrid = document.getElementById('contentModeGrid');
+    if (free) {
+      if (typeof state !== 'undefined' && state.contentModeId !== 'news') {
+        state.contentModeId = 'news';
+        if (typeof renderContentModes === 'function' && !window.__whV71InStyle) {
+          window.__whV71InStyle = true;
+          try { renderContentModes(); } catch (_) {}
+          window.__whV71InStyle = false;
+        }
+      }
+      lockSection(cmGrid, true, 'whV71StyleLock', '.content-mode-btn');
+    } else {
+      lockSection(cmGrid, false, 'whV71StyleLock', '.content-mode-btn');
+    }
+
+    // 3. Emotions (Free = locked to 'neutral' / ပုံမှန်!)
+    const emGrid = document.getElementById('emotionGrid');
+    if (free) {
+      if (typeof state !== 'undefined' && state.emotionId !== 'neutral') {
+        state.emotionId = 'neutral';
+        if (typeof renderEmotions === 'function' && !window.__whV71InEmo) {
+          window.__whV71InEmo = true;
+          try { renderEmotions(); } catch (_) {}
+          window.__whV71InEmo = false;
+        }
+      }
+      lockSection(emGrid, true, 'whV71EmotionLock', '.emotion-btn');
+    } else {
+      lockSection(emGrid, false, 'whV71EmotionLock', '.emotion-btn');
+    }
+
+    // 4. Energy / Tone buttons (Free = locked to balanced)
+    const energyBox = document.getElementById('energyButtons');
+    if (free) {
+      if (typeof state !== 'undefined') state.energy = 'balanced';
+      lockSection(energyBox, true, 'whV71EnergyLock', '.energy-btn');
+    } else {
+      lockSection(energyBox, false, 'whV71EnergyLock', '.energy-btn');
+    }
+
+    // 5. Custom Instruction input (Free = locked & cleared)
+    const customInp = document.getElementById('customStyleInput');
+    if (customInp) {
+      if (free) {
+        customInp.disabled = true;
+        customInp.value = '';
+        customInp.placeholder = LOCK_MSG;
+        customInp.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        customInp.disabled = false;
+        customInp.placeholder = 'ဥပမာ - ပီသပြတ်သားစွာ ဖတ်ပါ...';
+        customInp.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    // 6. Vocal Tags bar (Free = locked)
+    const vocalBar = document.getElementById('vocalTagsBar');
+    lockSection(vocalBar, free, 'whV71VocalLock', '.vocal-tag-btn');
+
+    // 7. Ext SRT button (Free = locked unless Owner explicitly unlocked)
+    const extBtn = document.getElementById('jumpExtSrtBtn');
+    if (extBtn) {
+      const okExt = isExtSrtAllowedForMe();
+      extBtn.setAttribute('data-wh-locked', okExt ? '0' : '1');
+      extBtn.classList.toggle('opacity-45', !okExt);
+      const sp = extBtn.querySelector('span');
+      if (sp) sp.textContent = okExt ? 'ပြင်ပ SRT' : '🔒 ပြင်ပ SRT';
+    }
+
+    // 8. AI Script Director (Free = locked unless Owner explicitly unlocked)
+    const dirBtn = document.getElementById('aiDirectScriptBtn');
+    const dirSel = document.getElementById('aiDirectorModelSelect');
+    const okDir = isDirectorAllowedForMe();
+    if (dirBtn) {
+      dirBtn.disabled = !okDir;
+      dirBtn.setAttribute('data-wh-locked', okDir ? '0' : '1');
+      dirBtn.classList.toggle('opacity-40', !okDir);
+      const sp = dirBtn.querySelector('span');
+      if (sp) sp.textContent = okDir ? '✨ Gemini ဖြင့် Script စီမည်' : '🔒 Script စီမည် (Premium)';
+    }
+    if (dirSel) dirSel.disabled = !okDir;
+
+    // Note: Speed slider is intentionally kept OPEN for Free users!
+    // 9. Free tier badge reminder next to Account badge
+    const roleEl = document.getElementById('authRoleBadge');
+    if (roleEl && !owner) {
+      if (free) {
+        let tg = 0;
+        try {
+          const u = JSON.parse(localStorage.getItem('wh_daily_usage_v6') || 'null');
+          const today = new Date().toISOString().slice(0, 10);
+          if (u && u.day === today) tg = Number(u.gens || 0);
+        } catch (_) {}
+        const mg = Number(getMyOverride().maxDailyGens || 5);
+        roleEl.textContent = `🔒 Free · ${tg}/${mg} ကြိမ်`;
+      } else {
+        roleEl.textContent = '👑 Premium';
+      }
+    }
+  }
+
+  // Capture-phase click blocker so NOTHING locked can ever be clicked!
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    if (isOwnerNow()) return;
+
+    // Locked voice card or preview button
+    const vCard = t.closest('.voice-card[data-wh-locked="1"]');
+    if (vCard) {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      notifyLocked();
+      return;
+    }
+    // Locked content mode / emotion / energy / vocal tag
+    const lockedCtrl = t.closest('[data-wh-locked="1"].content-mode-btn, [data-wh-locked="1"].emotion-btn, [data-wh-locked="1"].energy-btn, [data-wh-locked="1"].vocal-tag-btn, #contentModeGrid[data-wh-locked="1"] button, #emotionGrid[data-wh-locked="1"] button, #energyButtons[data-wh-locked="1"] button, #vocalTagsBar[data-wh-locked="1"] button');
+    if (lockedCtrl) {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      notifyLocked();
+      return;
+    }
+    // Locked Ext SRT
+    const ext = t.closest('#jumpExtSrtBtn[data-wh-locked="1"]');
+    if (ext) {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      notifyLocked();
+      return;
+    }
+    // Locked AI Script Director
+    const dir = t.closest('#aiDirectScriptBtn[data-wh-locked="1"]');
+    if (dir) {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      notifyLocked();
+      return;
+    }
+  }, true);
+
+  // Hook render functions so locks re-apply IMMEDIATELY on every re-render!
+  function hookRenderers() {
+    if (typeof window.renderVoices === 'function' && !window.renderVoices.__v71Hooked) {
+      const origRV = window.renderVoices;
+      const wrapped = function () {
+        const res = origRV.apply(this, arguments);
+        setTimeout(applyVoiceLocks, 0);
+        return res;
+      };
+      wrapped.__v71Hooked = true;
+      window.renderVoices = wrapped;
+    }
+    if (typeof window.renderContentModes === 'function' && !window.renderContentModes.__v71Hooked) {
+      const origRC = window.renderContentModes;
+      const wrapped = function () {
+        const res = origRC.apply(this, arguments);
+        setTimeout(applyAllV71Locks, 0);
+        return res;
+      };
+      wrapped.__v71Hooked = true;
+      window.renderContentModes = wrapped;
+    }
+    if (typeof window.renderEmotions === 'function' && !window.renderEmotions.__v71Hooked) {
+      const origRE = window.renderEmotions;
+      const wrapped = function () {
+        const res = origRE.apply(this, arguments);
+        setTimeout(applyAllV71Locks, 0);
+        return res;
+      };
+      wrapped.__v71Hooked = true;
+      window.renderEmotions = wrapped;
+    }
+  }
+
+  // Re-apply on load, after session restore, and periodically (lightweight DOM check)
+  hookRenderers();
+  applyAllV71Locks();
+  setTimeout(() => { hookRenderers(); applyAllV71Locks(); }, 400);
+  setTimeout(() => { hookRenderers(); applyAllV71Locks(); }, 1500);
+  setTimeout(() => { hookRenderers(); applyAllV71Locks(); }, 3500);
+  setInterval(applyAllV71Locks, 4000);
+  window.addEventListener('storage', applyAllV71Locks);
+  window.__whApplyV71Locks = applyAllV71Locks;
+
+  // Enforce Free max chars = 3000 & max keys = 3 (unless Owner override)
+  const prevGuard71 = window.__whRemoteGuardCheck;
+  window.__whRemoteGuardCheck = function (charLen, modelName, isFreeVoice, voiceId) {
+    if (typeof prevGuard71 === 'function') {
+      const r = prevGuard71(charLen, modelName, isFreeVoice, voiceId);
+      if (!r.ok) return r;
+    }
+    if (isOwnerNow()) return { ok: true };
+    if (isFreeUser()) {
+      const ov = getMyOverride();
+      const maxChars = Number(ov.maxChars || 3000);
+      const maxDailyGens = Number(ov.maxDailyGens || 5);
+      let todayGens = 0;
+      try {
+        const u = JSON.parse(localStorage.getItem('wh_daily_usage_v6') || 'null');
+        const today = new Date().toISOString().slice(0, 10);
+        if (u && u.day === today) todayGens = Number(u.gens || 0);
+      } catch (_) {}
+      if (todayGens >= maxDailyGens) {
+        return { ok: false, msg: `🔒 Free Key အတွက် တစ်ရက် အများဆုံး ${maxDailyGens} ကြိမ်သာ ထုတ်ခွင့်ရှိပါသည် (ယနေ့ ${todayGens}/${maxDailyGens} ကြိမ် ပြည့်ပြီး)။ မနက်ဖြန် ပြန်သုံးနိုင်ပါမည် · Premium Key ပြောင်းရန် Admin ကို ဆက်သွယ်ပါ။` };
+      }
+      if (charLen > maxChars) {
+        return { ok: false, msg: `🔒 Free Key အတွက် တစ်ခါထုတ် အများဆုံး စာလုံးရေ ${maxChars.toLocaleString()} သာ ရပါမည်။ Premium Key သုံးရန် Admin ကို ဆက်သွယ်ပါ။` };
+      }
+      if (!isFreeVoice && voiceId && !isVoiceAllowedForMe(voiceId)) {
+        return { ok: false, msg: LOCK_MSG };
+      }
+    }
+    return { ok: true };
+  };
+})();
+</script>
+
 </body>
 </html>

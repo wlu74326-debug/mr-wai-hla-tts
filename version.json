@@ -1,4 +1,4 @@
 {
-  "version": "7.0.0",
-  "notes": "WS Wai Hla TTS PRO v7.0.0: ဖွင့်/ပိတ် Toggle ခလုတ်၊ Unique Name Login + Auto-Logout၊ Device တစ်ခုချင်း Control Card + Usage Stats၊ 30 Voice Preview၊ Free Default (4 Voices/3k/3 Keys)၊ Voice Message (0 API) + 2-Type Delete၊ 🧹 စက်ရှင်းမယ်"
+  "version": "7.1.1",
+  "notes": "WS Wai Hla TTS PRO v7.1.1: Free Key တစ်ခါထုတ် 3,000 စာလုံး + တစ်ရက် အများဆုံး 5 ကြိမ် Limit အတိအကျ ထည့်ပြီး (Badge မှာ X/5 ကြိမ် ပြ)"
 }
