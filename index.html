@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.7.2';
+    const APP_VERSION = '6.9.0';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -728,7 +728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.7.2</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.9.0</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -1040,9 +1040,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <select id="chunkSizeSelect" title="တစ်ပိုင်းစာလုံးရေ (Chunk Size) ရွေးချယ်ရန်" class="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 rounded-lg px-2 py-1 text-[11px] font-bold cursor-pointer font-en">
                 <option value="1500">Chunk: 1,500</option>
                 <option value="2000">Chunk: 2,000</option>
-                <option value="2500" selected>Chunk: 2,500 (Best)</option>
+                <option value="2500">Chunk: 2,500</option>
                 <option value="3000">Chunk: 3,000</option>
-                <option value="3500">Chunk: 3,500 (Save Key)</option>
+                <option value="3500" selected>Chunk: 3,500 (1 Key · Best)</option>
               </select>
               <button id="saveChunkSizeBtn" type="button" title="Chunk Size အတည်ပြု သိမ်းဆည်းရန်" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer transition-colors">Save</button>
             </div>
@@ -3710,7 +3710,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       const text = dom.scriptInput.value.trim();
       if (!text) { showToast('အသံထုတ်လုပ်ရန် စာသားအရင် ရိုက်ထည့်ပါ။', 'warning'); dom.scriptInput.focus(); return; }
       if (typeof window.__whRemoteGuardCheck === 'function') {
-        const g = window.__whRemoteGuardCheck(text.length, state.model, state.outputMode === 'free_voice_only');
+        const g = window.__whRemoteGuardCheck(text.length, state.model, state.outputMode === 'free_voice_only', state.voice);
         if (!g.ok) { showToast(g.msg || 'Owner မှ ခဏပိတ်ထားပါသည်။', 'warning'); return; }
       }
       if (state.outputMode === 'free_voice_only') { handleFreeVoiceOnlyGenerate(text); return; }
@@ -4416,7 +4416,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.7.2 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.9.0 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4625,7 +4625,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.7.2</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.9.0</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4710,7 +4710,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.7.2</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.9.0</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4918,7 +4918,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.7.2` : 'မစ္စတာ Wai Hla · v6.7.2';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.9.0` : 'မစ္စတာ Wai Hla · v6.9.0';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -6101,13 +6101,31 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
-          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.7.2</p>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.9.0</p>
         </div>
         <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1">
-          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v6.7.2 အသစ်ထပ်တိုးထားသည့်အရာများ</h4>
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v6.9.0 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><strong>Free vs Premium User Tier:</strong> Device စာရင်းမှာ <strong>Device နာမည်</strong> အတိအကျပြပြီး 1 ချက်နှိပ် <code>Free ↔ Premium</code> ပြောင်းနိုင်ပါပြီ (Free = အသံ ၄ မျိုး + ရိုးရှင်း TTS/SRT၊ Premium = Auto အကုန်ဖွင့်)။</li>
+            <li><strong>Gemini &amp; Groq Key အရေအတွက် ကန့်သတ်:</strong> <code>Max Gemini Keys</code> နဲ့ <code>Max Groq Keys</code> သတ်မှတ်ထားရင် အဲဒီအရေအတွက်အထိသာ တကယ်သုံး/ထည့်ခွင့်ရှိပါမည်။</li>
+            <li><strong>15 Styles + 19 Emotions + Script Director + Custom Box:</strong> တစ်ခုချင်း အဖွင့်/အပိတ် လုပ်နိုင်ပြီး အပေါ်ဆုံးမှာ <strong>🟢 အကုန်ဖွင့်မည်</strong> နဲ့ <strong>🔴 အကုန်ပိတ်မည်</strong> ခလုတ်အကြီး ၂ ခု ထည့်ထားပါသည်။</li>
+            <li><strong>Phone UI &amp; Laptop UI အပြည့်အဝ သပ်ရပ်:</strong> Tab ၄ ကန့် (<code>အခြေခံ / Models·Key / အသံ / စတိုင်·စိတ်</code>) ခွဲထားလို့ မျက်နှာပြင်အားလုံး သန့်ရှင်းပါသည်။</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+          <h4 class="font-bold text-emerald-700 dark:text-emerald-300">✅ v6.8.0 တွင် ပါဝင်ပြီးသောအရာများ</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><strong>Voice ၃၀ လုံး တစ်ခုချင်း ထိန်းချုပ်မှု:</strong> Owner Panel ထဲကနေ Gemini အသံ ၃၀ လုံးကို တစ်ခုချင်း အဖွင့်/အပိတ် လုပ်နိုင်ပြီး User များအတွက် Default အသံပါ သတ်မှတ်နိုင်ပါပြီ။</li>
+            <li><strong>Owner Update သတိပေးချက် ကျယ်ကျယ် (Popup + အသံ + တုန်ခါမှု):</strong> Owner ဘက်က Update / Setting ပြောင်းပြီး လွှတ်လိုက်တာနဲ့ တစ်ခြား Device တိုင်းမှာ Popup ကြီးကြီးတန်းပေါ်ပါမည်။</li>
+            <li><strong>Admin Chat စမ်းသပ်ခလုတ် + Error အတိအကျပြ:</strong> Admin Inbox မှ <strong>စမ်းသပ် Chat</strong> နှိပ်ပြီး စာ/ပုံ ပို့တာ ချက်ချင်းစမ်းသပ်နိုင်ပါပြီ။</li>
+            <li><strong>Chunk Size Default → 3,500:</strong> 3,500 လုံးအတွင်း API Key 1 ကြိမ်တည်းသာ ကုန်အောင် ပြင်ဆင်ထားပါသည်။</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 space-y-1">
+          <h4 class="font-bold text-cyan-700 dark:text-cyan-300">✅ v6.7.2 တွင် ပါဝင်ပြီးသောအရာများ</h4>
           <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
             <li><strong>Profile ပုံ စိတ်ကြိုက် အကျဉ်း/အကျယ် ချိန်နိုင်:</strong> ပုံတင်တဲ့အခါ Zoom ဆွဲတာ၊ လက်နဲ့ ဆွဲရွှေ့တာ လုပ်ပြီး ကိုယ်လိုသလို အဝိုင်းထဲ အံကိုက်ချိန်သိမ်းနိုင်ပါပြီ။</li>
             <li><strong>Admin နဲ့ တိုက်ရိုက်ဆွေးနွေးရန် Chat:</strong> Profile ထဲမှတစ်ဆင့် Admin နဲ့ စာရော Error ပုံ Screenshot တွေပါ တိုက်ရိုက်ပို့ပြီး အမေးအဖြေလုပ်နိုင်ပါပြီ (0 ကျပ် Spark Plan Free!)။</li>
@@ -6334,6 +6352,33 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <span class="font-en">Gemini 2.5 Flash TTS</span>
             <input id="fbAllow25FlashToggle" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
           </label>
+        </div>
+
+        <!-- Individual Voice Control (All 30 Gemini Voices) -->
+        <details class="rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border px-3 py-2">
+          <summary class="cursor-pointer font-bold text-[11px] text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2">
+            <span>🎤 အသံ (Voices) တစ်ခုချင်း ထိန်းချုပ်မှု</span>
+            <span id="fbVoiceCountBadge" class="text-[10px] font-en text-indigo-500">30/30</span>
+          </summary>
+          <div class="pt-2 space-y-2">
+            <div class="flex items-center gap-1.5">
+              <button id="fbVoicesAllOnBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 cursor-pointer">အကုန်ဖွင့်</button>
+              <button id="fbVoicesAllOffBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-rose-500/20 text-rose-600 dark:text-rose-300 cursor-pointer">အကုန်ပိတ်</button>
+              <select id="fbDefaultVoiceSelect" class="flex-1 min-w-0 rounded-lg bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2 py-1 text-[10px] font-en">
+                <option value="">Default အသံ (မသတ်မှတ်)</option>
+              </select>
+            </div>
+            <div id="fbVoicesCheckGrid" class="grid grid-cols-2 gap-1 max-h-44 overflow-y-auto custom-scroll pr-1 text-[10px]"></div>
+          </div>
+        </details>
+
+        <!-- Big Owner Update Alert Broadcast -->
+        <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2">
+          <label class="flex items-center justify-between gap-2 cursor-pointer font-bold text-rose-600 dark:text-rose-300">
+            <span>🔔 Device တိုင်းဆီ သတိပေးချက် ကျယ်ကျယ်လွှတ်မည်</span>
+            <input id="fbSendBigAlertToggle" type="checkbox" class="w-4 h-4 accent-rose-500 cursor-pointer" />
+          </label>
+          <input id="fbBigAlertBodyInput" type="text" placeholder="ဥပမာ - Update အသစ် v6.8.0 တင်ပြီးပါပြီ၊ Reload နှိပ်ပြီး သုံးပါ!" class="w-full rounded-xl bg-white dark:bg-studio-card border border-rose-400/40 px-2.5 py-1.5 text-[11px]" />
         </div>
 
         <!-- Feature Toggles -->
@@ -6732,7 +6777,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const lastPing = localStorage.getItem('wh_fb_ping_day');
         const today = new Date().toISOString().slice(0, 10);
         if (lastPing !== today) {
-          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '6.7.2' } }).then(ok => {
+          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '6.9.0' } }).then(ok => {
             if (ok) localStorage.setItem('wh_fb_ping_day', today);
           }).catch(() => {});
         }
@@ -7434,6 +7479,870 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         chatBtn.addEventListener('click', openAdminChatModal);
         fbCtrlBtn.insertAdjacentElement('afterend', chatBtn);
       }
+    })();
+  </script>
+
+  <!-- BIG FULL-WIDTH OWNER UPDATE ALERT MODAL (Shows on ALL Other Devices) -->
+  <div id="ownerBigAlertModal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-md items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400 rounded-3xl p-6 text-center shadow-2xl space-y-4 animate-pulse-once">
+      <div class="text-5xl">🔔</div>
+      <h2 id="ownerBigAlertTitle" class="text-lg font-extrabold text-amber-300 leading-snug">Owner မှ Update / သတိပေးချက် ပို့လိုက်ပါသည်</h2>
+      <p id="ownerBigAlertBody" class="text-sm text-white leading-relaxed font-medium"></p>
+      <div class="flex flex-col gap-2 pt-1">
+        <button id="ownerBigAlertReloadBtn" type="button" class="w-full py-3 rounded-2xl text-sm font-extrabold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-lg cursor-pointer">🔄 Update အသစ် Reload လုပ်မည်</button>
+        <button id="ownerBigAlertCloseBtn" type="button" class="w-full py-2.5 rounded-2xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">နားလည်ပါပြီ (ပိတ်မည်)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initV680Upgrade() {
+      const DEFAULT_FB = {
+        projectId: 'mr-wai-hla-tts',
+        apiKey: 'AIzaSyCfdNi07hQPqa2U0TmjyIk_yWSEFYkN5Gg'
+      };
+      const RC_CACHE_KEY = 'wh_remote_rules_v68';
+      const SEEN_ALERT_KEY = 'wh_seen_alert_seq_v68';
+
+      function getFb() {
+        try {
+          const s = JSON.parse(localStorage.getItem('wh_firebase_config_v6') || 'null');
+          if (s && s.projectId && s.apiKey) return s;
+        } catch (_) {}
+        return DEFAULT_FB;
+      }
+      function fbUrl(path) {
+        const c = getFb();
+        return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/${path}?key=${encodeURIComponent(c.apiKey)}`;
+      }
+      function getV68State() {
+        try {
+          const c = JSON.parse(localStorage.getItem(RC_CACHE_KEY) || 'null');
+          if (c && typeof c === 'object') return c;
+        } catch (_) {}
+        return { disabledVoices: [], defaultVoice: '', alertSeq: 0, alertBody: '' };
+      }
+      function saveV68State(st) {
+        try { localStorage.setItem(RC_CACHE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+      function isOwner() {
+        return (typeof authState !== 'undefined' && authState && !!authState.isOwner);
+      }
+
+      // 1. Build 30-Voice Owner Check Grid + Default Voice Dropdown
+      function renderVoiceControlGrid() {
+        const grid = document.getElementById('fbVoicesCheckGrid');
+        const sel = document.getElementById('fbDefaultVoiceSelect');
+        const badge = document.getElementById('fbVoiceCountBadge');
+        if (!grid || typeof VOICES === 'undefined' || !Array.isArray(VOICES)) return;
+        const st = getV68State();
+        const dis = new Set(st.disabledVoices || []);
+
+        grid.innerHTML = '';
+        if (sel) {
+          sel.innerHTML = '<option value="">Default အသံ (မသတ်မှတ်)</option>';
+          VOICES.forEach(v => {
+            const o = document.createElement('option');
+            o.value = v.id;
+            o.textContent = `${v.id} (${v.myName || ''})`;
+            if (st.defaultVoice === v.id) o.selected = true;
+            sel.appendChild(o);
+          });
+        }
+        let enabledCount = 0;
+        VOICES.forEach(v => {
+          const checked = !dis.has(v.id);
+          if (checked) enabledCount++;
+          const lb = document.createElement('label');
+          lb.className = 'flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/80 dark:bg-studio-card border border-slate-200 dark:border-slate-700 cursor-pointer truncate';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'fb-voice-cb w-3.5 h-3.5 accent-indigo-500 shrink-0';
+          cb.dataset.voiceId = v.id;
+          cb.checked = checked;
+          cb.addEventListener('change', updateBadge);
+          const sp = document.createElement('span');
+          sp.className = 'truncate font-en';
+          sp.textContent = `${v.id} · ${v.myName || ''}`;
+          lb.appendChild(cb);
+          lb.appendChild(sp);
+          grid.appendChild(lb);
+        });
+        function updateBadge() {
+          const on = document.querySelectorAll('.fb-voice-cb:checked').length;
+          if (badge) badge.textContent = `${on}/${VOICES.length}`;
+        }
+        updateBadge();
+      }
+      document.getElementById('fbVoicesAllOnBtn')?.addEventListener('click', () => {
+        document.querySelectorAll('.fb-voice-cb').forEach(cb => { cb.checked = true; });
+        const b = document.getElementById('fbVoiceCountBadge');
+        if (b && typeof VOICES !== 'undefined') b.textContent = `${VOICES.length}/${VOICES.length}`;
+      });
+      document.getElementById('fbVoicesAllOffBtn')?.addEventListener('click', () => {
+        document.querySelectorAll('.fb-voice-cb').forEach(cb => { cb.checked = false; });
+        const b = document.getElementById('fbVoiceCountBadge');
+        if (b && typeof VOICES !== 'undefined') b.textContent = `0/${VOICES.length}`;
+      });
+
+      // 2. Enforce voice restrictions & defaultVoice on regular users
+      function applyVoiceRestrictions() {
+        const st = getV68State();
+        const dis = new Set(st.disabledVoices || []);
+        if (!isOwner() && typeof VOICES !== 'undefined' && Array.isArray(VOICES) && typeof state !== 'undefined') {
+          if (st.defaultVoice && !dis.has(st.defaultVoice) && !localStorage.getItem('wh_user_picked_voice_v68')) {
+            state.voice = st.defaultVoice;
+          }
+          if (dis.has(state.voice)) {
+            const firstOk = VOICES.find(v => !dis.has(v.id));
+            if (firstOk) {
+              state.voice = firstOk.id;
+              if (typeof updateVoiceHeader === 'function') updateVoiceHeader();
+            }
+          }
+        }
+        // Decorate voice cards visually if present
+        document.querySelectorAll('[data-voice-id]').forEach(el => {
+          if (el.classList.contains('fb-voice-cb')) return;
+          const vid = el.dataset.voiceId;
+          const blocked = !isOwner() && dis.has(vid);
+          el.classList.toggle('opacity-35', blocked);
+        });
+      }
+
+      // Wrap __whRemoteGuardCheck to also block disabled individual voices
+      const prevGuard = window.__whRemoteGuardCheck;
+      window.__whRemoteGuardCheck = function (charLen, modelName, isFreeVoice, voiceId) {
+        if (typeof prevGuard === 'function') {
+          const r = prevGuard(charLen, modelName, isFreeVoice);
+          if (!r.ok) return r;
+        }
+        if (!isOwner() && !isFreeVoice && voiceId) {
+          const dis = new Set(getV68State().disabledVoices || []);
+          if (dis.has(voiceId)) {
+            return { ok: false, msg: `အသံ (${voiceId}) ကို Owner မှ ခဏပိတ်ထားပါသည်။ တခြားအသံ ရွေးပေးပါ။` };
+          }
+        }
+        return { ok: true };
+      };
+
+      // 3. Big Update Alert Popup (chime + vibration + full modal)
+      function showBigAlert(bodyText, seq) {
+        const modal = document.getElementById('ownerBigAlertModal');
+        const bodyEl = document.getElementById('ownerBigAlertBody');
+        if (!modal || !bodyEl) return;
+        bodyEl.textContent = bodyText || 'Owner မှ Update / Setting အသစ် ပြောင်းလဲလိုက်ပါပြီ။';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (typeof window.playUiSfx === 'function') window.playUiSfx('update');
+        try { if (navigator.vibrate) navigator.vibrate([120, 80, 120, 80, 200]); } catch (_) {}
+        try { localStorage.setItem(SEEN_ALERT_KEY, String(seq)); } catch (_) {}
+      }
+      document.getElementById('ownerBigAlertCloseBtn')?.addEventListener('click', () => {
+        const m = document.getElementById('ownerBigAlertModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      });
+      document.getElementById('ownerBigAlertReloadBtn')?.addEventListener('click', () => {
+        location.reload();
+      });
+
+      // Pull v6.8.0 extra fields from config/global (disabledVoices, defaultVoice, alertSeq, alertBody)
+      async function pullV68Remote(checkAlert) {
+        try {
+          const r = await fetch(fbUrl('config/global'), { cache: 'no-store' });
+          if (!r.ok) return;
+          const doc = await r.json();
+          const f = doc.fields || {};
+          const disabledCsv = f.disabledVoicesCsv?.stringValue || '';
+          const disabledVoices = disabledCsv ? disabledCsv.split(',').map(s => s.trim()).filter(Boolean) : [];
+          const defaultVoice = f.defaultVoice?.stringValue || '';
+          const alertSeq = Number(f.alertSeq?.integerValue || 0);
+          const alertBody = f.alertBody?.stringValue || '';
+          saveV68State({ disabledVoices, defaultVoice, alertSeq, alertBody });
+          applyVoiceRestrictions();
+          if (checkAlert && !isOwner() && alertSeq > 0) {
+            const seen = Number(localStorage.getItem(SEEN_ALERT_KEY) || 0);
+            if (alertSeq > seen) showBigAlert(alertBody, alertSeq);
+          }
+        } catch (_) {}
+      }
+
+      // Hook Owner Save button to also persist 30 voices + defaultVoice + optional Big Alert
+      document.getElementById('openFbControlBtn')?.addEventListener('click', async () => {
+        await pullV68Remote(false);
+        renderVoiceControlGrid();
+      });
+      document.getElementById('fbSaveSyncBtn')?.addEventListener('click', async () => {
+        const disabledVoices = [];
+        document.querySelectorAll('.fb-voice-cb').forEach(cb => {
+          if (!cb.checked && cb.dataset.voiceId) disabledVoices.push(cb.dataset.voiceId);
+        });
+        const defaultVoice = (document.getElementById('fbDefaultVoiceSelect')?.value || '').trim();
+        const sendAlert = !!document.getElementById('fbSendBigAlertToggle')?.checked;
+        const alertBody = (document.getElementById('fbBigAlertBodyInput')?.value || '').trim() || 'Owner မှ Update / Setting အသစ် ပြောင်းလဲလိုက်ပါပြီ။';
+        const prev = getV68State();
+        const alertSeq = sendAlert ? Date.now() : (prev.alertSeq || 0);
+
+        saveV68State({ disabledVoices, defaultVoice, alertSeq, alertBody });
+        applyVoiceRestrictions();
+
+        try {
+          const r = await fetch(fbUrl('config/global') + '&updateMask.fieldPaths=disabledVoicesCsv&updateMask.fieldPaths=defaultVoice&updateMask.fieldPaths=alertSeq&updateMask.fieldPaths=alertBody', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                disabledVoicesCsv: { stringValue: disabledVoices.join(',') },
+                defaultVoice: { stringValue: defaultVoice },
+                alertSeq: { integerValue: String(alertSeq) },
+                alertBody: { stringValue: alertBody }
+              }
+            })
+          });
+          if (r.ok && sendAlert) {
+            const tog = document.getElementById('fbSendBigAlertToggle');
+            if (tog) tog.checked = false;
+            if (typeof showToast === 'function') showToast('🔔 Device တိုင်းဆီ သတိပေးချက် ကျယ်ကျယ် လွှတ်ပြီးပါပြီ!', 'success');
+          }
+        } catch (_) {}
+      });
+
+      // 4. Add "Test Chat (User View)" button inside Admin Chat Modal so Owner can test sending text + screenshots anytime!
+      const threadsView = document.getElementById('adminChatThreadsView');
+      if (threadsView && !document.getElementById('ownerTestUserChatBtn')) {
+        const bar = document.createElement('div');
+        bar.id = 'ownerTestUserChatBar';
+        bar.className = 'hidden px-3 pt-2.5 pb-1 shrink-0';
+        const btn = document.createElement('button');
+        btn.id = 'ownerTestUserChatBtn';
+        btn.type = 'button';
+        btn.className = 'w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-600 dark:text-emerald-300 border border-emerald-500/35 cursor-pointer';
+        btn.textContent = '🧪 စမ်းသပ် Chat (User လို စာ/ပုံ ပို့ကြည့်မည်)';
+        btn.addEventListener('click', () => {
+          const mv = document.getElementById('adminChatMessagesView');
+          const bb = document.getElementById('adminChatBackBtn');
+          const tt = document.getElementById('adminChatTitle');
+          const sb = document.getElementById('adminChatSubtitle');
+          threadsView.classList.add('hidden');
+          bar.classList.add('hidden');
+          if (mv) mv.classList.remove('hidden');
+          if (bb) bb.classList.remove('hidden');
+          if (tt) tt.textContent = '🧪 စမ်းသပ် Chat (ကိုယ့်ဖုန်း)';
+          if (sb) sb.textContent = 'စာနဲ့ Error Screenshot ပုံ ပို့စမ်းကြည့်နိုင်ပါသည်';
+          const list = document.getElementById('adminChatMessagesList');
+          if (list) list.innerHTML = '<div class="text-center text-xs text-slate-400 py-8">စာ (သို့မဟုတ်) 📷 ပုံရွေးပြီး <strong>ပို့</strong> နှိပ်စမ်းကြည့်ပါ။</div>';
+        });
+        bar.appendChild(btn);
+        threadsView.parentElement.insertBefore(bar, threadsView);
+
+        // Keep bar visible whenever threadsView is visible
+        const obs = new MutationObserver(() => {
+          if (isOwner() && !threadsView.classList.contains('hidden')) bar.classList.remove('hidden');
+          else bar.classList.add('hidden');
+        });
+        obs.observe(threadsView, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      // Initial pull + light 25s poll for live Big Update Alerts
+      setTimeout(() => { renderVoiceControlGrid(); pullV68Remote(true); }, 600);
+      setInterval(() => pullV68Remote(true), 25000);
+    })();
+  </script>
+
+  <script>
+    (function initV690FullControlSuite() {
+      const DEFAULT_FB = {
+        projectId: 'mr-wai-hla-tts',
+        apiKey: 'AIzaSyCfdNi07hQPqa2U0TmjyIk_yWSEFYkN5Gg'
+      };
+      const V69_KEY = 'wh_remote_v69_cfg';
+      const TIER_KEY = 'wh_my_device_tier_v69';
+      const FREE_DEFAULT_VOICES = new Set(['Kore', 'Charon', 'Zephyr', 'Puck']);
+
+      const DEFAULT_V69 = {
+        maxGeminiKeys: 0,
+        maxGroqKeys: 0,
+        allowCustomDirBox: true,
+        allowDirMoreBtn: true,
+        freeAllowExtSrt: false,
+        freeAllowDirector: false,
+        disabledStyles: [],
+        disabledEmotions: []
+      };
+
+      function getFb() {
+        try {
+          const s = JSON.parse(localStorage.getItem('wh_firebase_config_v6') || 'null');
+          if (s && s.projectId && s.apiKey) return s;
+        } catch (_) {}
+        return DEFAULT_FB;
+      }
+      function fbBase() {
+        const c = getFb();
+        return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents`;
+      }
+      function fbKey() { return encodeURIComponent(getFb().apiKey); }
+      function isOwner() {
+        return (typeof authState !== 'undefined' && authState && !!authState.isOwner);
+      }
+      function getDeviceId() {
+        try {
+          let id = localStorage.getItem('wh_device_uid_v6');
+          if (!id) { id = 'WH-' + Math.random().toString(36).slice(2, 10).toUpperCase(); localStorage.setItem('wh_device_uid_v6', id); }
+          return id;
+        } catch (_) { return 'WH-LOCAL'; }
+      }
+      function getDeviceName() {
+        try {
+          if (typeof authState !== 'undefined' && authState && authState.deviceName) return String(authState.deviceName).trim();
+          const ua = navigator.userAgent || '';
+          if (/Android/i.test(ua)) return 'Android Phone';
+          if (/iPhone|iPad/i.test(ua)) return 'iPhone/iPad';
+          if (/Windows/i.test(ua)) return 'Windows Laptop';
+          if (/Mac/i.test(ua)) return 'Mac Laptop';
+        } catch (_) {}
+        return 'Unknown Device';
+      }
+      function getMyTier() {
+        if (isOwner()) return 'owner';
+        // Check saved remote override first
+        try {
+          const remoteTier = localStorage.getItem(TIER_KEY);
+          if (remoteTier === 'premium' || remoteTier === 'free') return remoteTier;
+        } catch (_) {}
+        // Infer from login key prefix (PRO / PREM -> premium)
+        try {
+          const k = (typeof authState !== 'undefined' && authState && authState.key) ? String(authState.key).toUpperCase() : '';
+          if (k.includes('PRO') || k.includes('PREM') || k.includes('VIP')) return 'premium';
+        } catch (_) {}
+        return 'free';
+      }
+      function getV69() {
+        try {
+          const c = JSON.parse(localStorage.getItem(V69_KEY) || 'null');
+          if (c && typeof c === 'object') return { ...DEFAULT_V69, ...c };
+        } catch (_) {}
+        return { ...DEFAULT_V69 };
+      }
+      function saveV69(st) {
+        try { localStorage.setItem(V69_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+      function getV68DisabledVoices() {
+        try {
+          const c = JSON.parse(localStorage.getItem('wh_remote_rules_v68') || 'null');
+          return new Set(Array.isArray(c?.disabledVoices) ? c.disabledVoices : []);
+        } catch (_) { return new Set(); }
+      }
+
+      // ===== 1. Upgrade #fbControlModal Layout: Big Master Buttons + Clean 4 Tabs (Phone & Laptop responsive) =====
+      const modal = document.getElementById('fbControlModal');
+      const modalBox = modal?.querySelector('.max-w-md');
+      if (modalBox) {
+        modalBox.classList.remove('max-w-md');
+        modalBox.classList.add('max-w-lg');
+      }
+      const scrollBody = modal?.querySelector('.custom-scroll');
+      if (scrollBody && !document.getElementById('ownerMasterActionsBar')) {
+        // Big Master Buttons right at the top
+        const masterBar = document.createElement('div');
+        masterBar.id = 'ownerMasterActionsBar';
+        masterBar.className = 'grid grid-cols-2 gap-2';
+        masterBar.innerHTML = `
+          <button id="ownerAllOnMasterBtn" type="button" class="py-2.5 px-3 rounded-2xl text-xs font-extrabold text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 shadow cursor-pointer">🟢 အကုန်ဖွင့်မည်</button>
+          <button id="ownerAllOffMasterBtn" type="button" class="py-2.5 px-3 rounded-2xl text-xs font-extrabold text-white bg-gradient-to-r from-rose-600 to-red-500 hover:opacity-95 shadow cursor-pointer">🔴 အကုန်ပိတ်မည်</button>
+        `;
+        scrollBody.insertBefore(masterBar, scrollBody.firstChild);
+
+        // Clean 4-tab bar
+        const tabBar = document.createElement('div');
+        tabBar.id = 'ownerControlTabs';
+        tabBar.className = 'grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-200/70 dark:bg-studio-panel text-[10px] sm:text-[11px] font-bold';
+        tabBar.innerHTML = `
+          <button type="button" data-otab="basic" class="otab-btn py-1.5 rounded-xl bg-indigo-600 text-white cursor-pointer">အခြေခံ</button>
+          <button type="button" data-otab="keys" class="otab-btn py-1.5 rounded-xl text-slate-600 dark:text-slate-300 cursor-pointer">Models·Key</button>
+          <button type="button" data-otab="voices" class="otab-btn py-1.5 rounded-xl text-slate-600 dark:text-slate-300 cursor-pointer">အသံ (၃၀)</button>
+          <button type="button" data-otab="styles" class="otab-btn py-1.5 rounded-xl text-slate-600 dark:text-slate-300 cursor-pointer">စတိုင်·စိတ်</button>
+        `;
+        masterBar.insertAdjacentElement('afterend', tabBar);
+
+        // Create tab containers
+        const paneBasic = document.createElement('div'); paneBasic.dataset.opane = 'basic'; paneBasic.className = 'space-y-3';
+        const paneKeys = document.createElement('div'); paneKeys.dataset.opane = 'keys'; paneKeys.className = 'space-y-3 hidden';
+        const paneVoices = document.createElement('div'); paneVoices.dataset.opane = 'voices'; paneVoices.className = 'space-y-3 hidden';
+        const paneStyles = document.createElement('div'); paneStyles.dataset.opane = 'styles'; paneStyles.className = 'space-y-3 hidden';
+
+        // Move existing children into clean panes
+        const children = [...scrollBody.children].filter(el => el !== masterBar && el !== tabBar);
+        children.forEach(el => {
+          const txt = el.textContent || '';
+          if (txt.includes('စုစုပေါင်း User') || txt.includes('App အဖွင့်/အပိတ်') || txt.includes('သတိပေးချက် ကျယ်ကျယ်') || txt.includes('Firebase ချိတ်ဆက်မှု')) {
+            paneBasic.appendChild(el);
+          } else if (txt.includes('အသံမော်ဒယ်') || txt.includes('User Limit')) {
+            paneKeys.appendChild(el);
+          } else if (txt.includes('Voices) တစ်ခုချင်း')) {
+            if (el.tagName === 'DETAILS') el.open = true;
+            paneVoices.appendChild(el);
+          } else if (txt.includes('Feature အဖွင့်/အပိတ်')) {
+            paneStyles.appendChild(el);
+          } else if (el.querySelector && el.querySelector('#fbSaveSyncBtn')) {
+            // Keep save button pinned at bottom outside panes
+          } else if (el.id === 'fbStatusText') {
+            // Keep status text pinned at bottom
+          } else {
+            paneBasic.appendChild(el);
+          }
+        });
+
+        // Add Connected Devices List (with Device Name + 1-tap Free/Premium switch) to paneBasic
+        const devBox = document.createElement('div');
+        devBox.className = 'p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-2';
+        devBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-700 dark:text-slate-200">📱 Device စာရင်း (Free ↔ Premium)</span>
+            <button id="fbRefreshDevicesBtn" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 cursor-pointer">🔄 စစ်</button>
+          </div>
+          <div id="fbDevicesList" class="space-y-1.5 max-h-44 overflow-y-auto custom-scroll text-[11px]"></div>
+        `;
+        paneBasic.appendChild(devBox);
+
+        // Add Key Count Limit Card + Free Tier Policy to paneKeys
+        const keyLimitBox = document.createElement('div');
+        keyLimitBox.className = 'p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-2';
+        keyLimitBox.innerHTML = `
+          <div class="font-bold text-slate-700 dark:text-slate-200">🔑 Key အရေအတွက် ထိန်းချုပ်မှု (0 = အကန့်အသတ်မဲ့)</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-600 dark:text-slate-300">Max Gemini Keys</label>
+              <input id="fbMaxGeminiKeysInput" type="number" min="0" max="50" value="0" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2.5 py-1.5 font-en" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-600 dark:text-slate-300">Max Groq Keys</label>
+              <input id="fbMaxGroqKeysInput" type="number" min="0" max="50" value="0" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2.5 py-1.5 font-en" />
+            </div>
+          </div>
+          <div class="pt-1 space-y-1.5 border-t border-slate-200 dark:border-slate-700">
+            <div class="text-[10px] font-bold text-amber-600 dark:text-amber-300">🎁 Free User ခွင့်ပြုချက်များ (ပိတ်ထားရင် Premium ပဲရ)</div>
+            <label class="flex items-center justify-between gap-2 cursor-pointer">
+              <span>Free User ကို ပြင်ပအသံ → SRT ခွင့်ပြု</span>
+              <input id="fbFreeAllowExtSrtToggle" type="checkbox" class="w-4 h-4 accent-amber-500 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between gap-2 cursor-pointer">
+              <span>Free User ကို AI Script Director ခွင့်ပြု</span>
+              <input id="fbFreeAllowDirToggle" type="checkbox" class="w-4 h-4 accent-amber-500 cursor-pointer" />
+            </label>
+          </div>
+        `;
+        paneKeys.appendChild(keyLimitBox);
+
+        // Add Custom Prompt Box / More Btn + 15 Styles + 19 Emotions toggles to paneStyles
+        const dirExtra = document.createElement('div');
+        dirExtra.className = 'p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-1.5';
+        dirExtra.innerHTML = `
+          <div class="font-bold text-slate-700 dark:text-slate-200">📝 Script Director အသေးစိတ် ထိန်းချုပ်မှု</div>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span>စိတ်ကြိုက်ခိုင်းစာ Box (Custom Prompt)</span>
+            <input id="fbAllowCustomDirToggle" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span>More အသင့်သုံး ညွှန်ကြားချက် ၁၅ ခု</span>
+            <input id="fbAllowDirMoreToggle" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+          </label>
+        `;
+        paneStyles.appendChild(dirExtra);
+
+        const stylesCard = document.createElement('div');
+        stylesCard.className = 'p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-2';
+        stylesCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-700 dark:text-slate-200">🎭 စတိုင် ၁၅ မျိုး (Styles)</span>
+            <div class="flex gap-1">
+              <button id="fbStylesAllOnBtn" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-[10px] font-bold cursor-pointer">ဖွင့်</button>
+              <button id="fbStylesAllOffBtn" type="button" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300 text-[10px] font-bold cursor-pointer">ပိတ်</button>
+            </div>
+          </div>
+          <div id="fbStylesCheckGrid" class="grid grid-cols-2 gap-1 max-h-40 overflow-y-auto custom-scroll text-[10px]"></div>
+        `;
+        paneStyles.appendChild(stylesCard);
+
+        const emoCard = document.createElement('div');
+        emoCard.className = 'p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-2';
+        emoCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-700 dark:text-slate-200">😊 ခံစားချက် ၁၉ မျိုး (Emotions)</span>
+            <div class="flex gap-1">
+              <button id="fbEmosAllOnBtn" type="button" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-[10px] font-bold cursor-pointer">ဖွင့်</button>
+              <button id="fbEmosAllOffBtn" type="button" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300 text-[10px] font-bold cursor-pointer">ပိတ်</button>
+            </div>
+          </div>
+          <div id="fbEmosCheckGrid" class="grid grid-cols-2 gap-1 max-h-40 overflow-y-auto custom-scroll text-[10px]"></div>
+        `;
+        paneStyles.appendChild(emoCard);
+
+        const saveRow = document.getElementById('fbSaveSyncBtn')?.parentElement;
+        if (saveRow) {
+          scrollBody.insertBefore(paneBasic, saveRow);
+          scrollBody.insertBefore(paneKeys, saveRow);
+          scrollBody.insertBefore(paneVoices, saveRow);
+          scrollBody.insertBefore(paneStyles, saveRow);
+        } else {
+          scrollBody.append(paneBasic, paneKeys, paneVoices, paneStyles);
+        }
+
+        // Wire tab switching
+        tabBar.querySelectorAll('.otab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.otab;
+            tabBar.querySelectorAll('.otab-btn').forEach(b => {
+              const active = b.dataset.otab === target;
+              b.className = active
+                ? 'otab-btn py-1.5 rounded-xl bg-indigo-600 text-white cursor-pointer'
+                : 'otab-btn py-1.5 rounded-xl text-slate-600 dark:text-slate-300 cursor-pointer';
+            });
+            [paneBasic, paneKeys, paneVoices, paneStyles].forEach(p => {
+              p.classList.toggle('hidden', p.dataset.opane !== target);
+            });
+          });
+        });
+
+        // Master Buttons: All ON / All OFF
+        document.getElementById('ownerAllOnMasterBtn')?.addEventListener('click', () => {
+          ['fbAppEnabledToggle', 'fbAllow38FlashToggle', 'fbAllow38LiteToggle', 'fbAllow25FlashToggle',
+           'fbAllowFreeVoicesToggle', 'fbAllowScriptDirToggle', 'fbAllowExtSrtToggle',
+           'fbAllowCustomDirToggle', 'fbAllowDirMoreToggle', 'fbFreeAllowExtSrtToggle', 'fbFreeAllowDirToggle'].forEach(id => {
+            const el = document.getElementById(id); if (el) el.checked = true;
+          });
+          document.querySelectorAll('.fb-voice-cb, .fb-style-cb, .fb-emo-cb').forEach(cb => { cb.checked = true; });
+          const b = document.getElementById('fbVoiceCountBadge');
+          if (b && typeof VOICES !== 'undefined') b.textContent = `${VOICES.length}/${VOICES.length}`;
+          if (typeof showToast === 'function') showToast('🟢 အားလုံး ဖွင့်ထားပြီးပါပြီ — အောက်က Save ခလုတ်ကို နှိပ်လွှတ်ပါ', 'success');
+        });
+        document.getElementById('ownerAllOffMasterBtn')?.addEventListener('click', () => {
+          const el = document.getElementById('fbAppEnabledToggle'); if (el) el.checked = false;
+          if (typeof showToast === 'function') showToast('🔴 Maintenance Lock ပြောင်းပြီးပါပြီ — အောက်က Save ခလုတ်ကို နှိပ်လွှတ်ပါ', 'warning');
+        });
+      }
+
+      // ===== 2. Build 15 Styles & 19 Emotions Checkboxes =====
+      function renderStylesAndEmos() {
+        const st = getV69();
+        const disS = new Set(st.disabledStyles || []);
+        const disE = new Set(st.disabledEmotions || []);
+        const sGrid = document.getElementById('fbStylesCheckGrid');
+        const eGrid = document.getElementById('fbEmosCheckGrid');
+        if (sGrid && typeof CONTENT_MODES !== 'undefined') {
+          sGrid.innerHTML = '';
+          CONTENT_MODES.forEach(m => {
+            const lb = document.createElement('label');
+            lb.className = 'flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/80 dark:bg-studio-card border border-slate-200 dark:border-slate-700 cursor-pointer truncate';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox'; cb.className = 'fb-style-cb w-3.5 h-3.5 accent-purple-500 shrink-0';
+            cb.dataset.styleId = m.id; cb.checked = !disS.has(m.id);
+            const sp = document.createElement('span'); sp.className = 'truncate'; sp.textContent = m.label || m.id;
+            lb.append(cb, sp); sGrid.appendChild(lb);
+          });
+        }
+        if (eGrid && typeof EMOTIONS !== 'undefined') {
+          eGrid.innerHTML = '';
+          EMOTIONS.forEach(em => {
+            const lb = document.createElement('label');
+            lb.className = 'flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/80 dark:bg-studio-card border border-slate-200 dark:border-slate-700 cursor-pointer truncate';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox'; cb.className = 'fb-emo-cb w-3.5 h-3.5 accent-pink-500 shrink-0';
+            cb.dataset.emoId = em.id; cb.checked = !disE.has(em.id);
+            const sp = document.createElement('span'); sp.className = 'truncate'; sp.textContent = em.label || em.id;
+            lb.append(cb, sp); eGrid.appendChild(lb);
+          });
+        }
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+        const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+        setVal('fbMaxGeminiKeysInput', st.maxGeminiKeys || 0);
+        setVal('fbMaxGroqKeysInput', st.maxGroqKeys || 0);
+        setChk('fbAllowCustomDirToggle', st.allowCustomDirBox !== false);
+        setChk('fbAllowDirMoreToggle', st.allowDirMoreBtn !== false);
+        setChk('fbFreeAllowExtSrtToggle', !!st.freeAllowExtSrt);
+        setChk('fbFreeAllowDirToggle', !!st.freeAllowDirector);
+      }
+      document.getElementById('fbStylesAllOnBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-style-cb').forEach(c => { c.checked = true; }));
+      document.getElementById('fbStylesAllOffBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-style-cb').forEach(c => { c.checked = false; }));
+      document.getElementById('fbEmosAllOnBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-emo-cb').forEach(c => { c.checked = true; }));
+      document.getElementById('fbEmosAllOffBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-emo-cb').forEach(c => { c.checked = false; }));
+
+      // ===== 3. Connected Devices List (Device Name + 1-Tap Free/Premium Toggle) =====
+      async function loadDevicesList() {
+        const listEl = document.getElementById('fbDevicesList');
+        if (!listEl) return;
+        listEl.innerHTML = '<div class="text-center text-slate-400 py-3">Device စာရင်း ရယူနေသည်...</div>';
+        try {
+          const r = await fetch(`${fbBase()}/users?pageSize=200&key=${fbKey()}`, { cache: 'no-store' });
+          if (!r.ok) throw new Error('err');
+          const d = await r.json();
+          const docs = (d.documents || []).map(doc => {
+            const f = doc.fields || {};
+            const id = String(doc.name || '').split('/').pop();
+            return {
+              id,
+              deviceName: f.deviceName?.stringValue || 'Device',
+              tier: f.tier?.stringValue || 'free',
+              version: f.version?.stringValue || '',
+              lastSeen: f.lastSeen?.stringValue || ''
+            };
+          }).sort((a, b) => (b.lastSeen || '').localeCompare(a.lastSeen || ''));
+
+          listEl.innerHTML = '';
+          if (!docs.length) {
+            listEl.innerHTML = '<div class="text-center text-slate-400 py-3">Device မရှိသေးပါ။</div>';
+            return;
+          }
+          docs.forEach(dev => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-white dark:bg-studio-card border border-slate-200 dark:border-slate-700';
+            const info = document.createElement('div');
+            info.className = 'min-w-0 flex-1';
+            const nm = document.createElement('div');
+            nm.className = 'font-bold text-slate-800 dark:text-slate-100 truncate';
+            nm.textContent = `📱 ${dev.deviceName}`;
+            const sub = document.createElement('div');
+            sub.className = 'text-[9px] text-slate-400 font-en truncate';
+            sub.textContent = `${dev.id}${dev.version ? ' · v' + dev.version : ''}`;
+            info.append(nm, sub);
+
+            const tBtn = document.createElement('button');
+            tBtn.type = 'button';
+            const isPrem = dev.tier === 'premium';
+            tBtn.className = `shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${isPrem ? 'bg-amber-500/20 text-amber-500 border border-amber-500/40' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`;
+            tBtn.textContent = isPrem ? '💎 Premium' : 'Free';
+            tBtn.addEventListener('click', async () => {
+              const nextTier = tBtn.textContent.includes('Premium') ? 'free' : 'premium';
+              const res = await fetch(`${fbBase()}/users/${encodeURIComponent(dev.id)}?updateMask.fieldPaths=tier&key=${fbKey()}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fields: { tier: { stringValue: nextTier } } })
+              });
+              if (res.ok) {
+                tBtn.textContent = nextTier === 'premium' ? '💎 Premium' : 'Free';
+                tBtn.className = `shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${nextTier === 'premium' ? 'bg-amber-500/20 text-amber-500 border border-amber-500/40' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`;
+                if (typeof showToast === 'function') showToast(`${dev.deviceName} → ${nextTier.toUpperCase()} ပြောင်းပြီးပါပြီ`, 'success');
+              }
+            });
+            row.append(info, tBtn);
+            listEl.appendChild(row);
+          });
+        } catch (_) {
+          listEl.innerHTML = '<div class="text-center text-amber-500 py-3">Device စာရင်း ယူမရပါ (Rules စစ်ပါ)</div>';
+        }
+      }
+      document.getElementById('fbRefreshDevicesBtn')?.addEventListener('click', loadDevicesList);
+
+      // ===== 4. Real Runtime Enforcement (Styles, Emotions, Custom Box, Ext SRT, Key Caps, Free/Premium Tier) =====
+      function applyV69Enforcement() {
+        const owner = isOwner();
+        const tier = getMyTier();
+        const isFree = (!owner && tier === 'free');
+        const st = getV69();
+        const disS = new Set(st.disabledStyles || []);
+        const disE = new Set(st.disabledEmotions || []);
+
+        // Custom Direction Box & More btn
+        const customBox = document.getElementById('aiDirCustomPromptInput');
+        if (customBox) {
+          const hideBox = (!owner && (st.allowCustomDirBox === false || (isFree && !st.freeAllowDirector)));
+          customBox.disabled = hideBox;
+          customBox.classList.toggle('opacity-40', hideBox);
+        }
+        const moreBtn = document.getElementById('aiDirMorePromptsBtn');
+        if (moreBtn) {
+          const hideMore = (!owner && (st.allowDirMoreBtn === false || (isFree && !st.freeAllowDirector)));
+          moreBtn.disabled = hideMore;
+          moreBtn.classList.toggle('opacity-40', hideMore);
+        }
+        // Script Director button for Free tier
+        const dirBtn = document.getElementById('aiDirectScriptBtn');
+        if (dirBtn && isFree && !st.freeAllowDirector) {
+          dirBtn.disabled = true;
+          dirBtn.classList.add('opacity-40');
+        }
+        // External Audio -> SRT for Free tier
+        const extBtn = document.getElementById('jumpExtSrtBtn');
+        if (extBtn && isFree && !st.freeAllowExtSrt) {
+          extBtn.disabled = true;
+          extBtn.classList.add('opacity-40');
+        }
+
+        // Hide/lock disabled Style cards (works on both Phone & Laptop UI)
+        document.querySelectorAll('#contentModeGrid button, .content-mode-btn').forEach(btn => {
+          const label = (btn.textContent || '');
+          if (typeof CONTENT_MODES === 'undefined') return;
+          const match = CONTENT_MODES.find(m => m.label && label.includes(m.label));
+          if (match) {
+            const blocked = !owner && disS.has(match.id);
+            btn.classList.toggle('opacity-30', blocked);
+            btn.disabled = blocked;
+          }
+        });
+        // Hide/lock disabled Emotion chips
+        document.querySelectorAll('#emotionGrid button, .emotion-btn').forEach(btn => {
+          const label = (btn.textContent || '');
+          if (typeof EMOTIONS === 'undefined') return;
+          const match = EMOTIONS.find(e => e.label && label.includes(e.label));
+          if (match) {
+            const blocked = !owner && disE.has(match.id);
+            btn.classList.toggle('opacity-30', blocked);
+            btn.disabled = blocked;
+          }
+        });
+
+        // Enforce Free Tier 4 basic voices unless Owner explicitly allowed voice overrides
+        if (isFree && typeof state !== 'undefined' && typeof VOICES !== 'undefined') {
+          const globalDis = getV68DisabledVoices();
+          const okVoices = VOICES.filter(v => FREE_DEFAULT_VOICES.has(v.id) && !globalDis.has(v.id));
+          if (okVoices.length > 0 && !FREE_DEFAULT_VOICES.has(state.voice)) {
+            state.voice = okVoices[0].id;
+            if (typeof updateVoiceHeader === 'function') updateVoiceHeader();
+          }
+        }
+      }
+
+      // Enforce Gemini Key count & Groq Key count at runtime
+      const origGetValid = (typeof getValidKeyIndices === 'function') ? getValidKeyIndices : null;
+      if (origGetValid) {
+        window.getValidKeyIndices = function () {
+          const arr = origGetValid();
+          if (isOwner()) return arr;
+          const maxG = Number(getV69().maxGeminiKeys || 0);
+          return maxG > 0 ? arr.slice(0, maxG) : arr;
+        };
+      }
+      document.getElementById('saveGroqKeyBtn')?.addEventListener('click', (ev) => {
+        if (isOwner()) return;
+        const maxQ = Number(getV69().maxGroqKeys || 0);
+        if (maxQ <= 0) return;
+        const inp = document.getElementById('groqKeyInput') || document.getElementById('groqApiKeyInput');
+        if (!inp) return;
+        const parts = String(inp.value || '').split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+        if (parts.length > maxQ) {
+          inp.value = parts.slice(0, maxQ).join('\n');
+          if (typeof showToast === 'function') showToast(`Owner မှ Groq Key အများဆုံး ${maxQ} ခုသာ ခွင့်ပြုထားပါသည်`, 'warning');
+        }
+      }, true);
+
+      // Extend guard check with Free-tier Voice + Style + Emotion enforcement
+      const prevGuard69 = window.__whRemoteGuardCheck;
+      window.__whRemoteGuardCheck = function (charLen, modelName, isFreeVoice, voiceId) {
+        if (typeof prevGuard69 === 'function') {
+          const r = prevGuard69(charLen, modelName, isFreeVoice, voiceId);
+          if (!r.ok) return r;
+        }
+        if (isOwner()) return { ok: true };
+        const st = getV69();
+        const isFree = (getMyTier() === 'free');
+        if (isFree && !isFreeVoice && voiceId && !FREE_DEFAULT_VOICES.has(voiceId)) {
+          return { ok: false, msg: 'Free User အတွက် အခြေခံအသံ ၄ မျိုး (Kore, Charon, Zephyr, Puck) သာ သုံးခွင့်ရှိပါသည်။ Premium ပြောင်းရန် Admin ကို ဆက်သွယ်ပါ။' };
+        }
+        if (typeof state !== 'undefined') {
+          if (st.disabledStyles?.includes(state.contentMode)) {
+            return { ok: false, msg: 'ရွေးထားသော စတိုင်ကို Owner မှ ခဏပိတ်ထားပါသည်။' };
+          }
+          if (st.disabledEmotions?.includes(state.emotion)) {
+            return { ok: false, msg: 'ရွေးထားသော ခံစားချက်ကို Owner မှ ခဏပိတ်ထားပါသည်။' };
+          }
+        }
+        return { ok: true };
+      };
+
+      // Sync Device Name + fetch my own Tier + fetch v6.9 rules
+      async function syncV69Remote() {
+        const myId = getDeviceId();
+        const myName = getDeviceName();
+        try {
+          // Register/update deviceName (does NOT overwrite Owner-assigned tier!)
+          fetch(`${fbBase()}/users/${encodeURIComponent(myId)}?updateMask.fieldPaths=deviceName&updateMask.fieldPaths=lastSeen&updateMask.fieldPaths=version&key=${fbKey()}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                deviceName: { stringValue: myName },
+                lastSeen: { stringValue: new Date().toISOString() },
+                version: { stringValue: '6.9.0' }
+              }
+            })
+          }).catch(() => {});
+
+          const [cfgRes, meRes] = await Promise.all([
+            fetch(`${fbBase()}/config/global?key=${fbKey()}`, { cache: 'no-store' }),
+            fetch(`${fbBase()}/users/${encodeURIComponent(myId)}?key=${fbKey()}`, { cache: 'no-store' })
+          ]);
+          if (meRes.ok) {
+            const meDoc = await meRes.json();
+            const rt = meDoc.fields?.tier?.stringValue;
+            if (rt === 'premium' || rt === 'free') {
+              try { localStorage.setItem(TIER_KEY, rt); } catch (_) {}
+            }
+          }
+          if (cfgRes.ok) {
+            const doc = await cfgRes.json();
+            const f = doc.fields || {};
+            const csv = (k) => (f[k]?.stringValue || '').split(',').map(s => s.trim()).filter(Boolean);
+            const st = {
+              maxGeminiKeys: Math.max(0, Number(f.maxGeminiKeys?.integerValue || 0)),
+              maxGroqKeys: Math.max(0, Number(f.maxGroqKeys?.integerValue || 0)),
+              allowCustomDirBox: f.allowCustomDirBox ? f.allowCustomDirBox.booleanValue !== false : true,
+              allowDirMoreBtn: f.allowDirMoreBtn ? f.allowDirMoreBtn.booleanValue !== false : true,
+              freeAllowExtSrt: !!f.freeAllowExtSrt?.booleanValue,
+              freeAllowDirector: !!f.freeAllowDirector?.booleanValue,
+              disabledStyles: csv('disabledStylesCsv'),
+              disabledEmotions: csv('disabledEmotionsCsv')
+            };
+            saveV69(st);
+          }
+        } catch (_) {}
+        applyV69Enforcement();
+      }
+
+      // Hook Owner Open & Save buttons
+      document.getElementById('openFbControlBtn')?.addEventListener('click', async () => {
+        await syncV69Remote();
+        renderStylesAndEmos();
+        loadDevicesList();
+      });
+      document.getElementById('fbSaveSyncBtn')?.addEventListener('click', async () => {
+        const disabledStyles = [];
+        document.querySelectorAll('.fb-style-cb').forEach(c => { if (!c.checked && c.dataset.styleId) disabledStyles.push(c.dataset.styleId); });
+        const disabledEmotions = [];
+        document.querySelectorAll('.fb-emo-cb').forEach(c => { if (!c.checked && c.dataset.emoId) disabledEmotions.push(c.dataset.emoId); });
+        const st = {
+          maxGeminiKeys: Math.max(0, Number(document.getElementById('fbMaxGeminiKeysInput')?.value || 0)),
+          maxGroqKeys: Math.max(0, Number(document.getElementById('fbMaxGroqKeysInput')?.value || 0)),
+          allowCustomDirBox: !!document.getElementById('fbAllowCustomDirToggle')?.checked,
+          allowDirMoreBtn: !!document.getElementById('fbAllowDirMoreToggle')?.checked,
+          freeAllowExtSrt: !!document.getElementById('fbFreeAllowExtSrtToggle')?.checked,
+          freeAllowDirector: !!document.getElementById('fbFreeAllowDirToggle')?.checked,
+          disabledStyles,
+          disabledEmotions
+        };
+        saveV69(st);
+        applyV69Enforcement();
+        try {
+          await fetch(`${fbBase()}/config/global?updateMask.fieldPaths=maxGeminiKeys&updateMask.fieldPaths=maxGroqKeys&updateMask.fieldPaths=allowCustomDirBox&updateMask.fieldPaths=allowDirMoreBtn&updateMask.fieldPaths=freeAllowExtSrt&updateMask.fieldPaths=freeAllowDirector&updateMask.fieldPaths=disabledStylesCsv&updateMask.fieldPaths=disabledEmotionsCsv&key=${fbKey()}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                maxGeminiKeys: { integerValue: String(st.maxGeminiKeys) },
+                maxGroqKeys: { integerValue: String(st.maxGroqKeys) },
+                allowCustomDirBox: { booleanValue: st.allowCustomDirBox },
+                allowDirMoreBtn: { booleanValue: st.allowDirMoreBtn },
+                freeAllowExtSrt: { booleanValue: st.freeAllowExtSrt },
+                freeAllowDirector: { booleanValue: st.freeAllowDirector },
+                disabledStylesCsv: { stringValue: st.disabledStyles.join(',') },
+                disabledEmotionsCsv: { stringValue: st.disabledEmotions.join(',') }
+              }
+            })
+          });
+        } catch (_) {}
+      });
+
+      setTimeout(() => { renderStylesAndEmos(); syncV69Remote(); }, 900);
+      setInterval(syncV69Remote, 30000);
     })();
   </script>
 </body>
