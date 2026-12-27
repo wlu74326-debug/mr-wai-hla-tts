@@ -1,4 +1,4 @@
 {
-  "version": "6.6.0",
-  "notes": "WS Logo အသစ်၊ Full Parallel N Keys၊ Chunk Size ရွေးခလုပ်၊ Token အတိအကျပြ၊ Auto-hide Model၊ 15 More Templates + Tag Bug ပြင်၊ 5-Star Rating & Firebase Free Remote Control"
+  "version": "6.7.2",
+  "notes": "Profile ပုံ Zoom/ဆွဲရွှေ့ ချိန်ညှိစနစ် + Admin နဲ့ တိုက်ရိုက်ဆွေးနွေးရန် Chat (စာ + Error Screenshot ပုံပို့ရ၊ 0 ကျပ် Free!) + v6.7.1 Chunk Size & Full Remote Control"
 }

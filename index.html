@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.6.0';
+    const APP_VERSION = '6.7.2';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -728,7 +728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.6.0</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.7.2</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -1036,12 +1036,16 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <option value="id-ID">🇮🇩 အင်ဒိုနီးရှား (Indonesian)</option>
               <option value="ms-MY">🇲🇾 မလေး (Malay)</option>
             </select>
-            <select id="chunkSizeSelect" title="တစ်ပိုင်းစာလုံးရေ (Chunk Size) ရွေးချယ်ရန်" class="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 rounded-lg px-2 py-1 text-[11px] font-bold cursor-pointer font-en">
-              <option value="1500">Chunk: 1,500</option>
-              <option value="2000">Chunk: 2,000</option>
-              <option value="2500" selected>Chunk: 2,500 (Best)</option>
-              <option value="3500">Chunk: 3,500 (Save Key)</option>
-            </select>
+            <div class="inline-flex items-center gap-1">
+              <select id="chunkSizeSelect" title="တစ်ပိုင်းစာလုံးရေ (Chunk Size) ရွေးချယ်ရန်" class="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 rounded-lg px-2 py-1 text-[11px] font-bold cursor-pointer font-en">
+                <option value="1500">Chunk: 1,500</option>
+                <option value="2000">Chunk: 2,000</option>
+                <option value="2500" selected>Chunk: 2,500 (Best)</option>
+                <option value="3000">Chunk: 3,000</option>
+                <option value="3500">Chunk: 3,500 (Save Key)</option>
+              </select>
+              <button id="saveChunkSizeBtn" type="button" title="Chunk Size အတည်ပြု သိမ်းဆည်းရန်" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer transition-colors">Save</button>
+            </div>
             <select id="srtDensitySelect" title="SRT စာတန်းအရှည် ရွေးချယ်ရန် (မစုပြုံစေရန်)" class="bg-slate-100 dark:bg-studio-panel border border-slate-200 dark:border-studio-border rounded-lg px-2 py-1 text-[11px] font-medium cursor-pointer">
               <option value="26">SRT: တိုတို (TikTok/Reels ~၂၆ လုံး)</option>
               <option value="36" selected>SRT: ဗီဒီယိုပုံမှန် (~၃၆ လုံး · မစုပြုံ)</option>
@@ -3037,11 +3041,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       if (state.outputMode === 'free_voice_only') {
         dom.chunkInfoBadge.textContent = 'API Key မလိုပါ · 0 API · Voice Only အခမဲ့';
       } else {
-        const chunks = len > 0 ? splitScriptIntoChunks(dom.scriptInput.value) : [];
+        const cs = (typeof getSelectedChunkSize === 'function') ? getSelectedChunkSize() : 2500;
+        const chunks = len > 0 ? splitScriptIntoChunks(dom.scriptInput.value, cs) : [];
         const reqs = Math.max(1, chunks.length);
         dom.chunkInfoBadge.textContent = state.outputMode === 'gemini_voice_only'
-          ? `အပိုင်း ${reqs} ပိုင်း (1,500/ပိုင်း) · API ${reqs} ကြိမ် · WAV သီးသန့်`
-          : `အပိုင်း ${reqs} ပိုင်း (1,500/ပိုင်း) · API ${reqs} ကြိမ် · SRT အခမဲ့`;
+          ? `အပိုင်း ${reqs} ပိုင်း (${cs.toLocaleString()}/ပိုင်း) · API ${reqs} ကြိမ် · WAV သီးသန့်`
+          : `အပိုင်း ${reqs} ပိုင်း (${cs.toLocaleString()}/ပိုင်း) · API ${reqs} ကြိမ် · SRT အခမဲ့`;
       }
     }
 
@@ -3704,6 +3709,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       hideInlineError();
       const text = dom.scriptInput.value.trim();
       if (!text) { showToast('အသံထုတ်လုပ်ရန် စာသားအရင် ရိုက်ထည့်ပါ။', 'warning'); dom.scriptInput.focus(); return; }
+      if (typeof window.__whRemoteGuardCheck === 'function') {
+        const g = window.__whRemoteGuardCheck(text.length, state.model, state.outputMode === 'free_voice_only');
+        if (!g.ok) { showToast(g.msg || 'Owner မှ ခဏပိတ်ထားပါသည်။', 'warning'); return; }
+      }
       if (state.outputMode === 'free_voice_only') { handleFreeVoiceOnlyGenerate(text); return; }
       if (getValidKeyIndices().length === 0) {
         showToast('Gemini AI အသံထုတ်လုပ်ရန် API Key အရင်ထည့်သွင်းပေးပါ။', 'warning', 'Key ထည့်ရန်', openApiKeyModal);
@@ -3711,6 +3720,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         return;
       }
 
+      if (typeof window.__whRecordDailyUsage === 'function') window.__whRecordDailyUsage(text.length);
       stopVoicePreview();
       state.isGenerating = true;
       state.abortController = new AbortController();
@@ -4406,7 +4416,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.6.0 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.7.2 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4615,7 +4625,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.6.0</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.7.2</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4700,7 +4710,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.6.0</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.7.2</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4908,7 +4918,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.6.0` : 'မစ္စတာ Wai Hla · v6.6.0';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.7.2` : 'မစ္စတာ Wai Hla · v6.7.2';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -5435,8 +5445,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       // Live Key Cost Calculator right under Script Box
       window.updateLiveQuotaCostBox = function () {
         const len = (document.getElementById('scriptInput')?.value || '').trim().length;
-        const ttsCalls = len === 0 ? 0 : Math.ceil(len / 1500);
-        const dirCalls = len === 0 ? 0 : Math.max(1, Math.ceil(len / 10000));
+        const cs = (typeof getSelectedChunkSize === 'function') ? getSelectedChunkSize() : 2500;
+        const ttsCalls = len === 0 ? 0 : Math.max(1, Math.ceil(len / cs));
+        const dirCalls = len === 0 ? 0 : Math.max(1, Math.ceil(len / 20000));
         const ttsEl = document.getElementById('costTtsCalls');
         const dirEl = document.getElementById('costDirectorCalls');
         const remEl = document.getElementById('costPoolRemaining');
@@ -6090,13 +6101,30 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
-          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.6.0</p>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.7.2</p>
         </div>
         <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1">
-          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">✨ v6.6.0 အသစ်ထပ်တိုးထားသည့်အရာများ</h4>
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v6.7.2 အသစ်ထပ်တိုးထားသည့်အရာများ</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><strong>Profile ပုံ စိတ်ကြိုက် အကျဉ်း/အကျယ် ချိန်နိုင်:</strong> ပုံတင်တဲ့အခါ Zoom ဆွဲတာ၊ လက်နဲ့ ဆွဲရွှေ့တာ လုပ်ပြီး ကိုယ်လိုသလို အဝိုင်းထဲ အံကိုက်ချိန်သိမ်းနိုင်ပါပြီ။</li>
+            <li><strong>Admin နဲ့ တိုက်ရိုက်ဆွေးနွေးရန် Chat:</strong> Profile ထဲမှတစ်ဆင့် Admin နဲ့ စာရော Error ပုံ Screenshot တွေပါ တိုက်ရိုက်ပို့ပြီး အမေးအဖြေလုပ်နိုင်ပါပြီ (0 ကျပ် Spark Plan Free!)။</li>
+            <li><strong>Admin Inbox Mode:</strong> Owner ဖုန်းမှ ဝင်ရင် Device တိုင်းက ပို့ထားတဲ့ Chat စာရင်းကို ကြည့်ပြီး တိုက်ရိုက် ပြန်ဖြေနိုင်ပါပြီ။</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/25 space-y-1">
+          <h4 class="font-bold text-purple-700 dark:text-purple-300">✅ v6.7.1 တွင် ပါဝင်ပြီးသောအရာများ</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><strong>Chunk Size Fix + 3,000 + Save ခလုပ်:</strong> 1,500 / 2,000 / 2,500 / 3,000 / 3,500 ရွေးပြီး <strong>Save</strong> နှိပ်သိမ်းနိုင်ပါပြီ (အောက်က <code>1,500/ပိုင်း</code> hardcoded bug အပြီးတိုင်ပြင်ပြီးသား)။</li>
+            <li><strong>Firebase Auto-Connect (0 ကျပ်):</strong> ဖုန်းတိုင်း ဘာမှရိုက်ထည့်စရာမလိုဘဲ Owner Firebase သို့ အလိုအလျောက် ချိတ်ပြီး User Count နဲ့ 5-Star Rating များ Real-time ပြသပါမည်။</li>
+            <li><strong>Full Owner Remote Control:</strong> App အဖွင့်/အပိတ် (Maintenance Mode)၊ ကြေညာစာတန်း၊ Gemini TTS မော်ဒယ်တစ်ခုချင်း အဖွင့်/အပိတ်၊ Free Voices / Script Director / ပြင်ပ SRT အဖွင့်/အပိတ် တို့ကို အဝေးမှ တိုက်ရိုက်ထိန်းချုပ်နိုင်ပါပြီ။</li>
+            <li><strong>Live Usage Limits:</strong> သာမန် user များအတွက် တစ်ရက် စာလုံးရေ၊ အကြိမ်ရေနှင့် တစ်ခါထုတ် အများဆုံးစာလုံးရေ Limit များကို အချိန်နှင့်တစ်ပြေးညီ ကန့်သတ်နိုင်ပါပြီ (Owner ဖုန်း ကင်းလွတ်ခွင့်ရ)။</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/25 space-y-1">
+          <h4 class="font-bold text-purple-700 dark:text-purple-300">✨ v6.6.0 တွင် ပါဝင်ပြီးသောအရာများ</h4>
           <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
             <li>Script Box အပေါ်တွင် <strong>စိတ်ကြိုက်ခိုင်းစာ Box + More ခလုပ်</strong> ထည့်ပြီး အသင့်သုံး ညွှန်ကြားချက်များ ၁ ချက်နှိပ်ထည့်နိုင်ပါပြီ။</li>
             <li>အသံထုတ် Default နာမည်ကို <strong>Wai Hla TTS PRO</strong> လို့ သတ်မှတ်ထားပါသည်။</li>
@@ -6144,30 +6172,18 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const savedAv = localStorage.getItem(AVATAR_KEY);
         if (savedAv) applyAvatar(savedAv);
       } catch (_) {}
+      window.__whApplyAvatar = applyAvatar;
       document.getElementById('profileAvatarUploadInput')?.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const c = document.createElement('canvas');
-            const sz = 256;
-            c.width = sz; c.height = sz;
-            const ctx = c.getContext('2d');
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, sz, sz);
-            const dataUrl = c.toDataURL('image/jpeg', 0.82);
-            try { localStorage.setItem(AVATAR_KEY, dataUrl); } catch (_) {}
-            applyAvatar(dataUrl);
-            if (typeof window.playUiSfx === 'function') window.playUiSfx('success');
-            if (typeof showToast === 'function') showToast('Profile ပုံအသစ်ကို သိမ်းပြီးပါပြီ!', 'success');
-          };
-          img.src = reader.result;
+          if (typeof window.__whOpenAvatarCropper === 'function') {
+            window.__whOpenAvatarCropper(reader.result);
+          }
         };
         reader.readAsDataURL(file);
+        e.target.value = '';
       });
 
       // 2. 15 Clean Title-Only AI Script Director Templates with per-row "More" expand (fixes <tag> escaping!)
@@ -6249,18 +6265,38 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-  <!-- OWNER FIREBASE FREE (0 KYAT) & REMOTE CONTROL MODAL -->
+  <!-- LIVE OWNER ANNOUNCEMENT BANNER (Controlled via Firebase) -->
+  <div id="ownerAnnouncementBanner" class="hidden fixed top-0 left-0 right-0 z-[60] bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs font-bold px-3 py-2 shadow-lg items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="shrink-0">📢</span>
+      <span id="ownerAnnouncementText" class="truncate sm:whitespace-normal leading-snug"></span>
+    </div>
+    <button id="dismissAnnouncementBtn" type="button" class="shrink-0 px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 text-[10px] cursor-pointer">ပိတ်</button>
+  </div>
+
+  <!-- MAINTENANCE MODE OVERLAY (Owner Device Exempt) -->
+  <div id="ownerMaintenanceOverlay" class="hidden fixed inset-0 z-[90] bg-slate-950/95 backdrop-blur-md items-center justify-center p-5 text-center">
+    <div class="max-w-sm w-full bg-slate-900 border border-indigo-500/40 rounded-3xl p-6 space-y-3 shadow-2xl">
+      <div class="text-4xl">🛠️</div>
+      <h2 class="text-lg font-extrabold gemini-text-gradient">App ခဏပြင်ဆင်နေပါသည်</h2>
+      <p id="ownerMaintenanceMsgText" class="text-xs text-slate-300 leading-relaxed">ပိုကောင်းအောင် အဆင့်မြှင့်တင်နေပါသည်။ ခဏအကြာ ပြန်ဖွင့်ပေးပါမည်။</p>
+      <button id="maintenanceRetryBtn" type="button" class="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 cursor-pointer">🔄 ပြန်စစ်မည်</button>
+    </div>
+  </div>
+
+  <!-- OWNER FIREBASE FREE (0 KYAT) & FULL REMOTE CONTROL MODAL -->
   <div id="fbControlModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="h-1 w-full rainbow-bar"></div>
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-sm font-bold gemini-text-gradient">🔥 Owner Remote Control (Firebase Free)</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">0 ကျပ် Spark Plan · User Count · Rating · Limit Control</p>
+          <h3 class="text-sm font-bold gemini-text-gradient">🔥 Owner Full Remote Control</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">0 ကျပ် Spark Plan · Device အားလုံး Auto ချိတ်ပြီးသား</p>
         </div>
         <button id="closeFbControlModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div class="p-4 space-y-3 max-h-[70vh] overflow-y-auto custom-scroll text-xs">
+      <div class="p-4 space-y-3 max-h-[75vh] overflow-y-auto custom-scroll text-xs">
+        <!-- Real-Time Stats -->
         <div class="grid grid-cols-2 gap-2">
           <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-center">
             <div class="text-[10px] font-bold text-indigo-600 dark:text-indigo-300">👥 စုစုပေါင်း User (ဖုန်း)</div>
@@ -6271,28 +6307,84 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <div id="fbAvgRatingVal" class="text-lg font-extrabold font-en text-slate-800 dark:text-white mt-0.5">—</div>
           </div>
         </div>
-        <div class="space-y-1.5">
-          <label class="font-bold text-slate-700 dark:text-slate-200">Firebase Project ID</label>
-          <input id="fbProjectIdInput" type="text" placeholder="ဥပမာ - mr-wai-hla-tts" class="w-full rounded-xl bg-slate-50 dark:bg-studio-panel border border-slate-300 dark:border-studio-border px-3 py-2 font-en focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+        <!-- App Open/Close & Broadcast -->
+        <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-2">
+          <div class="font-bold text-slate-700 dark:text-slate-200">🚦 App အဖွင့်/အပိတ် &amp; ကြေညာစာ</div>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span>App ဖွင့်ထားမည် (ပိတ်ရင် Maintenance ပြ)</span>
+            <input id="fbAppEnabledToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-500 cursor-pointer" />
+          </label>
+          <input id="fbMaintenanceMsgInput" type="text" placeholder="App ပိတ်ထားချိန် ပြမည့်စာ (ဥပမာ - Update ပြင်နေပါသည်)" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2.5 py-1.5 text-[11px]" />
+          <input id="fbAnnouncementInput" type="text" placeholder="📢 ကြေညာစာတန်း (မလိုရင် ဗလာထားပါ)" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2.5 py-1.5 text-[11px]" />
         </div>
-        <div class="space-y-1.5">
-          <label class="font-bold text-slate-700 dark:text-slate-200">Firebase Web API Key (Public Config)</label>
-          <input id="fbWebApiKeyInput" type="text" placeholder="AIzaSy..." class="w-full rounded-xl bg-slate-50 dark:bg-studio-panel border border-slate-300 dark:border-studio-border px-3 py-2 font-en focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+        <!-- Voice Models ON/OFF -->
+        <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-1.5">
+          <div class="font-bold text-slate-700 dark:text-slate-200">🎙️ အသံမော်ဒယ် အဖွင့်/အပိတ် (User များအတွက်)</div>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="font-en">Gemini 3.8 Flash TTS</span>
+            <input id="fbAllow38FlashToggle" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="font-en">Gemini 3.8 Flash-Lite TTS</span>
+            <input id="fbAllow38LiteToggle" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="font-en">Gemini 2.5 Flash TTS</span>
+            <input id="fbAllow25FlashToggle" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+          </label>
         </div>
-        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200 dark:border-slate-700">
-          <div class="space-y-1">
-            <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">User တစ်ရက် စာလုံးရေ Limit</label>
-            <input id="fbDailyCharLimitInput" type="number" min="0" step="1000" value="0" placeholder="0 = အကန့်အသတ်မဲ့" class="w-full rounded-xl bg-slate-50 dark:bg-studio-panel border border-slate-300 dark:border-studio-border px-2.5 py-1.5 font-en" />
+
+        <!-- Feature Toggles -->
+        <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-1.5">
+          <div class="font-bold text-slate-700 dark:text-slate-200">🎛️ Feature အဖွင့်/အပိတ်</div>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span>Free Voices Tab (API မလို)</span>
+            <input id="fbAllowFreeVoicesToggle" type="checkbox" checked class="w-4 h-4 accent-purple-500 cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span>AI Script Director (Code စီ)</span>
+            <input id="fbAllowScriptDirToggle" type="checkbox" checked class="w-4 h-4 accent-purple-500 cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span>ပြင်ပအသံ → SRT</span>
+            <input id="fbAllowExtSrtToggle" type="checkbox" checked class="w-4 h-4 accent-purple-500 cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Usage Limits -->
+        <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-studio-panel border border-slate-200 dark:border-studio-border space-y-2">
+          <div class="font-bold text-slate-700 dark:text-slate-200">📏 User Limit ထိန်းချုပ်မှု (0 = အကန့်အသတ်မဲ့)</div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-600 dark:text-slate-300">တစ်ရက် စာလုံး</label>
+              <input id="fbDailyCharLimitInput" type="number" min="0" step="1000" value="0" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2 py-1.5 font-en" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-600 dark:text-slate-300">တစ်ရက် အကြိမ်</label>
+              <input id="fbDailyGenLimitInput" type="number" min="0" step="1" value="0" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2 py-1.5 font-en" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-600 dark:text-slate-300">တစ်ခါထုတ် Max</label>
+              <input id="fbMaxScriptCharsInput" type="number" min="0" step="1000" value="0" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2 py-1.5 font-en" />
+            </div>
           </div>
-          <div class="space-y-1">
-            <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">User တစ်ရက် အကြိမ်ရေ Limit</label>
-            <input id="fbDailyGenLimitInput" type="number" min="0" step="1" value="0" placeholder="0 = အကန့်အသတ်မဲ့" class="w-full rounded-xl bg-slate-50 dark:bg-studio-panel border border-slate-300 dark:border-studio-border px-2.5 py-1.5 font-en" />
-          </div>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">Owner ဖုန်းကတော့ အမြဲတမ်း Limit / အပိတ် ကင်းလွတ်ခွင့်ရပါမည်။</p>
         </div>
-        <p class="text-[10px] text-slate-500 dark:text-slate-400">Owner Device ကတော့ အမြဲတမ်း Limit မရှိ အပြည့်သုံးနိုင်ပါမည်။ 0 ထားရင် User တွေကို အကန့်အသတ်မဲ့ ပေးသုံးပါမည်။</p>
+
+        <!-- Collapsible Firebase Connection -->
+        <details class="rounded-2xl bg-slate-100/60 dark:bg-studio-panel border border-slate-200 dark:border-studio-border px-3 py-2">
+          <summary class="cursor-pointer font-bold text-[11px] text-slate-600 dark:text-slate-300">⚙️ Firebase ချိတ်ဆက်မှု (Auto ချိတ်ပြီးသား)</summary>
+          <div class="pt-2 space-y-1.5">
+            <input id="fbProjectIdInput" type="text" placeholder="Project ID" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2.5 py-1.5 font-en text-[11px]" />
+            <input id="fbWebApiKeyInput" type="text" placeholder="Web API Key" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2.5 py-1.5 font-en text-[11px]" />
+          </div>
+        </details>
+
         <div class="flex items-center gap-2">
-          <button id="fbSaveSyncBtn" type="button" class="flex-1 py-2 rounded-xl font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 cursor-pointer">🔥 သိမ်းပြီး Sync လုပ်မည်</button>
-          <button id="fbRefreshStatsBtn" type="button" class="px-3 py-2 rounded-xl font-bold bg-slate-200 dark:bg-studio-panel cursor-pointer">🔄 စစ်</button>
+          <button id="fbSaveSyncBtn" type="button" class="flex-1 py-2.5 rounded-xl font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 cursor-pointer">🔥 အားလုံးသိမ်းပြီး Device တိုင်းသို့ လွှတ်မည်</button>
+          <button id="fbRefreshStatsBtn" type="button" class="px-3 py-2.5 rounded-xl font-bold bg-slate-200 dark:bg-studio-panel cursor-pointer">🔄</button>
         </div>
         <div id="fbStatusText" class="text-[11px] text-center text-slate-500 dark:text-slate-400"></div>
       </div>
@@ -6300,7 +6392,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   </div>
 
   <script>
-    (function initV660Systems() {
+    (function initV670Systems() {
       // 1. Chunk Size Selector persistence
       const CS_KEY = 'wh_chunk_size_v6';
       const csEl = document.getElementById('chunkSizeSelect');
@@ -6309,39 +6401,77 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           const saved = localStorage.getItem(CS_KEY);
           if (saved && [...csEl.options].some(o => o.value === saved)) csEl.value = saved;
         } catch (_) {}
-        csEl.addEventListener('change', () => {
-          try { localStorage.setItem(CS_KEY, csEl.value); } catch (_) {}
+        function applyAndSaveChunkSize(showMsg) {
+          const val = csEl.value || '2500';
+          try { localStorage.setItem(CS_KEY, val); } catch (_) {}
           if (typeof updateScriptStats === 'function') updateScriptStats();
-          if (typeof showToast === 'function') showToast(`Chunk Size ကို ${Number(csEl.value).toLocaleString()} လုံး ပြောင်းပြီးပါပြီ!`, 'info');
-        });
+          if (typeof window.updateLiveQuotaCostBox === 'function') window.updateLiveQuotaCostBox();
+          if (showMsg && typeof showToast === 'function') {
+            showToast(`✅ Chunk Size (${Number(val).toLocaleString()} လုံး/ပိုင်း) သိမ်းပြီးပါပြီ!`, 'success');
+          }
+        }
+        csEl.addEventListener('change', () => applyAndSaveChunkSize(false));
+        const saveCsBtn = document.getElementById('saveChunkSizeBtn');
+        if (saveCsBtn) {
+          saveCsBtn.addEventListener('click', () => {
+            applyAndSaveChunkSize(true);
+            saveCsBtn.textContent = '✓ Saved';
+            setTimeout(() => { saveCsBtn.textContent = 'Save'; }, 1400);
+          });
+        }
+        // Sync initial display with saved chunk size
+        setTimeout(() => {
+          if (typeof updateScriptStats === 'function') updateScriptStats();
+          if (typeof window.updateLiveQuotaCostBox === 'function') window.updateLiveQuotaCostBox();
+        }, 80);
       }
 
       // 2. Auto-hide retired/shut-down Gemini models via 0-quota /v1beta/models check (cached 12h)
       const LIVE_MODELS_KEY = 'wh_live_models_v6';
-      function applyLiveModelFilter(liveNames) {
-        if (!Array.isArray(liveNames) || liveNames.length === 0) return;
-        const set = new Set(liveNames);
-        ['modelSelect', 'aiDirectorModelSelect'].forEach(selId => {
-          const sel = document.getElementById(selId);
-          if (!sel) return;
+      let liveApiModelSet = null;
+      function applyModelFilters() {
+        const isOwner = (typeof authState !== 'undefined' && authState && authState.isOwner);
+        const rc = getRemoteState();
+        const sel = document.getElementById('modelSelect');
+        if (sel) {
           [...sel.options].forEach(opt => {
             if (!opt.value || opt.value === 'auto') return;
-            if (!set.has(opt.value)) {
-              opt.hidden = true;
-              opt.disabled = true;
+            const retired = liveApiModelSet && !liveApiModelSet.has(opt.value);
+            let ownerBlocked = false;
+            if (!isOwner) {
+              if (opt.value === 'gemini-3.8-flash-tts' && rc.allowModel38Flash === false) ownerBlocked = true;
+              if (opt.value === 'gemini-3.8-flash-lite-tts' && rc.allowModel38Lite === false) ownerBlocked = true;
+              if (opt.value === 'gemini-2.5-flash-preview-tts' && rc.allowModel25Flash === false) ownerBlocked = true;
             }
+            const hide = retired || ownerBlocked;
+            opt.hidden = hide;
+            opt.disabled = hide;
           });
           if (sel.selectedOptions[0]?.disabled) {
             const firstOk = [...sel.options].find(o => !o.disabled);
-            if (firstOk) sel.value = firstOk.value;
+            if (firstOk) {
+              sel.value = firstOk.value;
+              if (typeof state !== 'undefined') state.model = firstOk.value;
+            }
           }
-        });
+        }
+        const aiSel = document.getElementById('aiDirectorModelSelect');
+        if (aiSel && liveApiModelSet) {
+          [...aiSel.options].forEach(opt => {
+            if (!opt.value || opt.value === 'auto') return;
+            const hide = !liveApiModelSet.has(opt.value);
+            opt.hidden = hide;
+            opt.disabled = hide;
+          });
+        }
       }
+
       (async () => {
         try {
           const cached = JSON.parse(localStorage.getItem(LIVE_MODELS_KEY) || 'null');
           if (cached && cached.ts && Date.now() - cached.ts < 12 * 3600 * 1000 && Array.isArray(cached.models)) {
-            applyLiveModelFilter(cached.models);
+            liveApiModelSet = new Set(cached.models);
+            applyModelFilters();
             return;
           }
           const keys = (typeof state !== 'undefined' && Array.isArray(state.apiKeys)) ? state.apiKeys.filter(k => (k || '').trim()) : [];
@@ -6356,16 +6486,50 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           const names = (d.models || []).map(m => String(m.name || '').replace(/^models\//, '')).filter(Boolean);
           if (names.length > 0) {
             localStorage.setItem(LIVE_MODELS_KEY, JSON.stringify({ ts: Date.now(), models: names }));
-            applyLiveModelFilter(names);
+            liveApiModelSet = new Set(names);
+            applyModelFilters();
           }
         } catch (_) {}
       })();
 
-      // 3. Firebase Free Spark Plan REST Sync (0 Kyat, optional — gracefully local-only when unset)
+      // 3. Firebase Free Spark Plan REST Sync (0 Kyat · Auto-Connect Default Project!)
+      const DEFAULT_FB = {
+        projectId: 'mr-wai-hla-tts',
+        apiKey: 'AIzaSyCfdNi07hQPqa2U0TmjyIk_yWSEFYkN5Gg'
+      };
       const FB_KEY = 'wh_firebase_config_v6';
+      const RC_CACHE_KEY = 'wh_remote_rules_v67';
+      const USAGE_KEY = 'wh_daily_usage_v6';
       const RATING_KEY = 'wh_user_star_rating_v6';
+
+      const DEFAULT_RC = {
+        appEnabled: true,
+        maintenanceMsg: 'ပိုကောင်းအောင် အဆင့်မြှင့်တင်နေပါသည်။ ခဏအကြာ ပြန်ဖွင့်ပေးပါမည်။',
+        announcement: '',
+        allowModel38Flash: true,
+        allowModel38Lite: true,
+        allowModel25Flash: true,
+        allowFreeVoices: true,
+        allowScriptDirector: true,
+        allowExtSrt: true,
+        dailyCharLimit: 0,
+        dailyGenLimit: 0,
+        maxScriptChars: 0
+      };
+
       function getFbCfg() {
-        try { return JSON.parse(localStorage.getItem(FB_KEY) || 'null'); } catch (_) { return null; }
+        try {
+          const saved = JSON.parse(localStorage.getItem(FB_KEY) || 'null');
+          if (saved && saved.projectId && saved.apiKey) return saved;
+        } catch (_) {}
+        return { ...DEFAULT_FB };
+      }
+      function getRemoteState() {
+        try {
+          const cached = JSON.parse(localStorage.getItem(RC_CACHE_KEY) || 'null');
+          if (cached && typeof cached === 'object') return { ...DEFAULT_RC, ...cached };
+        } catch (_) {}
+        return { ...DEFAULT_RC };
       }
       function getDeviceId() {
         try {
@@ -6379,19 +6543,170 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       }
       async function fbPatchDoc(col, docId, fields) {
         const cfg = getFbCfg();
-        if (!cfg || !cfg.projectId || !cfg.apiKey) return false;
+        if (!cfg.projectId || !cfg.apiKey) return false;
         const url = `${fbBase(cfg)}/${col}/${encodeURIComponent(docId)}?key=${encodeURIComponent(cfg.apiKey)}`;
         const r = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
         return r.ok;
       }
+      function parseFirestoreDocToRc(docJson) {
+        const f = docJson && docJson.fields ? docJson.fields : {};
+        const boolVal = (k, def) => (f[k] && typeof f[k].booleanValue === 'boolean') ? f[k].booleanValue : def;
+        const intVal = (k, def) => (f[k] && f[k].integerValue !== undefined) ? Math.max(0, Number(f[k].integerValue) || 0) : def;
+        const strVal = (k, def) => (f[k] && typeof f[k].stringValue === 'string') ? f[k].stringValue : def;
+        return {
+          appEnabled: boolVal('appEnabled', true),
+          maintenanceMsg: strVal('maintenanceMsg', DEFAULT_RC.maintenanceMsg),
+          announcement: strVal('announcement', ''),
+          allowModel38Flash: boolVal('allowModel38Flash', true),
+          allowModel38Lite: boolVal('allowModel38Lite', true),
+          allowModel25Flash: boolVal('allowModel25Flash', true),
+          allowFreeVoices: boolVal('allowFreeVoices', true),
+          allowScriptDirector: boolVal('allowScriptDirector', true),
+          allowExtSrt: boolVal('allowExtSrt', true),
+          dailyCharLimit: intVal('dailyCharLimit', 0),
+          dailyGenLimit: intVal('dailyGenLimit', 0),
+          maxScriptChars: intVal('maxScriptChars', 0)
+        };
+      }
+
+      // Daily usage tracking (for regular users; Owner exempt)
+      function getDailyUsage() {
+        const today = new Date().toISOString().slice(0, 10);
+        try {
+          const u = JSON.parse(localStorage.getItem(USAGE_KEY) || 'null');
+          if (u && u.day === today) return u;
+        } catch (_) {}
+        return { day: today, chars: 0, gens: 0 };
+      }
+      window.__whRecordDailyUsage = function (charLen) {
+        const u = getDailyUsage();
+        u.chars += Math.max(0, Number(charLen) || 0);
+        u.gens += 1;
+        try { localStorage.setItem(USAGE_KEY, JSON.stringify(u)); } catch (_) {}
+      };
+      window.__whRemoteGuardCheck = function (charLen, modelName, isFreeVoice) {
+        const isOwner = (typeof authState !== 'undefined' && authState && authState.isOwner);
+        if (isOwner) return { ok: true };
+        const rc = getRemoteState();
+        if (rc.appEnabled === false) return { ok: false, msg: rc.maintenanceMsg || 'App ခဏပြင်ဆင်နေပါသည်။' };
+        if (isFreeVoice) {
+          if (rc.allowFreeVoices === false) return { ok: false, msg: 'Free Voices ကို Owner မှ ခဏပိတ်ထားပါသည်။' };
+        } else {
+          if (modelName === 'gemini-3.8-flash-tts' && rc.allowModel38Flash === false) return { ok: false, msg: 'Gemini 3.8 Flash TTS ကို Owner မှ ခဏပိတ်ထားပါသည်။' };
+          if (modelName === 'gemini-3.8-flash-lite-tts' && rc.allowModel38Lite === false) return { ok: false, msg: 'Gemini 3.8 Flash-Lite TTS ကို Owner မှ ခဏပိတ်ထားပါသည်။' };
+          if (modelName === 'gemini-2.5-flash-preview-tts' && rc.allowModel25Flash === false) return { ok: false, msg: 'Gemini 2.5 Flash TTS ကို Owner မှ ခဏပိတ်ထားပါသည်။' };
+          if (rc.allowModel38Flash === false && rc.allowModel38Lite === false && rc.allowModel25Flash === false) {
+            return { ok: false, msg: 'Gemini TTS မော်ဒယ်များကို Owner မှ ခဏပိတ်ထားပါသည်။' };
+          }
+        }
+        if (rc.maxScriptChars > 0 && charLen > rc.maxScriptChars) {
+          return { ok: false, msg: `တစ်ခါထုတ် စာလုံးရေ Limit ${rc.maxScriptChars.toLocaleString()} လုံးအထိသာ ခွင့်ပြုထားပါသည်။` };
+        }
+        const u = getDailyUsage();
+        if (rc.dailyGenLimit > 0 && u.gens >= rc.dailyGenLimit) {
+          return { ok: false, msg: `ယနေ့အတွက် အသံထုတ်အကြိမ်ရေ Limit (${rc.dailyGenLimit} ကြိမ်) ပြည့်သွားပါပြီ။` };
+        }
+        if (rc.dailyCharLimit > 0 && u.chars + charLen > rc.dailyCharLimit) {
+          return { ok: false, msg: `ယနေ့အတွက် စာလုံးရေ Limit (${rc.dailyCharLimit.toLocaleString()} လုံး) ပြည့်သွားပါပြီ။` };
+        }
+        return { ok: true };
+      };
+
+      function applyRemoteUi() {
+        const isOwner = (typeof authState !== 'undefined' && authState && authState.isOwner);
+        const rc = getRemoteState();
+
+        // Announcement Banner (shown to everyone if set, dismissible for session)
+        const banner = document.getElementById('ownerAnnouncementBanner');
+        const bText = document.getElementById('ownerAnnouncementText');
+        const ann = (rc.announcement || '').trim();
+        if (banner && bText) {
+          const dismissed = sessionStorage.getItem('wh_ann_dismissed') === ann;
+          if (ann && !dismissed) {
+            bText.textContent = ann;
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+          } else {
+            banner.classList.add('hidden');
+            banner.classList.remove('flex');
+          }
+        }
+
+        // Maintenance Overlay (Owner Exempt!)
+        const overlay = document.getElementById('ownerMaintenanceOverlay');
+        const mText = document.getElementById('ownerMaintenanceMsgText');
+        if (overlay) {
+          if (rc.appEnabled === false && !isOwner) {
+            if (mText) mText.textContent = rc.maintenanceMsg || DEFAULT_RC.maintenanceMsg;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+          } else {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+          }
+        }
+
+        // Feature toggles (Owner Exempt!)
+        const freeBtn = document.getElementById('voiceTabFreeBtn');
+        if (freeBtn) {
+          freeBtn.disabled = (!isOwner && rc.allowFreeVoices === false);
+          freeBtn.classList.toggle('opacity-40', !isOwner && rc.allowFreeVoices === false);
+        }
+        const dirBtn = document.getElementById('aiDirectScriptBtn');
+        if (dirBtn) {
+          dirBtn.disabled = (!isOwner && rc.allowScriptDirector === false);
+          dirBtn.classList.toggle('opacity-40', !isOwner && rc.allowScriptDirector === false);
+        }
+        const extBtn = document.getElementById('jumpExtSrtBtn');
+        if (extBtn) {
+          extBtn.disabled = (!isOwner && rc.allowExtSrt === false);
+          extBtn.classList.toggle('opacity-40', !isOwner && rc.allowExtSrt === false);
+        }
+
+        // Script max chars hint for regular users
+        const scriptEl = document.getElementById('scriptInput');
+        if (scriptEl) {
+          if (!isOwner && rc.maxScriptChars > 0) scriptEl.setAttribute('maxlength', String(rc.maxScriptChars));
+          else scriptEl.setAttribute('maxlength', '50000');
+        }
+
+        applyModelFilters();
+      }
+
+      document.getElementById('dismissAnnouncementBtn')?.addEventListener('click', () => {
+        const rc = getRemoteState();
+        try { sessionStorage.setItem('wh_ann_dismissed', (rc.announcement || '').trim()); } catch (_) {}
+        const banner = document.getElementById('ownerAnnouncementBanner');
+        if (banner) { banner.classList.add('hidden'); banner.classList.remove('flex'); }
+      });
+
+      async function fbPullConfig() {
+        const cfg = getFbCfg();
+        if (!cfg.projectId || !cfg.apiKey) return null;
+        try {
+          const r = await fetch(`${fbBase(cfg)}/config/global?key=${encodeURIComponent(cfg.apiKey)}`, { cache: 'no-store' });
+          if (r.ok) {
+            const doc = await r.json();
+            const rc = parseFirestoreDocToRc(doc);
+            try { localStorage.setItem(RC_CACHE_KEY, JSON.stringify(rc)); } catch (_) {}
+            applyRemoteUi();
+            return rc;
+          }
+        } catch (_) {}
+        applyRemoteUi();
+        return null;
+      }
+      document.getElementById('maintenanceRetryBtn')?.addEventListener('click', fbPullConfig);
+
       async function fbFetchStats() {
         const cfg = getFbCfg();
-        if (!cfg || !cfg.projectId || !cfg.apiKey) return;
+        if (!cfg.projectId || !cfg.apiKey) return;
         const stEl = document.getElementById('fbStatusText');
         try {
-          const [uRes, rRes] = await Promise.all([
-            fetch(`${fbBase(cfg)}/users?pageSize=300&key=${encodeURIComponent(cfg.apiKey)}`),
-            fetch(`${fbBase(cfg)}/ratings?pageSize=300&key=${encodeURIComponent(cfg.apiKey)}`)
+          const [uRes, rRes, rc] = await Promise.all([
+            fetch(`${fbBase(cfg)}/users?pageSize=300&key=${encodeURIComponent(cfg.apiKey)}`, { cache: 'no-store' }),
+            fetch(`${fbBase(cfg)}/ratings?pageSize=300&key=${encodeURIComponent(cfg.apiKey)}`, { cache: 'no-store' }),
+            fbPullConfig()
           ]);
           const uJson = uRes.ok ? await uRes.json() : {};
           const rJson = rRes.ok ? await rRes.json() : {};
@@ -6404,18 +6719,20 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           if (uEl) uEl.textContent = String(userCount);
           if (aEl) aEl.textContent = stars.length ? `${avg}/5 (${stars.length})` : '—';
           if (bEl && stars.length) bEl.textContent = `ပျမ်းမျှ ${avg}/5 (${stars.length})`;
-          if (stEl) stEl.textContent = '✅ Firebase ချိတ်ဆက်မှု အောင်မြင်ပါသည်';
-        } catch (e) {
-          if (stEl) stEl.textContent = '⚠️ Firebase ချိတ်မရသေးပါ (Project ID / Rules စစ်ပါ)';
+          if (stEl) stEl.textContent = '✅ Firebase ချိတ်ဆက်မှု အောင်မြင်ပါသည် (Real-time Sync)';
+        } catch (_) {
+          if (stEl) stEl.textContent = '⚠️ Firebase ချိတ်မရသေးပါ (Rules / အင်တာနက် စစ်ပါ)';
         }
       }
 
-      // Register this device as 1 User (only once per day)
+      // Auto-register this device as 1 User (once per day) + Pull live rules on EVERY app start!
+      applyRemoteUi();
+      fbPullConfig();
       try {
         const lastPing = localStorage.getItem('wh_fb_ping_day');
         const today = new Date().toISOString().slice(0, 10);
-        if (getFbCfg() && lastPing !== today) {
-          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '6.6.0' } }).then(ok => {
+        if (lastPing !== today) {
+          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '6.7.2' } }).then(ok => {
             if (ok) localStorage.setItem('wh_fb_ping_day', today);
           }).catch(() => {});
         }
@@ -6441,35 +6758,44 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           const st = document.getElementById('starRatingStatus');
           if (st) st.textContent = `ကျေးဇူးတင်ပါတယ်! ကြယ် ${val} ပွင့် ပေးထားပါသည်`;
           if (typeof window.playUiSfx === 'function') window.playUiSfx('success');
-          if (getFbCfg()) {
-            fbPatchDoc('ratings', getDeviceId(), { stars: { integerValue: String(val) }, updatedAt: { stringValue: new Date().toISOString() } }).catch(() => {});
-          }
+          fbPatchDoc('ratings', getDeviceId(), { stars: { integerValue: String(val) }, updatedAt: { stringValue: new Date().toISOString() } }).catch(() => {});
         });
       });
 
-      // 5. Add Owner Remote Control button inside Profile Modal (next to Guide)
+      // 5. Add Owner Remote Control button inside Profile Modal
+      function fillModalFromRc(rc) {
+        const cfg = getFbCfg();
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+        setVal('fbProjectIdInput', cfg.projectId || DEFAULT_FB.projectId);
+        setVal('fbWebApiKeyInput', cfg.apiKey || DEFAULT_FB.apiKey);
+        setChk('fbAppEnabledToggle', rc.appEnabled !== false);
+        setVal('fbMaintenanceMsgInput', rc.maintenanceMsg || '');
+        setVal('fbAnnouncementInput', rc.announcement || '');
+        setChk('fbAllow38FlashToggle', rc.allowModel38Flash !== false);
+        setChk('fbAllow38LiteToggle', rc.allowModel38Lite !== false);
+        setChk('fbAllow25FlashToggle', rc.allowModel25Flash !== false);
+        setChk('fbAllowFreeVoicesToggle', rc.allowFreeVoices !== false);
+        setChk('fbAllowScriptDirToggle', rc.allowScriptDirector !== false);
+        setChk('fbAllowExtSrtToggle', rc.allowExtSrt !== false);
+        setVal('fbDailyCharLimitInput', String(rc.dailyCharLimit || 0));
+        setVal('fbDailyGenLimitInput', String(rc.dailyGenLimit || 0));
+        setVal('fbMaxScriptCharsInput', String(rc.maxScriptChars || 0));
+      }
+
       const guideBtn = document.getElementById('openAppGuideBtn');
       if (guideBtn && !document.getElementById('openFbControlBtn')) {
         const fbBtn = document.createElement('button');
         fbBtn.id = 'openFbControlBtn';
         fbBtn.type = 'button';
         fbBtn.className = 'w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/35 cursor-pointer transition-colors';
-        fbBtn.textContent = '🔥 Owner Remote Control (User Count / Rating)';
-        fbBtn.addEventListener('click', () => {
+        fbBtn.textContent = '🔥 Owner Full Remote Control';
+        fbBtn.addEventListener('click', async () => {
           const m = document.getElementById('fbControlModal');
-          const cfg = getFbCfg();
-          if (cfg) {
-            const pid = document.getElementById('fbProjectIdInput');
-            const wk = document.getElementById('fbWebApiKeyInput');
-            const dc = document.getElementById('fbDailyCharLimitInput');
-            const dg = document.getElementById('fbDailyGenLimitInput');
-            if (pid) pid.value = cfg.projectId || '';
-            if (wk) wk.value = cfg.apiKey || '';
-            if (dc) dc.value = String(cfg.dailyCharLimit || 0);
-            if (dg) dg.value = String(cfg.dailyGenLimit || 0);
-          }
+          fillModalFromRc(getRemoteState());
           if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
-          fbFetchStats();
+          await fbFetchStats();
+          fillModalFromRc(getRemoteState());
         });
         guideBtn.insertAdjacentElement('afterend', fbBtn);
       }
@@ -6477,26 +6803,637 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const m = document.getElementById('fbControlModal');
         if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
       });
-      document.getElementById('fbRefreshStatsBtn')?.addEventListener('click', fbFetchStats);
+      document.getElementById('fbRefreshStatsBtn')?.addEventListener('click', async () => {
+        await fbFetchStats();
+        fillModalFromRc(getRemoteState());
+      });
       document.getElementById('fbSaveSyncBtn')?.addEventListener('click', async () => {
-        const projectId = (document.getElementById('fbProjectIdInput')?.value || '').trim();
-        const apiKey = (document.getElementById('fbWebApiKeyInput')?.value || '').trim();
-        const dailyCharLimit = Math.max(0, Number(document.getElementById('fbDailyCharLimitInput')?.value || 0));
-        const dailyGenLimit = Math.max(0, Number(document.getElementById('fbDailyGenLimitInput')?.value || 0));
-        if (!projectId || !apiKey) {
-          if (typeof showToast === 'function') showToast('Project ID နဲ့ Web API Key ထည့်ပေးပါ', 'warning');
-          return;
-        }
-        const cfg = { projectId, apiKey, dailyCharLimit, dailyGenLimit };
-        try { localStorage.setItem(FB_KEY, JSON.stringify(cfg)); } catch (_) {}
+        const getVal = (id) => (document.getElementById(id)?.value || '').trim();
+        const getChk = (id) => !!document.getElementById(id)?.checked;
+        const projectId = getVal('fbProjectIdInput') || DEFAULT_FB.projectId;
+        const apiKey = getVal('fbWebApiKeyInput') || DEFAULT_FB.apiKey;
+        const rc = {
+          appEnabled: getChk('fbAppEnabledToggle'),
+          maintenanceMsg: getVal('fbMaintenanceMsgInput') || DEFAULT_RC.maintenanceMsg,
+          announcement: getVal('fbAnnouncementInput'),
+          allowModel38Flash: getChk('fbAllow38FlashToggle'),
+          allowModel38Lite: getChk('fbAllow38LiteToggle'),
+          allowModel25Flash: getChk('fbAllow25FlashToggle'),
+          allowFreeVoices: getChk('fbAllowFreeVoicesToggle'),
+          allowScriptDirector: getChk('fbAllowScriptDirToggle'),
+          allowExtSrt: getChk('fbAllowExtSrtToggle'),
+          dailyCharLimit: Math.max(0, Number(getVal('fbDailyCharLimitInput') || 0)),
+          dailyGenLimit: Math.max(0, Number(getVal('fbDailyGenLimitInput') || 0)),
+          maxScriptChars: Math.max(0, Number(getVal('fbMaxScriptCharsInput') || 0))
+        };
+        try {
+          localStorage.setItem(FB_KEY, JSON.stringify({ projectId, apiKey }));
+          localStorage.setItem(RC_CACHE_KEY, JSON.stringify(rc));
+        } catch (_) {}
+        applyRemoteUi();
         const ok = await fbPatchDoc('config', 'global', {
-          dailyCharLimit: { integerValue: String(dailyCharLimit) },
-          dailyGenLimit: { integerValue: String(dailyGenLimit) },
+          appEnabled: { booleanValue: rc.appEnabled },
+          maintenanceMsg: { stringValue: rc.maintenanceMsg },
+          announcement: { stringValue: rc.announcement },
+          allowModel38Flash: { booleanValue: rc.allowModel38Flash },
+          allowModel38Lite: { booleanValue: rc.allowModel38Lite },
+          allowModel25Flash: { booleanValue: rc.allowModel25Flash },
+          allowFreeVoices: { booleanValue: rc.allowFreeVoices },
+          allowScriptDirector: { booleanValue: rc.allowScriptDirector },
+          allowExtSrt: { booleanValue: rc.allowExtSrt },
+          dailyCharLimit: { integerValue: String(rc.dailyCharLimit) },
+          dailyGenLimit: { integerValue: String(rc.dailyGenLimit) },
+          maxScriptChars: { integerValue: String(rc.maxScriptChars) },
           updatedAt: { stringValue: new Date().toISOString() }
         }).catch(() => false);
         await fbFetchStats();
-        if (typeof showToast === 'function') showToast(ok ? 'Firebase Remote Control သိမ်းပြီးပါပြီ!' : 'Config သိမ်းပြီးပါပြီ (Firestore Rules စစ်ပါ)', ok ? 'success' : 'warning');
+        if (typeof showToast === 'function') {
+          showToast(ok ? '🔥 Device တိုင်းဆီ Control အသစ်များ လွှတ်ပြီးပါပြီ!' : 'သိမ်းပြီးပါပြီ (Firestore Rules စစ်ပါ)', ok ? 'success' : 'warning');
+        }
       });
+    })();
+  </script>
+
+  <!-- INTERACTIVE PROFILE AVATAR CROP / ZOOM / PAN MODAL -->
+  <div id="avatarCropModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-xs w-full shadow-2xl overflow-hidden">
+      <div class="h-1 w-full rainbow-bar"></div>
+      <div class="p-3.5 border-b border-slate-200 dark:border-studio-border flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold gemini-text-gradient">✂️ Profile ပုံ ချိန်ညှိရန်</h3>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">လက်နဲ့ဆွဲရွှေ့ပြီး Zoom ဆွဲချိန်ပါ</p>
+        </div>
+        <button id="closeAvatarCropBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 flex flex-col items-center gap-3">
+        <div class="relative w-56 h-56 rounded-full overflow-hidden border-2 border-indigo-500/70 bg-slate-900 touch-none select-none shadow-inner">
+          <canvas id="avatarCropCanvas" width="256" height="256" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+        </div>
+        <div class="w-full space-y-1">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
+            <span>🔍 Zoom (အကျဉ်း/အကျယ်)</span>
+            <span id="avatarZoomLabel" class="font-en">1.0x</span>
+          </div>
+          <input id="avatarZoomSlider" type="range" min="1" max="3" step="0.02" value="1" class="w-full accent-indigo-500 cursor-pointer" />
+        </div>
+        <div class="flex items-center gap-2 w-full">
+          <button id="avatarResetCropBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-studio-panel text-slate-700 dark:text-slate-200 cursor-pointer">↺ ပြန်စ</button>
+          <button id="avatarSaveCropBtn" type="button" class="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 cursor-pointer">✓ သိမ်းမည်</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECT ADMIN <-> USER SUPPORT CHAT MODAL (0 KYAT FIRESTORE + SCREENSHOT SUPPORT) -->
+  <div id="adminChatModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-2 sm:p-4">
+    <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full h-[85vh] max-h-[680px] shadow-2xl overflow-hidden flex flex-col">
+      <div class="h-1 w-full rainbow-bar shrink-0"></div>
+      <div class="p-3.5 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="adminChatBackBtn" type="button" class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-studio-panel cursor-pointer shrink-0">← နောက်</button>
+          <div class="min-w-0">
+            <h3 id="adminChatTitle" class="text-sm font-bold gemini-text-gradient truncate">💬 Admin နဲ့ တိုက်ရိုက်ဆွေးနွေးရန် Chat</h3>
+            <p id="adminChatSubtitle" class="text-[10px] text-slate-500 dark:text-slate-400 truncate">စာနဲ့ Error Screenshot ပုံများ ပို့ပြီး မေးမြန်းနိုင်ပါသည်</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="adminChatRefreshBtn" type="button" title="Refresh" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer text-xs">🔄</button>
+          <button id="closeAdminChatBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+
+      <!-- ADMIN THREAD LIST VIEW -->
+      <div id="adminChatThreadsView" class="hidden flex-1 overflow-y-auto custom-scroll p-3 space-y-2"></div>
+
+      <!-- MESSAGES VIEW -->
+      <div id="adminChatMessagesView" class="flex-1 flex flex-col min-h-0">
+        <div id="adminChatMessagesList" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2.5 text-xs"></div>
+
+        <!-- Pending Screenshot Preview -->
+        <div id="chatImgPreviewBar" class="hidden px-3 py-2 border-t border-slate-200 dark:border-studio-border bg-slate-50 dark:bg-studio-panel items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="chatImgPreviewThumb" alt="preview" class="w-10 h-10 rounded-lg object-cover border border-indigo-500/40" />
+            <span id="chatImgPreviewInfo" class="text-[11px] text-slate-600 dark:text-slate-300 truncate">ပုံအသင့်ဖြစ်ပါပြီ</span>
+          </div>
+          <button id="chatImgRemoveBtn" type="button" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-500 text-[10px] font-bold cursor-pointer">ဖယ်</button>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="p-2.5 border-t border-slate-200 dark:border-studio-border bg-white dark:bg-studio-card flex items-end gap-1.5 shrink-0">
+          <label for="chatImgFileInput" title="ပုံ / Screenshot ပို့ရန်" class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-studio-panel hover:bg-indigo-500/20 border border-slate-300 dark:border-studio-border flex items-center justify-center cursor-pointer text-base">
+            📷
+            <input id="chatImgFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <textarea id="chatMsgInput" rows="1" placeholder="စာရေးထည့်ပါ (သို့မဟုတ် 📷 နှိပ်ပြီး ပုံပို့ပါ)..." class="flex-1 min-w-0 max-h-24 rounded-xl bg-slate-100 dark:bg-studio-panel border border-slate-300 dark:border-studio-border px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+          <button id="chatSendBtn" type="button" class="shrink-0 px-3.5 h-9 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-indigo-600 to-purple-600 cursor-pointer disabled:opacity-50">ပို့</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN IMAGE LIGHTBOX FOR CHAT SCREENSHOTS -->
+  <div id="chatImgLightbox" class="hidden fixed inset-0 z-[95] bg-black/92 items-center justify-center p-3">
+    <button id="closeChatLightboxBtn" type="button" class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">✕ ပိတ်</button>
+    <img id="chatLightboxImg" alt="Screenshot" class="max-w-full max-h-[88vh] rounded-xl object-contain shadow-2xl" />
+  </div>
+
+  <script>
+    (function initV672Features() {
+      // ===== A. INTERACTIVE PROFILE AVATAR CROPPER (ZOOM + DRAG/TOUCH PAN) =====
+      const cropModal = document.getElementById('avatarCropModal');
+      const canvas = document.getElementById('avatarCropCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const zoomSlider = document.getElementById('avatarZoomSlider');
+      const zoomLabel = document.getElementById('avatarZoomLabel');
+      let cropImg = null;
+      let zoom = 1, offX = 0, offY = 0;
+      let dragging = false, startX = 0, startY = 0, baseOffX = 0, baseOffY = 0;
+
+      function drawCrop() {
+        if (!ctx || !cropImg) return;
+        const S = 256;
+        ctx.clearRect(0, 0, S, S);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, S, S);
+        const baseScale = Math.max(S / cropImg.width, S / cropImg.height);
+        const scale = baseScale * zoom;
+        const dw = cropImg.width * scale;
+        const dh = cropImg.height * scale;
+        const maxX = Math.max(0, (dw - S) / 2);
+        const maxY = Math.max(0, (dh - S) / 2);
+        offX = Math.max(-maxX, Math.min(maxX, offX));
+        offY = Math.max(-maxY, Math.min(maxY, offY));
+        const dx = (S - dw) / 2 + offX;
+        const dy = (S - dh) / 2 + offY;
+        ctx.drawImage(cropImg, dx, dy, dw, dh);
+      }
+
+      window.__whOpenAvatarCropper = function (src) {
+        if (!cropModal || !src) return;
+        const im = new Image();
+        im.onload = () => {
+          cropImg = im;
+          zoom = 1; offX = 0; offY = 0;
+          if (zoomSlider) zoomSlider.value = '1';
+          if (zoomLabel) zoomLabel.textContent = '1.0x';
+          cropModal.classList.remove('hidden');
+          cropModal.classList.add('flex');
+          drawCrop();
+        };
+        im.src = src;
+      };
+
+      if (canvas) {
+        const getPt = (e) => e.touches && e.touches[0] ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : { x: e.clientX, y: e.clientY };
+        const onStart = (e) => {
+          if (!cropImg) return;
+          dragging = true;
+          const p = getPt(e);
+          startX = p.x; startY = p.y;
+          baseOffX = offX; baseOffY = offY;
+        };
+        const onMove = (e) => {
+          if (!dragging || !cropImg) return;
+          if (e.cancelable) e.preventDefault();
+          const p = getPt(e);
+          const rect = canvas.getBoundingClientRect();
+          const ratio = rect.width ? (256 / rect.width) : 1;
+          offX = baseOffX + (p.x - startX) * ratio;
+          offY = baseOffY + (p.y - startY) * ratio;
+          drawCrop();
+        };
+        const onEnd = () => { dragging = false; };
+        canvas.addEventListener('mousedown', onStart);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+        canvas.addEventListener('touchstart', onStart, { passive: true });
+        canvas.addEventListener('touchmove', onMove, { passive: false });
+        canvas.addEventListener('touchend', onEnd);
+      }
+
+      zoomSlider?.addEventListener('input', () => {
+        zoom = Number(zoomSlider.value || 1);
+        if (zoomLabel) zoomLabel.textContent = `${zoom.toFixed(1)}x`;
+        drawCrop();
+      });
+      document.getElementById('avatarResetCropBtn')?.addEventListener('click', () => {
+        zoom = 1; offX = 0; offY = 0;
+        if (zoomSlider) zoomSlider.value = '1';
+        if (zoomLabel) zoomLabel.textContent = '1.0x';
+        drawCrop();
+      });
+      document.getElementById('closeAvatarCropBtn')?.addEventListener('click', () => {
+        if (cropModal) { cropModal.classList.add('hidden'); cropModal.classList.remove('flex'); }
+      });
+      document.getElementById('avatarSaveCropBtn')?.addEventListener('click', () => {
+        if (!canvas || !cropImg) return;
+        drawCrop();
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        try { localStorage.setItem('wh_profile_avatar_v6', dataUrl); } catch (_) {}
+        if (typeof window.__whApplyAvatar === 'function') window.__whApplyAvatar(dataUrl);
+        if (cropModal) { cropModal.classList.add('hidden'); cropModal.classList.remove('flex'); }
+        if (typeof window.playUiSfx === 'function') window.playUiSfx('success');
+        if (typeof showToast === 'function') showToast('Profile ပုံကို စိတ်ကြိုက်ချိန်ပြီး သိမ်းပြီးပါပြီ!', 'success');
+      });
+
+      // Add subtle re-crop button next to existing avatar if already set
+      const avImg = document.getElementById('profileAvatarImg');
+      if (avImg && avImg.parentElement && !document.getElementById('reCropAvatarBtn')) {
+        const reBtn = document.createElement('button');
+        reBtn.id = 'reCropAvatarBtn';
+        reBtn.type = 'button';
+        reBtn.title = 'လက်ရှိပုံကို အကျဉ်း/အကျယ် ပြန်ချိန်ရန်';
+        reBtn.className = 'ml-1.5 px-2 py-1 rounded-lg text-[10px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 cursor-pointer shrink-0';
+        reBtn.textContent = '✂️ ပုံချိန်';
+        reBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const saved = localStorage.getItem('wh_profile_avatar_v6');
+          if (!saved) {
+            if (typeof showToast === 'function') showToast('Profile ပုံအရင် တင်ပေးပါ', 'info');
+            return;
+          }
+          window.__whOpenAvatarCropper(saved);
+        });
+        avImg.parentElement.insertAdjacentElement('afterend', reBtn);
+      }
+
+      // ===== B. DIRECT ADMIN <-> USER CHAT (0 KYAT FIRESTORE REST + COMPRESSED SCREENSHOTS) =====
+      const DEFAULT_FB_CHAT = {
+        projectId: 'mr-wai-hla-tts',
+        apiKey: 'AIzaSyCfdNi07hQPqa2U0TmjyIk_yWSEFYkN5Gg'
+      };
+      function getFbChatCfg() {
+        try {
+          const s = JSON.parse(localStorage.getItem('wh_firebase_config_v6') || 'null');
+          if (s && s.projectId && s.apiKey) return s;
+        } catch (_) {}
+        return DEFAULT_FB_CHAT;
+      }
+      function chatBase() {
+        const c = getFbChatCfg();
+        return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents`;
+      }
+      function chatKey() { return encodeURIComponent(getFbChatCfg().apiKey); }
+      function getMyDeviceId() {
+        try {
+          let id = localStorage.getItem('wh_device_uid_v6');
+          if (!id) { id = 'WH-' + Math.random().toString(36).slice(2, 10).toUpperCase(); localStorage.setItem('wh_device_uid_v6', id); }
+          return id;
+        } catch (_) { return 'WH-LOCAL'; }
+      }
+      function isAdminUser() {
+        return (typeof authState !== 'undefined' && authState && !!authState.isOwner);
+      }
+
+      const chatModal = document.getElementById('adminChatModal');
+      const threadsView = document.getElementById('adminChatThreadsView');
+      const msgsView = document.getElementById('adminChatMessagesView');
+      const msgsList = document.getElementById('adminChatMessagesList');
+      const backBtn = document.getElementById('adminChatBackBtn');
+      const titleEl = document.getElementById('adminChatTitle');
+      const subEl = document.getElementById('adminChatSubtitle');
+      const msgInput = document.getElementById('chatMsgInput');
+      const sendBtn = document.getElementById('chatSendBtn');
+      const previewBar = document.getElementById('chatImgPreviewBar');
+      const previewThumb = document.getElementById('chatImgPreviewThumb');
+      const previewInfo = document.getElementById('chatImgPreviewInfo');
+      const lightbox = document.getElementById('chatImgLightbox');
+      const lightboxImg = document.getElementById('chatLightboxImg');
+
+      let activeThreadId = null;
+      let pendingImgDataUrl = '';
+      let chatPollTimer = null;
+
+      function fmtTime(iso) {
+        if (!iso) return '';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · ' + (d.getMonth() + 1) + '/' + d.getDate();
+        } catch (_) { return ''; }
+      }
+
+      function compressChatImage(dataUrl) {
+        return new Promise((resolve) => {
+          const im = new Image();
+          im.onload = () => {
+            const maxDim = 720;
+            let w = im.width, h = im.height;
+            if (Math.max(w, h) > maxDim) {
+              const r = maxDim / Math.max(w, h);
+              w = Math.round(w * r);
+              h = Math.round(h * r);
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(im, 0, 0, w, h);
+            let q = 0.65;
+            let out = c.toDataURL('image/jpeg', q);
+            if (out.length > 260000) {
+              q = 0.48;
+              out = c.toDataURL('image/jpeg', q);
+            }
+            resolve(out);
+          };
+          im.onerror = () => resolve('');
+          im.src = dataUrl;
+        });
+      }
+
+      async function loadThreads() {
+        if (!threadsView) return;
+        threadsView.innerHTML = '';
+        const loading = document.createElement('div');
+        loading.className = 'text-center text-xs text-slate-400 py-6';
+        loading.textContent = 'Chat စာရင်း ရယူနေပါသည်...';
+        threadsView.appendChild(loading);
+        try {
+          const r = await fetch(`${chatBase()}/chats?pageSize=100&key=${chatKey()}`, { cache: 'no-store' });
+          if (!r.ok) throw new Error('rules');
+          const d = await r.json();
+          const docs = (d.documents || []).map(doc => {
+            const f = doc.fields || {};
+            const id = String(doc.name || '').split('/').pop();
+            return {
+              id,
+              lastMsg: f.lastMsg?.stringValue || '',
+              lastAt: f.lastAt?.stringValue || '',
+              lastSender: f.lastSender?.stringValue || 'user',
+              hasImage: !!f.lastHasImage?.booleanValue
+            };
+          }).sort((a, b) => (b.lastAt || '').localeCompare(a.lastAt || ''));
+
+          threadsView.innerHTML = '';
+          if (docs.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'text-center text-xs text-slate-400 py-10';
+            empty.textContent = 'အသုံးပြုသူများထံမှ Chat မဝင်သေးပါ။';
+            threadsView.appendChild(empty);
+            return;
+          }
+          docs.forEach(t => {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'w-full text-left p-3 rounded-2xl bg-slate-100/90 dark:bg-studio-panel hover:bg-indigo-500/15 border border-slate-200 dark:border-studio-border transition-colors cursor-pointer flex items-center justify-between gap-2';
+            const left = document.createElement('div');
+            left.className = 'min-w-0 flex-1';
+            const name = document.createElement('div');
+            name.className = 'text-xs font-bold font-en text-indigo-600 dark:text-indigo-300 flex items-center gap-1.5';
+            name.textContent = `📱 ${t.id}`;
+            if (t.lastSender === 'user') {
+              const dot = document.createElement('span');
+              dot.className = 'px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-bold';
+              dot.textContent = 'NEW';
+              name.appendChild(dot);
+            }
+            const prev = document.createElement('div');
+            prev.className = 'text-[11px] text-slate-600 dark:text-slate-300 truncate mt-0.5';
+            prev.textContent = (t.hasImage ? '📷 ' : '') + (t.lastMsg || '(ပုံပို့ထားသည်)');
+            left.appendChild(name);
+            left.appendChild(prev);
+
+            const tm = document.createElement('div');
+            tm.className = 'text-[10px] text-slate-400 shrink-0';
+            tm.textContent = fmtTime(t.lastAt);
+            row.appendChild(left);
+            row.appendChild(tm);
+            row.addEventListener('click', () => openThread(t.id));
+            threadsView.appendChild(row);
+          });
+        } catch (_) {
+          threadsView.innerHTML = '';
+          const err = document.createElement('div');
+          err.className = 'text-center text-xs text-amber-500 py-8 px-3 leading-relaxed';
+          err.textContent = 'Chat ချိတ်မရသေးပါ — Firebase Firestore Rules ထဲမှာ chats collection ဖွင့်ပြီး Publish နှိပ်ထားပေးပါ။';
+          threadsView.appendChild(err);
+        }
+      }
+
+      async function loadMessages(threadId) {
+        if (!msgsList || !threadId) return;
+        try {
+          const r = await fetch(`${chatBase()}/chats/${encodeURIComponent(threadId)}/messages?pageSize=200&key=${chatKey()}`, { cache: 'no-store' });
+          if (!r.ok) throw new Error('rules');
+          const d = await r.json();
+          const msgs = (d.documents || []).map(doc => {
+            const f = doc.fields || {};
+            return {
+              sender: f.sender?.stringValue || 'user',
+              text: f.text?.stringValue || '',
+              img: f.img?.stringValue || '',
+              createdAt: f.createdAt?.stringValue || ''
+            };
+          }).sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+
+          const wasBottom = msgsList.scrollHeight - msgsList.scrollTop - msgsList.clientHeight < 90;
+          msgsList.innerHTML = '';
+          if (msgs.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'text-center text-xs text-slate-400 py-10 px-4 leading-relaxed';
+            empty.textContent = isAdminUser()
+              ? 'ဒီ User နဲ့ စာမရှိသေးပါ။ အောက်မှ စာပြန်နိုင်ပါသည်။'
+              : 'မင်္ဂလာပါ! App သုံးရာမှာ အဆင်မပြေတာ၊ Error တက်တာရှိရင် စာ (သို့မဟုတ်) 📷 Screenshot ပုံပို့ပြီး Admin ကို တိုက်ရိုက်မေးနိုင်ပါတယ်။';
+            msgsList.appendChild(empty);
+            return;
+          }
+          const amAdmin = isAdminUser();
+          msgs.forEach(m => {
+            const isMine = amAdmin ? (m.sender === 'admin') : (m.sender !== 'admin');
+            const wrap = document.createElement('div');
+            wrap.className = `flex flex-col ${isMine ? 'items-end' : 'items-start'}`;
+
+            const bubble = document.createElement('div');
+            bubble.className = `max-w-[82%] rounded-2xl px-3 py-2 space-y-1.5 shadow-sm ${
+              isMine
+                ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-br-sm'
+                : 'bg-slate-200 dark:bg-studio-panel text-slate-800 dark:text-slate-100 rounded-bl-sm'
+            }`;
+
+            if (!isMine && m.sender === 'admin') {
+              const tag = document.createElement('div');
+              tag.className = 'text-[9px] font-bold text-amber-500';
+              tag.textContent = '👑 Admin';
+              bubble.appendChild(tag);
+            }
+            if (m.img) {
+              const im = document.createElement('img');
+              im.src = m.img;
+              im.alt = 'Chat image';
+              im.className = 'max-h-52 rounded-xl object-cover cursor-pointer border border-white/20';
+              im.addEventListener('click', () => {
+                if (lightbox && lightboxImg) {
+                  lightboxImg.src = m.img;
+                  lightbox.classList.remove('hidden');
+                  lightbox.classList.add('flex');
+                }
+              });
+              bubble.appendChild(im);
+            }
+            if (m.text) {
+              const tx = document.createElement('div');
+              tx.className = 'whitespace-pre-wrap break-words leading-relaxed';
+              tx.textContent = m.text;
+              bubble.appendChild(tx);
+            }
+            const meta = document.createElement('div');
+            meta.className = 'text-[9px] text-slate-400 mt-0.5 px-1';
+            meta.textContent = fmtTime(m.createdAt);
+
+            wrap.appendChild(bubble);
+            wrap.appendChild(meta);
+            msgsList.appendChild(wrap);
+          });
+          if (wasBottom || msgsList.scrollTop === 0) msgsList.scrollTop = msgsList.scrollHeight;
+        } catch (_) {
+          msgsList.innerHTML = '';
+          const err = document.createElement('div');
+          err.className = 'text-center text-xs text-amber-500 py-8 px-3';
+          err.textContent = 'Chat ချိတ်မရသေးပါ — Firebase Rules ထဲ chats ဖွင့်ထားခြင်းရှိမရှိ စစ်ပါ။';
+          msgsList.appendChild(err);
+        }
+      }
+
+      function openThread(tid) {
+        activeThreadId = tid;
+        if (threadsView) threadsView.classList.add('hidden');
+        if (msgsView) msgsView.classList.remove('hidden');
+        if (isAdminUser() && backBtn) {
+          backBtn.classList.remove('hidden');
+          if (titleEl) titleEl.textContent = `💬 ${tid}`;
+          if (subEl) subEl.textContent = 'Admin အဖြစ် တိုက်ရိုက် ပြန်ဖြေနေပါသည်';
+        } else {
+          if (backBtn) backBtn.classList.add('hidden');
+          if (titleEl) titleEl.textContent = '💬 Admin နဲ့ တိုက်ရိုက်ဆွေးနွေးရန် Chat';
+          if (subEl) subEl.textContent = 'စာနဲ့ Error Screenshot ပုံများ ပို့ပြီး မေးမြန်းနိုင်ပါသည်';
+        }
+        loadMessages(tid);
+      }
+
+      function openAdminChatModal() {
+        if (!chatModal) return;
+        chatModal.classList.remove('hidden');
+        chatModal.classList.add('flex');
+        if (isAdminUser()) {
+          activeThreadId = null;
+          if (backBtn) backBtn.classList.add('hidden');
+          if (msgsView) msgsView.classList.add('hidden');
+          if (threadsView) threadsView.classList.remove('hidden');
+          if (titleEl) titleEl.textContent = '💬 Admin Chat Inbox (User များ)';
+          if (subEl) subEl.textContent = 'Device တစ်ခုချင်းစီက မေးထားတာကို နှိပ်ပြီး ပြန်ဖြေပါ';
+          loadThreads();
+        } else {
+          openThread(getMyDeviceId());
+        }
+        clearInterval(chatPollTimer);
+        chatPollTimer = setInterval(() => {
+          if (!chatModal || chatModal.classList.contains('hidden')) return;
+          if (isAdminUser() && !activeThreadId) loadThreads();
+          else if (activeThreadId) loadMessages(activeThreadId);
+        }, 6000);
+      }
+
+      backBtn?.addEventListener('click', () => {
+        activeThreadId = null;
+        backBtn.classList.add('hidden');
+        msgsView.classList.add('hidden');
+        threadsView.classList.remove('hidden');
+        if (titleEl) titleEl.textContent = '💬 Admin Chat Inbox (User များ)';
+        if (subEl) subEl.textContent = 'Device တစ်ခုချင်းစီက မေးထားတာကို နှိပ်ပြီး ပြန်ဖြေပါ';
+        loadThreads();
+      });
+      document.getElementById('adminChatRefreshBtn')?.addEventListener('click', () => {
+        if (isAdminUser() && !activeThreadId) loadThreads();
+        else if (activeThreadId) loadMessages(activeThreadId);
+      });
+      document.getElementById('closeAdminChatBtn')?.addEventListener('click', () => {
+        if (chatModal) { chatModal.classList.add('hidden'); chatModal.classList.remove('flex'); }
+        clearInterval(chatPollTimer);
+      });
+      document.getElementById('closeChatLightboxBtn')?.addEventListener('click', () => {
+        if (lightbox) { lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); }
+      });
+      lightbox?.addEventListener('click', (e) => {
+        if (e.target === lightbox) { lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); }
+      });
+
+      document.getElementById('chatImgFileInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const compressed = await compressChatImage(reader.result);
+          if (!compressed) return;
+          pendingImgDataUrl = compressed;
+          if (previewThumb) previewThumb.src = compressed;
+          if (previewInfo) previewInfo.textContent = `ပုံအသင့် (~${Math.round(compressed.length * 0.75 / 1024)} KB)`;
+          if (previewBar) { previewBar.classList.remove('hidden'); previewBar.classList.add('flex'); }
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+      document.getElementById('chatImgRemoveBtn')?.addEventListener('click', () => {
+        pendingImgDataUrl = '';
+        if (previewBar) { previewBar.classList.add('hidden'); previewBar.classList.remove('flex'); }
+      });
+
+      sendBtn?.addEventListener('click', async () => {
+        const text = (msgInput?.value || '').trim();
+        const img = pendingImgDataUrl;
+        if (!text && !img) return;
+        const tid = activeThreadId || getMyDeviceId();
+        sendBtn.disabled = true;
+        const nowIso = new Date().toISOString();
+        const msgId = `M-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        const sender = isAdminUser() ? 'admin' : 'user';
+        try {
+          const msgRes = await fetch(`${chatBase()}/chats/${encodeURIComponent(tid)}/messages/${msgId}?key=${chatKey()}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                sender: { stringValue: sender },
+                text: { stringValue: text },
+                img: { stringValue: img || '' },
+                createdAt: { stringValue: nowIso }
+              }
+            })
+          });
+          if (!msgRes.ok) throw new Error('send failed');
+          // Update thread summary
+          await fetch(`${chatBase()}/chats/${encodeURIComponent(tid)}?key=${chatKey()}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                lastMsg: { stringValue: text.slice(0, 120) },
+                lastAt: { stringValue: nowIso },
+                lastSender: { stringValue: sender },
+                lastHasImage: { booleanValue: !!img }
+              }
+            })
+          }).catch(() => {});
+          if (msgInput) msgInput.value = '';
+          pendingImgDataUrl = '';
+          if (previewBar) { previewBar.classList.add('hidden'); previewBar.classList.remove('flex'); }
+          if (typeof window.playUiSfx === 'function') window.playUiSfx('success');
+          await loadMessages(tid);
+        } catch (_) {
+          if (typeof showToast === 'function') showToast('စာပို့မရပါ — Firebase Rules ထဲ chats ဖွင့်ထားခြင်းရှိမရှိ စစ်ပါ', 'error');
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+
+      // Inject "Admin နဲ့ တိုက်ရိုက်ဆွေးနွေးရန် Chat" button inside Profile Modal
+      const fbCtrlBtn = document.getElementById('openFbControlBtn') || document.getElementById('openAppGuideBtn');
+      if (fbCtrlBtn && !document.getElementById('openAdminChatBtn')) {
+        const chatBtn = document.createElement('button');
+        chatBtn.id = 'openAdminChatBtn';
+        chatBtn.type = 'button';
+        chatBtn.className = 'w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500/20 via-indigo-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 text-indigo-700 dark:text-indigo-200 border border-indigo-400/45 cursor-pointer transition-colors';
+        chatBtn.textContent = '💬 Admin နဲ့ တိုက်ရိုက်ဆွေးနွေးရန် Chat';
+        chatBtn.addEventListener('click', openAdminChatModal);
+        fbCtrlBtn.insertAdjacentElement('afterend', chatBtn);
+      }
     })();
   </script>
 </body>
