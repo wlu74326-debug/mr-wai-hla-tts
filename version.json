@@ -1,4 +1,4 @@
 {
-  "version": "7.5.0",
-  "notes": "WS Wai Hla TTS PRO v7.5.0: Master 3 Mode (အကုန်ဖွင့်/အကုန်ပိတ်/မူအတိုင်း) + Choice Dialog + Undo + 🟢 Online/Offline Dot + 🗑 Ghost Device Delete + Persistent UID (localStorage+IndexedDB) + Real Target Push"
+  "version": "7.6.0",
+  "notes": "WS Wai Hla TTS PRO v7.6.0: Free Voice ကို မိန်းကလေး Kore + ယောက်ျားလေး Charon (၂ ယောက်) သာ လျှော့ချထားပြီး Free သီးသန့် Badge ('Free' / 'Free +1' / '👑 အကုန်ဖွင့်') ပြပေး"
 }
