@@ -70,17 +70,21 @@
     const DURATION_LABELS_MY = {
       '1D': '1 ရက်',
       '7D': '7 ရက် (1 ပတ်)',
+      '14D': '14 ရက် (2 ပတ်)',
       '30D': '30 ရက် (1 လ)',
       '90D': '90 ရက် (3 လ)',
       '180D': '180 ရက် (6 လ)',
+      '365D': '365 ရက် (1 နှစ်)',
       'LIFE': 'တစ်သက်တာ'
     };
     const DURATION_MS = {
       '1D': 1 * 86400000,
       '7D': 7 * 86400000,
+      '14D': 14 * 86400000,
       '30D': 30 * 86400000,
       '90D': 90 * 86400000,
       '180D': 180 * 86400000,
+      '365D': 365 * 86400000,
       'LIFE': 0
     };
 
@@ -100,12 +104,13 @@
       return ((h >>> 0).toString(36).toUpperCase().padStart(6, '0')).slice(-6);
     }
 
-    function generateSignedDeviceKey(durationCode) {
+    function generateSignedDeviceKey(durationCode, tier) {
+      const cleanTier = (String(tier || '').toLowerCase() === 'free') ? 'FREE' : 'PRO';
       const issueDay = Math.floor(Date.now() / 86400000);
       const dayToken = issueDay.toString(36).toUpperCase().padStart(4, '0');
       let randPart = '';
       for (let i = 0; i < 4; i++) randPart += KEY_ALPHABET[Math.floor(Math.random() * KEY_ALPHABET.length)];
-      const body = `WH-${dayToken}${randPart}-${durationCode}`;
+      const body = `WH-${cleanTier}-${dayToken}${randPart}-${durationCode}`;
       const sig = simpleChecksum(body);
       return `${body}-${sig}`;
     }
@@ -113,16 +118,31 @@
     function verifySignedDeviceKey(rawKey) {
       const k = String(rawKey || '').trim().toUpperCase();
       const parts = k.split('-');
-      if (parts.length !== 4 || parts[0] !== 'WH') return null;
-      const [, token, dur, sig] = parts;
-      if (!DURATION_MS.hasOwnProperty(dur) || token.length !== 8) return null;
-      const body = `WH-${token}-${dur}`;
-      if (simpleChecksum(body) !== sig) return null;
-      const issueDay = parseInt(token.slice(0, 4), 36);
-      if (!isFinite(issueDay) || issueDay < 19000) return null;
-      const issuedAt = issueDay * 86400000;
-      const expiresAt = dur === 'LIFE' ? 0 : issuedAt + DURATION_MS[dur];
-      return { key: k, durationCode: dur, issuedAt, expiresAt };
+      // New 5-part format: WH-PRO-<token>-<dur>-<sig> or WH-FREE-<token>-<dur>-<sig>
+      if (parts.length === 5 && parts[0] === 'WH' && (parts[1] === 'PRO' || parts[1] === 'FREE')) {
+        const [, tierTag, token, dur, sig] = parts;
+        if (!DURATION_MS.hasOwnProperty(dur) || token.length !== 8) return null;
+        const body = `WH-${tierTag}-${token}-${dur}`;
+        if (simpleChecksum(body) !== sig) return null;
+        const issueDay = parseInt(token.slice(0, 4), 36);
+        if (!isFinite(issueDay) || issueDay < 19000) return null;
+        const issuedAt = issueDay * 86400000;
+        const expiresAt = dur === 'LIFE' ? 0 : issuedAt + DURATION_MS[dur];
+        return { key: k, tier: tierTag === 'PRO' ? 'premium' : 'free', durationCode: dur, issuedAt, expiresAt };
+      }
+      // Legacy 4-part format: WH-<token>-<dur>-<sig> (backward compatible)
+      if (parts.length === 4 && parts[0] === 'WH') {
+        const [, token, dur, sig] = parts;
+        if (!DURATION_MS.hasOwnProperty(dur) || token.length !== 8) return null;
+        const body = `WH-${token}-${dur}`;
+        if (simpleChecksum(body) !== sig) return null;
+        const issueDay = parseInt(token.slice(0, 4), 36);
+        if (!isFinite(issueDay) || issueDay < 19000) return null;
+        const issuedAt = issueDay * 86400000;
+        const expiresAt = dur === 'LIFE' ? 0 : issuedAt + DURATION_MS[dur];
+        return { key: k, tier: 'free', durationCode: dur, issuedAt, expiresAt };
+      }
+      return null;
     }
 
     function formatExpiryLabel(expiresAt) {
@@ -333,6 +353,10 @@
       box.innerHTML = authState.issuedKeys.map((rec, i) => {
         const durLbl = DURATION_LABELS_MY[rec.durationCode] || rec.durationCode;
         const isRev = !!rec.revoked;
+        const isProRec = rec.tier === 'premium' || String(rec.key || '').includes('-PRO-');
+        const tierBadge = isProRec
+          ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40">👑 PRO 100%</span>'
+          : '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-500/40">🎯 FREE 20%</span>';
         return `<div class="p-2.5 rounded-xl bg-white dark:bg-studio-card border ${isRev ? 'border-rose-500/45 opacity-80' : 'border-slate-200 dark:border-studio-border'} flex items-center justify-between gap-2 flex-wrap">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
@@ -430,6 +454,12 @@
               const expired = verified && verified.expiresAt > 0 && Date.now() > verified.expiresAt;
               if (verified && !expired && !isKeyCurrentlyRevoked(verified.key)) {
                 authState.loggedIn = true; authState.isOwner = false; authState.key = verified.key;
+                try {
+                  if (verified.tier) {
+                    localStorage.setItem('wh_key_tier_v6', verified.tier);
+                    if (!localStorage.getItem('wh_remote_tier_v6')) localStorage.setItem('wh_remote_tier_v6', verified.tier);
+                  }
+                } catch (_) {}
                 authState.deviceName = sess.deviceName || 'User Device'; authState.durationCode = verified.durationCode; authState.expiresAt = verified.expiresAt;
               }
             }
@@ -478,6 +508,12 @@
           if (verified.expiresAt > 0 && Date.now() > verified.expiresAt) { showLoginGate('ဤ Login Key သက်တမ်းကုန်ဆုံးသွားပါပြီ။'); return; }
           if (isKeyCurrentlyRevoked(verified.key)) { showLoginGate('ဤ Login Key ကို Owner မှ ယာယီပိတ်ထားပါသည်။'); return; }
           authState.loggedIn = true; authState.isOwner = false; authState.key = verified.key;
+                try {
+                  if (verified.tier) {
+                    localStorage.setItem('wh_key_tier_v6', verified.tier);
+                    if (!localStorage.getItem('wh_remote_tier_v6')) localStorage.setItem('wh_remote_tier_v6', verified.tier);
+                  }
+                } catch (_) {}
           authState.deviceName = devName; authState.durationCode = verified.durationCode; authState.expiresAt = verified.expiresAt;
           const sess = JSON.stringify({ isOwner: false, key: verified.key, deviceName: devName });
           safeStorageSet(AUTH_SESSION_KEY, sess); await idbSettingSet('auth_session_v6', sess);
@@ -569,16 +605,42 @@
       document.getElementById('openOwnerPanelFromProfileBtn')?.addEventListener('click', openOwner);
       document.getElementById('closeOwnerPanelBtn')?.addEventListener('click', closeOwner);
 
+      // Key Tier selector buttons (Premium 100% vs Free 20%)
+      const setOwnerKeyTier = (tier) => {
+        const valEl = document.getElementById('ownerKeyTierVal');
+        const pBtn = document.getElementById('ownerTierPremiumBtn');
+        const fBtn = document.getElementById('ownerTierFreeBtn');
+        const hint = document.getElementById('ownerKeyTierHint');
+        if (valEl) valEl.value = tier;
+        const isP = tier === 'premium';
+        if (pBtn) pBtn.className = isP
+          ? 'py-2 px-2.5 rounded-xl text-[11px] font-extrabold border-2 border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 cursor-pointer'
+          : 'py-2 px-2.5 rounded-xl text-[11px] font-extrabold border border-slate-300 dark:border-slate-600 bg-white dark:bg-studio-card text-slate-600 dark:text-slate-300 cursor-pointer';
+        if (fBtn) fBtn.className = !isP
+          ? 'py-2 px-2.5 rounded-xl text-[11px] font-extrabold border-2 border-indigo-500 bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 cursor-pointer'
+          : 'py-2 px-2.5 rounded-xl text-[11px] font-extrabold border border-slate-300 dark:border-slate-600 bg-white dark:bg-studio-card text-slate-600 dark:text-slate-300 cursor-pointer';
+        if (hint) {
+          hint.className = isP ? 'text-[10px] text-emerald-600 dark:text-emerald-300 leading-snug' : 'text-[10px] text-indigo-600 dark:text-indigo-300 leading-snug';
+          hint.textContent = isP
+            ? '👑 Premium (100%): အသံ ၃၀ လုံး + စတိုင် ၁၅ + စိတ် ၁၉ + Recap Studio + Script Director အကုန်ဖွင့်ပြီးသား'
+            : '🎯 Free (20%): အသံ ၂ သံ (Kore + Charon) + Speed + ရိုးရှင်း TTS/SRT (တစ်ရက် ၅ ကြိမ် / 3,000 လုံး)';
+        }
+      };
+      document.getElementById('ownerTierPremiumBtn')?.addEventListener('click', () => setOwnerKeyTier('premium'));
+      document.getElementById('ownerTierFreeBtn')?.addEventListener('click', () => setOwnerKeyTier('free'));
+
       document.getElementById('ownerGenKeyBtn')?.addEventListener('click', async () => {
         const dev = (document.getElementById('ownerDeviceNameInput')?.value || '').trim() || 'User Device';
         const dur = document.getElementById('ownerDurationSelect')?.value || '30D';
-        const newKey = generateSignedDeviceKey(dur);
-        authState.issuedKeys.unshift({ key: newKey, deviceName: dev, durationCode: dur, createdAt: Date.now(), revoked: false });
+        const tier = (document.getElementById('ownerKeyTierVal')?.value || 'premium') === 'free' ? 'free' : 'premium';
+        const newKey = generateSignedDeviceKey(dur, tier);
+        authState.issuedKeys.unshift({ key: newKey, deviceName: dev, tier, durationCode: dur, createdAt: Date.now(), revoked: false });
         saveOwnerIssuedKeys();
         renderOwnerIssuedKeys();
         updateCleanupStats();
         await copyTextToClipboard(newKey);
-        showToast(`Key အသစ်ထုတ်ပြီး Copy ကူးပေးလိုက်ပါပြီ (${DURATION_LABELS_MY[dur]})`, 'success');
+        const tLbl = tier === 'premium' ? '👑 Premium 100%' : '🎯 Free 20%';
+        showToast(`${tLbl} Key ထုတ်ပြီး Copy ကူးပေးလိုက်ပါပြီ (${DURATION_LABELS_MY[dur]})`, 'success');
       });
 
       document.getElementById('ownerIssuedKeysList')?.addEventListener('click', async (e) => {
@@ -726,7 +788,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.6.0</span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.6.3</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -4421,7 +4483,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.6.0 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.6.3 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4499,12 +4561,28 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             အခြားဖုန်း/စက် တစ်ခုချင်းစီအတွက် မတူတဲ့ Login Key ထုတ်ပြီး Telegram (@waihla42) ကနေ ပို့ပေးပါ။ Key မပါရင် အခြား Device တွေ ဝင်သုံးလို့မရပါဘူး။
           </p>
           <input id="ownerDeviceNameInput" type="text" placeholder="Device နာမည် (ဥပမာ: Ko Kyaw)" class="w-full bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <div class="space-y-1.5">
+            <input id="ownerKeyTierVal" type="hidden" value="premium" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="ownerTierPremiumBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold border-2 border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 cursor-pointer">
+                👑 Premium Key (100%)
+              </button>
+              <button id="ownerTierFreeBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold border border-slate-300 dark:border-slate-600 bg-white dark:bg-studio-card text-slate-600 dark:text-slate-300 cursor-pointer">
+                🎯 Free Key (20%)
+              </button>
+            </div>
+            <p id="ownerKeyTierHint" class="text-[10px] text-emerald-600 dark:text-emerald-300 leading-snug">
+              👑 Premium (100%): အသံ ၃၀ လုံး + စတိုင် ၁၅ + စိတ် ၁၉ + Recap Studio + Script Director အကုန်ဖွင့်ပြီးသား
+            </p>
+          </div>
           <select id="ownerDurationSelect" class="w-full bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border rounded-xl px-3 py-2 text-xs font-medium cursor-pointer">
             <option value="1D">1 ရက် (1 Day)</option>
             <option value="7D">7 ရက် (1 ပတ်)</option>
+            <option value="14D">14 ရက် (2 ပတ်)</option>
             <option value="30D" selected>30 ရက် (1 လ)</option>
             <option value="90D">90 ရက် (3 လ)</option>
             <option value="180D">180 ရက် (6 လ)</option>
+            <option value="365D">365 ရက် (1 နှစ်)</option>
             <option value="LIFE">တစ်သက်တာ (Lifetime)</option>
           </select>
           <div class="flex items-center gap-2">
@@ -4630,7 +4708,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v6.9.0</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v7.6.3</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4715,7 +4793,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v6.9.0</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.6.3</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4923,7 +5001,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v6.9.0` : 'WS Wai Hla TTS PRO · v6.9.0';
+          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v7.6.3` : 'WS Wai Hla TTS PRO · v7.6.3';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -6106,18 +6184,18 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
-          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v6.9.0</p>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.6.3</p>
         </div>
         <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1">
-          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">🔥 v7.6.0 Pro Full Control Suite (App 90% ထိန်းချုပ်မှု)</h4>
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">✨ v7.6.3 အသစ်ပိုကောင်းလာသောအရာများ</h4>
           <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
-            <li><strong>Free vs Premium User Tier:</strong> Device စာရင်းမှာ <strong>Device နာမည်</strong> အတိအကျပြပြီး 1 ချက်နှိပ် <code>Free ↔ Premium</code> ပြောင်းနိုင်ပါပြီ (Free = အသံ ၂ မျိုး (မိန်းကလေး Kore + ယောက်ျားလေး Charon) + ရိုးရှင်း TTS/SRT၊ Premium = Auto အကုန်ဖွင့်)။</li>
-            <li><strong>Gemini &amp; Groq Key အရေအတွက် ကန့်သတ်:</strong> <code>Max Gemini Keys</code> နဲ့ <code>Max Groq Keys</code> သတ်မှတ်ထားရင် အဲဒီအရေအတွက်အထိသာ တကယ်သုံး/ထည့်ခွင့်ရှိပါမည်။</li>
-            <li><strong>15 Styles + 19 Emotions + Script Director + Custom Box:</strong> တစ်ခုချင်း အဖွင့်/အပိတ် လုပ်နိုင်ပြီး အပေါ်ဆုံးမှာ <strong>🟢 အကုန်ဖွင့်မည်</strong> နဲ့ <strong>🔴 အကုန်ပိတ်မည်</strong> ခလုတ်အကြီး ၂ ခု ထည့်ထားပါသည်။</li>
-            <li><strong>Phone UI &amp; Laptop UI အပြည့်အဝ သပ်ရပ်:</strong> Tab ၄ ကန့် (<code>အခြေခံ / Models·Key / အသံ / စတိုင်·စိတ်</code>) ခွဲထားလို့ မျက်နှာပြင်အားလုံး သန့်ရှင်းပါသည်။</li>
+            <li><strong>အသံထုတ်ရ ပိုမြန်ပြီး ပိုတည်ငြိမ်လာပါပြီ:</strong> စာမျက်နှာအားလုံး သန့်ရှင်းသပ်ရပ်ပြီး မိတ်တုတ်မိတ်တုတ်ဖြစ်တာတွေ ရှင်းလင်းထားပါတယ်။</li>
+            <li><strong>Free အသံ ၂ မျိုး အသင့်သုံးနိုင်ပါပြီ:</strong> မိန်းကလေး <strong>Kore</strong> နဲ့ ယောက်ျားလေး <strong>Charon</strong> အသံတွေကို ရိုးရှင်းလွယ်ကူစွာ အသုံးပြုနိုင်ပြီး Preview ကိုလည်း ချက်ချင်းနားထောင်နိုင်ပါတယ်။</li>
+            <li><strong>Premium အသုံးပြုသူများအတွက် အားလုံး Auto ဖွင့်ပြီးသား:</strong> အသံ ၃၀ လုံး၊ စတိုင် ၁၅ မျိုး၊ ခံစားချက် ၁၉ မျိုး၊ AI Script Director နဲ့ Recap Studio တွေကို ပိုချောမွေ့စွာ သုံးနိုင်ပါပြီ။</li>
+            <li><strong>Phone &amp; Laptop UI ပိုသပ်ရပ်:</strong> မျက်နှာပြင်အရွယ်အစားတိုင်းမှာ စာသားနဲ့ ခလုတ်တွေ ပိုရှင်းလင်းလာပါတယ်။</li>
           </ul>
         </div>
         <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
@@ -8381,7 +8459,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.6.0) -->
+  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.6.3) -->
   <div id="deviceDetailModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="h-1 w-full rainbow-bar"></div>
@@ -9045,7 +9123,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.6.0');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.6.3');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -9068,7 +9146,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-<!-- ===== v7.6.0 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
+<!-- ===== v7.6.3 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
 <script>
 (function () {
   const LOCK_MSG = '🔒 သော့ခတ်ထားသည် · Premium Key သမားများအတွက်သာ';
@@ -9470,7 +9548,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
+<!-- ===== v7.6.3 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
 <script>
 (function () {
   const FREE_VOICES = new Set(['Kore', 'Charon']);
@@ -9678,7 +9756,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
+<!-- ===== v7.6.3 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
 <div id="recapStudioModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
   <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-fuchsia-500/40 bg-slate-950/95 text-slate-100 shadow-2xl overflow-hidden">
     <!-- Top bar -->
@@ -10240,7 +10318,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 STRICT OWNER-ONLY SECURITY LOCK ===== -->
+<!-- ===== v7.6.3 STRICT OWNER-ONLY SECURITY LOCK ===== -->
 <script>
 (function () {
   function isRealOwner() {
@@ -10301,7 +10379,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 TARGETED DEVICE PUSH + REAL-TIME 5S SYNC + EXACT KEY EXPIRY + AUTO WARN ===== -->
+<!-- ===== v7.6.3 TARGETED DEVICE PUSH + REAL-TIME 5S SYNC + EXACT KEY EXPIRY + AUTO WARN ===== -->
 <div id="keyExpiryWarnModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
   <div class="w-full max-w-sm rounded-2xl border border-amber-500/60 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-3 text-center">
     <div class="text-3xl">⏳</div>
@@ -10725,7 +10803,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 MASTER 3-MODE CONTROL + CHOICE DIALOG + ONLINE DOT + GHOST CLEANUP + REAL PUSH ===== -->
+<!-- ===== v7.6.3 MASTER 3-MODE CONTROL + CHOICE DIALOG + ONLINE DOT + GHOST CLEANUP + REAL PUSH ===== -->
 <div id="whMasterChoiceModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
   <div class="w-full max-w-sm rounded-2xl border border-indigo-500/50 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-3 text-center">
     <div id="whMcIcon" class="text-3xl">🎛️</div>
@@ -10804,6 +10882,39 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   syncPersistentUid();
 
   // ===== 2. VISUALLY FLIP ALL PILLS INSIDE #fbControlModal =====
+  
+  const WH_FREE_VOICES_SET = new Set(['Kore', 'Charon']);
+  function flipPillsForFreeBasic() {
+    const modal = document.getElementById('fbControlModal');
+    if (!modal) return;
+    modal.querySelectorAll('.fb-voice-cb').forEach(cb => {
+      const vid = cb.dataset?.voiceId || cb.getAttribute('data-voice-id') || '';
+      const keep = WH_FREE_VOICES_SET.has(vid);
+      cb.checked = keep;
+      cb.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    modal.querySelectorAll('.fb-style-cb, .fb-emo-cb').forEach(cb => {
+      cb.checked = false;
+      cb.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    ['fbAllowExtSrtToggle', 'fbAllowScriptDirToggle', 'fbAllowCustomDirToggle', 'fbAllowDirMoreToggle', 'fbAllowFreeVoicesToggle'].forEach(id => {
+      const cb = document.getElementById(id);
+      if (cb) { cb.checked = false; cb.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+    modal.querySelectorAll('.v7-pill').forEach(btn => {
+      const row = btn.closest('div, label');
+      const cb = row ? row.querySelector('input[type="checkbox"]') : null;
+      if (!cb) return;
+      const on = !!cb.checked;
+      btn.textContent = on ? '🟢 ဖွင့်' : '🔴 ပိတ်';
+      btn.className = on
+        ? 'v7-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-500 border border-emerald-500/50 cursor-pointer'
+        : 'v7-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/50 cursor-pointer';
+    });
+    const b = document.getElementById('fbVoiceCountBadge');
+    if (b) b.textContent = '2/30';
+  }
+
   function flipAllOwnerPills(on) {
     const modal = document.getElementById('fbControlModal');
     if (!modal) return;
@@ -10836,6 +10947,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         allowRecapStudio: { booleanValue: true },
         allowExtSrt: { booleanValue: true },
         allowScriptDirector: { booleanValue: true },
+        customDisabledVoices: { stringValue: '' },
+        customDisabledStyles: { stringValue: '' },
+        customDisabledEmotions: { stringValue: '' },
         maxChars: { integerValue: '50000' },
         maxDailyGens: { integerValue: '0' },
         lastPushAt: { stringValue: now }
@@ -11019,10 +11133,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         sub: 'Owner Device ကို လုံးဝ မထိခိုက်ပါ',
         optA: '👑 အကုန်လုံး ဖွင့်ပေးမည် (Premium အပြည့်)',
         optACls: 'bg-gradient-to-r from-emerald-600 to-teal-500',
-        optB: '🎁 Free Free ၂ သံ (Kore/Charon)ပဲ ပြန်ဖွင့်မည်',
+        optB: '🎁 Free ၂ သံ (Kore/Charon)ပဲ ပြန်ဖွင့်မည်',
         optBCls: 'bg-gradient-to-r from-sky-600 to-indigo-600',
         onA: async () => { flipAllOwnerPills(true); await pushFieldsToTargets(fieldsForMode('all_on'), 'အကုန်ဖွင့်'); },
-        onB: async () => { flipAllOwnerPills(false); await pushFieldsToTargets(fieldsForMode('free_basic'), 'Free ၂ သံ ပြန်ဖွင့်'); }
+        onB: async () => { flipPillsForFreeBasic(); await pushFieldsToTargets(fieldsForMode('free_basic'), 'Free ၂ သံ ပြန်ဖွင့်'); }
       });
     });
 
@@ -11034,10 +11148,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         sub: 'Owner Device ကို လုံးဝ မထိခိုက်ပါ',
         optA: '🔒 လုံးဝ ယာယီပိတ်မည် (App သုံးမရ)',
         optACls: 'bg-gradient-to-r from-rose-600 to-red-600',
-        optB: '🎯 Free Free ၂ သံ (Kore/Charon)သာ ချန်ထားမည်',
+        optB: '🎯 Free ၂ သံ (Kore/Charon)သာ ချန်ထားမည်',
         optBCls: 'bg-gradient-to-r from-amber-600 to-orange-500',
         onA: async () => { flipAllOwnerPills(false); await pushFieldsToTargets(fieldsForMode('full_pause'), 'လုံးဝ ယာယီပိတ်'); },
-        onB: async () => { flipAllOwnerPills(false); await pushFieldsToTargets(fieldsForMode('free_basic'), 'Free ၂ သံသာ ချန်ထား'); }
+        onB: async () => { flipPillsForFreeBasic(); await pushFieldsToTargets(fieldsForMode('free_basic'), 'Free ၂ သံသာ ချန်ထား'); }
       });
     });
 
@@ -11143,7 +11257,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           sub: 'ဘယ် Mode နဲ့ ပို့ချင်ပါသလဲ?',
           optA: '👑 အကုန်လုံး ဖွင့်ပေးမည်',
           optACls: 'bg-gradient-to-r from-emerald-600 to-teal-500',
-          optB: '🎯 Free Free ၂ သံ (Kore/Charon)သာ ချန်ထားမည်',
+          optB: '🎯 Free ၂ သံ (Kore/Charon)သာ ချန်ထားမည်',
           optBCls: 'bg-gradient-to-r from-indigo-600 to-purple-600',
           onA: () => pushFieldsToTargets(fieldsForMode('all_on'), 'အကုန်ဖွင့်'),
           onB: () => pushFieldsToTargets(fieldsForMode('free_basic'), 'Free ၂ သံ')
@@ -11182,7 +11296,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 TARGETED-FIRST BUTTON + 1-TAP GHOST/DUPLICATE CLEANER ===== -->
+<!-- ===== v7.6.3 TARGETED-FIRST BUTTON + 1-TAP GHOST/DUPLICATE CLEANER ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11260,7 +11374,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 CUSTOM SELECTED PILLS PUSH + 3-OPTION POPUP + PER-ROW ON/OFF PILL & MODE BADGE ===== -->
+<!-- ===== v7.6.3 CUSTOM SELECTED PILLS PUSH + 3-OPTION POPUP + PER-ROW ON/OFF PILL & MODE BADGE ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11294,7 +11408,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       masterMode: { stringValue: 'custom' },
       paused: { booleanValue: false },
       banned: { booleanValue: false },
-      allowAllVoices: { booleanValue: disabledVoices.length < 26 },
+      allowAllVoices: { booleanValue: disabledVoices.length < 28 },
       allowStyles: { booleanValue: disabledStyles.length < 15 },
       allowEmotions: { booleanValue: disabledEmotions.length < 19 },
       allowPresets: { booleanValue: true },
@@ -11353,7 +11467,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             👑 အကုန်လုံး ဖွင့်ပေးမည် (Premium အပြည့်)
           </button>
           <button id="whC_free" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-indigo-600 to-purple-600 cursor-pointer">
-            🎯 Free Free ၂ သံ (Kore/Charon)သာ ချန်ထားမည်
+            🎯 Free ၂ သံ (Kore/Charon)သာ ချန်ထားမည်
           </button>
           <button id="whC_pause" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-rose-600 to-red-600 cursor-pointer">
             🔒 လုံးဝ ယာယီပိတ်မည်
@@ -11428,9 +11542,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const paused = f.paused?.booleanValue === true;
         // Update status text right inside the row so Owner always sees exact state!
         const spans = btn.querySelectorAll('span');
-        if (spans.length >= 2) {
-          spans[spans.length - 1].textContent = modeLabel(f);
-        }
+        /* v7.6.3: badge rendered solely by applyV761Badges() to prevent flicker */
         // Inject compact ON/OFF quick toggle beside the row
         const rowWrap = btn.parentElement;
         if (!rowWrap) return;
@@ -11473,7 +11585,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 ONE-TAP DEVICE LIVE INSPECTOR MODAL (USAGE + LIMITS + EXPIRY + FEATURES) ===== -->
+<!-- ===== v7.6.3 ONE-TAP DEVICE LIVE INSPECTOR MODAL (USAGE + LIMITS + EXPIRY + FEATURES) ===== -->
 <div id="whDeviceInspectorModal" class="fixed inset-0 z-[97] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
   <div class="w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl border border-cyan-500/50 bg-slate-950 text-slate-100 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-slate-950 via-indigo-950/60 to-cyan-950/60">
@@ -11641,7 +11753,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 PER-ROW FEATURE COUNT BADGE (X/6) + HARD API KEY SLOT LOCK ===== -->
+<!-- ===== v7.6.3 PER-ROW FEATURE COUNT BADGE (X/6) + HARD API KEY SLOT LOCK ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11712,10 +11824,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         ];
         const openCount = paused ? 0 : feats.filter(Boolean).length;
         const badgeText = paused ? '🔒 ပိတ်' : (openCount === 6 ? '🟢 6/6' : (openCount > 0 ? `🟢 ${openCount}/6` : '🎯 0/6'));
-        const spans = btn.querySelectorAll('span');
-        if (spans.length >= 2) {
-          spans[spans.length - 1].textContent = badgeText;
-        }
+        /* v7.6.3: badge rendered solely by applyV761Badges() — no 6/6 group count! */
       });
     } catch (_) {}
   }
@@ -11771,56 +11880,78 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.0 EXACT FREE / FREE +EXTRA BADGE COUNTER (SEPARATE FROM FREE 2 VOICES) ===== -->
+<!-- ===== v7.6.3 AUTHORITATIVE 1-BY-1 BADGE COUNTER + 6-OPTION TARGETED PUSH MODAL ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
   const FB_KEY = 'AIzaSyCfdNi07hQPqa2U0TmjyIk_yWSEFYkN5Gg';
   const FB_BASE = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents`;
   const UID_KEY = 'wh_device_uid_v6';
+  const FREE_VOICES = new Set(['Kore', 'Charon']);
 
   function isOwnerNow() {
     try { return !!(typeof authState !== 'undefined' && authState && authState.loggedIn && authState.isOwner === true); }
     catch (_) { return false; }
   }
+  function toast(msg, t) { if (typeof showToast === 'function') showToast(msg, t || 'info'); }
 
-  // Separate Free (2 voices: Kore + Charon) from EXTRA unlocked items (starting from +1!)
-  function countExtrasAndLabel(f) {
+  function parseCsv(val) {
+    return String(val || '').split(',').map(s => s.trim()).filter(Boolean);
+  }
+
+  // Exact 1-by-1 item counter (NO group counts like 6/6, Free 2 voices NOT counted!)
+  function formatExactBadge(f) {
     if (f?.paused?.booleanValue === true) return '🔒 ပိတ်';
     const mm = f?.masterMode?.stringValue || '';
     const isPrem = (f?.tier?.stringValue === 'premium') || mm === 'all_on';
-    if (isPrem) return '👑 အကုန်ဖွင့်';
 
-    let extras = 0;
-    // Extra module/section toggles
-    if (f?.allowAllVoices?.booleanValue === true) extras++;
-    if (f?.allowPresets?.booleanValue === true) extras++;
-    if (f?.allowStyles?.booleanValue === true) extras++;
-    if (f?.allowEmotions?.booleanValue === true) extras++;
-    if (f?.allowRecapStudio?.booleanValue === true) extras++;
-    if (f?.allowExtSrt?.booleanValue === true) extras++;
-    if (f?.allowScriptDirector?.booleanValue === true) extras++;
+    const disV = parseCsv(f?.customDisabledVoices?.stringValue).filter(v => !FREE_VOICES.has(v));
+    const disS = parseCsv(f?.customDisabledStyles?.stringValue);
+    const disE = parseCsv(f?.customDisabledEmotions?.stringValue);
 
-    // Extra individual voices/styles/emotions if custom lists exist
-    if (mm === 'custom') {
-      const disV = String(f?.customDisabledVoices?.stringValue || '').split(',').filter(Boolean).length;
-      const disS = String(f?.customDisabledStyles?.stringValue || '').split(',').filter(Boolean).length;
-      const disE = String(f?.customDisabledEmotions?.stringValue || '').split(',').filter(Boolean).length;
-      const openCustomVoices = Math.max(0, 28 - disV);
-      const openCustomStyles = Math.max(0, 15 - disS);
-      const openCustomEmos = Math.max(0, 19 - disE);
-      const customTotal = openCustomVoices + openCustomStyles + openCustomEmos;
-      if (customTotal > 0) return `Free +${customTotal}`;
+    const modOffCount =
+      (f?.allowPresets?.booleanValue === false ? 1 : 0) +
+      (f?.allowExtSrt?.booleanValue === false ? 1 : 0) +
+      (f?.allowScriptDirector?.booleanValue === false ? 1 : 0) +
+      (f?.allowRecapStudio?.booleanValue === false ? 1 : 0);
+
+    if (isPrem) {
+      const closedCount = disV.length + disS.length + disE.length + (mm === 'custom' ? modOffCount : 0);
+      if (closedCount === 0) return '👑 အကုန်ဖွင့်';
+      return `👑 Prem (-${closedCount} ပိတ်)`;
     }
 
-    if (extras === 0) return 'Free';
-    return `Free +${extras}`;
+    if (mm === 'free_basic') return 'Free';
+
+    // Free user: count every individual EXTRA unlocked item separately from Free 2 voices
+    let extra = 0;
+    if (mm === 'custom') {
+      extra += Math.max(0, 28 - disV.length);
+      extra += Math.max(0, 15 - disS.length);
+      extra += Math.max(0, 19 - disE.length);
+      if (f?.allowPresets?.booleanValue === true) extra++;
+      if (f?.allowExtSrt?.booleanValue === true) extra++;
+      if (f?.allowScriptDirector?.booleanValue === true) extra++;
+      if (f?.allowRecapStudio?.booleanValue === true) extra++;
+    } else {
+      if (f?.allowAllVoices?.booleanValue === true) extra += 28;
+      if (f?.allowStyles?.booleanValue === true) extra += 15;
+      if (f?.allowEmotions?.booleanValue === true) extra += 19;
+      if (f?.allowPresets?.booleanValue === true) extra++;
+      if (f?.allowExtSrt?.booleanValue === true) extra++;
+      if (f?.allowScriptDirector?.booleanValue === true) extra++;
+      if (f?.allowRecapStudio?.booleanValue === true) extra++;
+    }
+
+    return extra > 0 ? `Free +${extra}` : 'Free';
   }
 
-  async function applyV760Badges() {
-    if (!isOwnerNow()) return;
+  let badgeBusy = false;
+  async function applyV761Badges() {
+    if (badgeBusy || !isOwnerNow()) return;
     const rows = document.querySelectorAll('.v75-tgt');
     if (!rows.length) return;
+    badgeBusy = true;
     try {
       const r = await fetch(`${FB_BASE}/users?pageSize=200&key=${FB_KEY}`, { cache: 'no-store' });
       if (!r.ok) return;
@@ -11838,13 +11969,327 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         if (!f) return;
         const spans = btn.querySelectorAll('span');
         if (spans.length >= 2) {
-          spans[spans.length - 1].textContent = countExtrasAndLabel(f);
+          const nextTxt = formatExactBadge(f);
+          if (spans[spans.length - 1].textContent !== nextTxt) {
+            spans[spans.length - 1].textContent = nextTxt;
+          }
         }
       });
-    } catch (_) {}
+    } catch (_) {
+    } finally {
+      badgeBusy = false;
+    }
   }
 
-  setInterval(applyV760Badges, 1600);
+  // Read exact current ON / OFF selections from #fbControlModal
+  function readPanelSelections() {
+    const modal = document.getElementById('fbControlModal');
+    const onV = [], offV = [], onS = [], offS = [], onE = [], offE = [];
+    if (modal) {
+      modal.querySelectorAll('.fb-voice-cb').forEach(cb => {
+        const vid = cb.dataset?.voiceId || cb.getAttribute('data-voice-id');
+        if (!vid || FREE_VOICES.has(vid)) return;
+        if (cb.checked) onV.push(vid); else offV.push(vid);
+      });
+      modal.querySelectorAll('.fb-style-cb').forEach(cb => {
+        const sid = cb.dataset?.styleId || cb.getAttribute('data-style-id');
+        if (!sid) return;
+        if (cb.checked) onS.push(sid); else offS.push(sid);
+      });
+      modal.querySelectorAll('.fb-emo-cb').forEach(cb => {
+        const eid = cb.dataset?.emoId || cb.getAttribute('data-emo-id');
+        if (!eid) return;
+        if (cb.checked) onE.push(eid); else offE.push(eid);
+      });
+    }
+    const allowExt = document.getElementById('fbAllowExtSrtToggle')?.checked === true;
+    const allowDir = document.getElementById('fbAllowScriptDirToggle')?.checked === true;
+    return { onV, offV, onS, offS, onE, offE, allowExt, allowDir };
+  }
+
+  async function patchDevice(id, fields) {
+    const mask = Object.keys(fields).map(k => `updateMask.fieldPaths=${k}`).join('&');
+    const r = await fetch(`${FB_BASE}/users/${encodeURIComponent(id)}?${mask}&key=${FB_KEY}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields })
+    });
+    return r.ok;
+  }
+
+  // Authoritative 6-option Push Modal (capture phase overrides older handlers cleanly!)
+  function bindV761PushBtn() {
+    if (!isOwnerNow()) return;
+    const btn = document.getElementById('whPushSelectedBtn');
+    if (!btn || btn.dataset.v761 === '1') return;
+    btn.dataset.v761 = '1';
+    btn.addEventListener('click', (ev) => {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      const selected = [];
+      document.querySelectorAll('.v75-tgt').forEach(tb => {
+        if (tb.textContent.includes('☑️')) {
+          const id = tb.getAttribute('data-v75tid');
+          if (id) selected.push(id);
+        }
+      });
+      if (!selected.length) {
+        toast('ပို့မည့် Device ကို အရင်နှိပ်ရွေးပါ။', 'warning');
+        return;
+      }
+      const old = document.getElementById('whV761PushModal');
+      if (old) old.remove();
+      const sel = readPanelSelections();
+      const selCount = sel.onV.length + sel.onS.length + sel.onE.length;
+
+      const m = document.createElement('div');
+      m.id = 'whV761PushModal';
+      m.className = 'fixed inset-0 z-[99] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4';
+      m.innerHTML = `
+        <div class="w-full max-w-sm rounded-2xl border border-indigo-500/50 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-2 text-center">
+          <div class="text-2xl">📤</div>
+          <div class="text-sm font-extrabold text-white">ရွေးထားသော Device (${selected.length}) ခုသို့ ပို့မည်</div>
+          <div class="text-[11px] text-slate-400">လက်ရှိ Panel မှာ အပိုဖွင့်ထားတာ <strong class="text-cyan-300">${selCount}</strong> ခု ရှိပါသည်</div>
+
+          <button id="wh61_onOnly" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-emerald-600 to-teal-500 cursor-pointer">
+            🟢 ရွေးထားသောဟာများသာ ဖွင့်ပေးမည်
+          </button>
+          <button id="wh61_offOnly" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-amber-600 to-orange-600 cursor-pointer">
+            🔴 ရွေးထားသောဟာများသာ ပိတ်ပစ်မည်
+          </button>
+          <button id="wh61_customExact" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-cyan-600 to-indigo-600 cursor-pointer">
+            🎛️ ခုရွေးထားတဲ့အတိုင်း အတိအကျ ပို့မည်
+          </button>
+          <button id="wh61_allOn" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 cursor-pointer">
+            👑 အကုန်လုံး ဖွင့်ပေးမည် (Premium)
+          </button>
+          <button id="wh61_freeOnly" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-slate-800 border border-indigo-400/50 hover:bg-slate-700 cursor-pointer">
+            🎯 Free ၂ သံ (Kore/Charon) သာ ချန်ထားမည်
+          </button>
+          <button id="wh61_pause" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-rose-600 to-red-600 cursor-pointer">
+            🔒 လုံးဝ ယာယီပိတ်မည်
+          </button>
+          <button id="wh61_cancel" type="button" class="w-full py-1.5 px-3 rounded-xl text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-slate-400 cursor-pointer">
+            မလုပ်တော့ပါ
+          </button>
+        </div>
+      `;
+      document.body.appendChild(m);
+      const close = () => m.remove();
+      const now = () => new Date().toISOString();
+
+      m.querySelector('#wh61_cancel').onclick = close;
+
+      // Exact snapshot of panel switches
+      m.querySelector('#wh61_customExact').onclick = async () => {
+        close();
+        let ok = 0;
+        const fields = {
+          masterMode: { stringValue: 'custom' },
+          paused: { booleanValue: false }, banned: { booleanValue: false },
+          allowAllVoices: { booleanValue: sel.offV.length === 0 },
+          allowStyles: { booleanValue: sel.offS.length === 0 },
+          allowEmotions: { booleanValue: sel.offE.length === 0 },
+          allowExtSrt: { booleanValue: sel.allowExt },
+          allowScriptDirector: { booleanValue: sel.allowDir },
+          customDisabledVoices: { stringValue: sel.offV.join(',') },
+          customDisabledStyles: { stringValue: sel.offS.join(',') },
+          customDisabledEmotions: { stringValue: sel.offE.join(',') },
+          lastPushAt: { stringValue: now() }
+        };
+        for (const id of selected) { if (await patchDevice(id, fields)) ok++; }
+        toast(`🎛️ Custom ပို့ပြီး (${ok}/${selected.length})`, ok > 0 ? 'success' : 'error');
+        applyV761Badges();
+      };
+
+      // Turn ON ONLY selected (currently checked) items, merging into existing device state!
+      m.querySelector('#wh61_onOnly').onclick = async () => {
+        close();
+        if (!selCount) { toast('ဖွင့်ပေးမည့် အသံ/စတိုင်/စိတ်ကို အရင်ရွေးပါ။', 'warning'); return; }
+        let ok = 0;
+        for (const id of selected) {
+          try {
+            const gr = await fetch(`${FB_BASE}/users/${encodeURIComponent(id)}?key=${FB_KEY}`, { cache: 'no-store' });
+            const gd = gr.ok ? await gr.json() : {};
+            const f = gd.fields || {};
+            const curDisV = new Set(parseCsv(f.customDisabledVoices?.stringValue));
+            const curDisS = new Set(parseCsv(f.customDisabledStyles?.stringValue));
+            const curDisE = new Set(parseCsv(f.customDisabledEmotions?.stringValue));
+            // If coming from pure Free mode, start with all 28/15/19 disabled so only selected turn ON
+            if (f.masterMode?.stringValue === 'free_basic' && curDisV.size === 0 && curDisS.size === 0 && curDisE.size === 0) {
+              sel.offV.forEach(x => curDisV.add(x));
+              sel.offS.forEach(x => curDisS.add(x));
+              sel.offE.forEach(x => curDisE.add(x));
+            }
+            sel.onV.forEach(x => curDisV.delete(x));
+            sel.onS.forEach(x => curDisS.delete(x));
+            sel.onE.forEach(x => curDisE.delete(x));
+            const okOne = await patchDevice(id, {
+              masterMode: { stringValue: 'custom' },
+              paused: { booleanValue: false },
+              customDisabledVoices: { stringValue: Array.from(curDisV).join(',') },
+              customDisabledStyles: { stringValue: Array.from(curDisS).join(',') },
+              customDisabledEmotions: { stringValue: Array.from(curDisE).join(',') },
+              lastPushAt: { stringValue: now() }
+            });
+            if (okOne) ok++;
+          } catch (_) {}
+        }
+        toast(`🟢 ရွေးထားသော ${selCount} ခုသာ ဖွင့်ပေးပြီး (${ok}/${selected.length})`, ok > 0 ? 'success' : 'error');
+        applyV761Badges();
+      };
+
+      // Turn OFF ONLY selected (currently checked) items, merging into existing device state!
+      m.querySelector('#wh61_offOnly').onclick = async () => {
+        close();
+        if (!selCount) { toast('ပိတ်မည့် အသံ/စတိုင်/စိတ်ကို အရင်ရွေးပါ။', 'warning'); return; }
+        let ok = 0;
+        for (const id of selected) {
+          try {
+            const gr = await fetch(`${FB_BASE}/users/${encodeURIComponent(id)}?key=${FB_KEY}`, { cache: 'no-store' });
+            const gd = gr.ok ? await gr.json() : {};
+            const f = gd.fields || {};
+            const curDisV = new Set(parseCsv(f.customDisabledVoices?.stringValue));
+            const curDisS = new Set(parseCsv(f.customDisabledStyles?.stringValue));
+            const curDisE = new Set(parseCsv(f.customDisabledEmotions?.stringValue));
+            sel.onV.forEach(x => curDisV.add(x));
+            sel.onS.forEach(x => curDisS.add(x));
+            sel.onE.forEach(x => curDisE.add(x));
+            const okOne = await patchDevice(id, {
+              masterMode: { stringValue: 'custom' },
+              customDisabledVoices: { stringValue: Array.from(curDisV).join(',') },
+              customDisabledStyles: { stringValue: Array.from(curDisS).join(',') },
+              customDisabledEmotions: { stringValue: Array.from(curDisE).join(',') },
+              lastPushAt: { stringValue: now() }
+            });
+            if (okOne) ok++;
+          } catch (_) {}
+        }
+        toast(`🔴 ရွေးထားသော ${selCount} ခုသာ ပိတ်ပစ်ပြီး (${ok}/${selected.length})`, ok > 0 ? 'success' : 'error');
+        applyV761Badges();
+      };
+
+      m.querySelector('#wh61_allOn').onclick = async () => {
+        close();
+        let ok = 0;
+        const fields = {
+          masterMode: { stringValue: 'all_on' }, tier: { stringValue: 'premium' }, paused: { booleanValue: false }, banned: { booleanValue: false },
+          allowAllVoices: { booleanValue: true }, allowPresets: { booleanValue: true }, allowStyles: { booleanValue: true }, allowEmotions: { booleanValue: true },
+          allowRecapStudio: { booleanValue: true }, allowExtSrt: { booleanValue: true }, allowScriptDirector: { booleanValue: true },
+          customDisabledVoices: { stringValue: '' }, customDisabledStyles: { stringValue: '' }, customDisabledEmotions: { stringValue: '' },
+          maxChars: { integerValue: '50000' }, maxDailyGens: { integerValue: '0' }, lastPushAt: { stringValue: now() }
+        };
+        for (const id of selected) { if (await patchDevice(id, fields)) ok++; }
+        toast(`👑 Premium အကုန်ဖွင့်ပြီး (${ok}/${selected.length})`, ok > 0 ? 'success' : 'error');
+        applyV761Badges();
+      };
+
+      m.querySelector('#wh61_freeOnly').onclick = async () => {
+        close();
+        if (typeof flipPillsForFreeBasic === 'function') flipPillsForFreeBasic();
+        let ok = 0;
+        const fields = {
+          masterMode: { stringValue: 'free_basic' }, tier: { stringValue: 'free' }, paused: { booleanValue: false }, banned: { booleanValue: false },
+          allowAllVoices: { booleanValue: false }, allowPresets: { booleanValue: false }, allowStyles: { booleanValue: false }, allowEmotions: { booleanValue: false },
+          allowRecapStudio: { booleanValue: false }, allowExtSrt: { booleanValue: false }, allowScriptDirector: { booleanValue: false },
+          customDisabledVoices: { stringValue: '' }, customDisabledStyles: { stringValue: '' }, customDisabledEmotions: { stringValue: '' },
+          maxChars: { integerValue: '3000' }, maxDailyGens: { integerValue: '5' }, lastPushAt: { stringValue: now() }
+        };
+        for (const id of selected) { if (await patchDevice(id, fields)) ok++; }
+        toast(`🎯 Free ၂ သံ (Kore/Charon) သာ ချန်ထားပြီး (${ok}/${selected.length})`, ok > 0 ? 'success' : 'error');
+        applyV761Badges();
+      };
+
+      m.querySelector('#wh61_pause').onclick = async () => {
+        close();
+        let ok = 0;
+        for (const id of selected) {
+          if (await patchDevice(id, { masterMode: { stringValue: 'full_pause' }, paused: { booleanValue: true }, lastPushAt: { stringValue: now() } })) ok++;
+        }
+        toast(`🔒 လုံးဝ ယာယီပိတ်ပြီး (${ok}/${selected.length})`, ok > 0 ? 'success' : 'error');
+        applyV761Badges();
+      };
+    }, true);
+  }
+
+  setInterval(() => { bindV761PushBtn(); applyV761Badges(); }, 2200);
+  setTimeout(() => { bindV761PushBtn(); applyV761Badges(); }, 900);
+})();
+</script>
+
+
+<!-- ===== v7.6.3 HEADER FREE / PREMIUM / OWNER BADGE ===== -->
+<style>
+  @keyframes whPremShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+  .wh-tier-free {
+    background: rgba(71, 85, 105, 0.30);
+    color: #94a3b8;
+    border: 1px solid rgba(100, 116, 139, 0.38);
+    box-shadow: none;
+  }
+  .wh-tier-premium {
+    background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #06b6d4, #f59e0b);
+    background-size: 300% 100%;
+    animation: whPremShimmer 2.8s linear infinite;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.65), 0 0 22px rgba(245, 158, 11, 0.45);
+  }
+  .wh-tier-owner {
+    background: linear-gradient(90deg, #fbbf24, #f97316, #06b6d4, #fbbf24);
+    background-size: 300% 100%;
+    animation: whPremShimmer 3s linear infinite;
+    color: #ffffff;
+    border: 1px solid rgba(254, 240, 138, 0.75);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.75), 0 0 20px rgba(6, 182, 212, 0.4);
+  }
+</style>
+<script>
+(function () {
+  function detectHeaderTier() {
+    try {
+      if (typeof authState === 'undefined' || !authState || !authState.loggedIn) return 'none';
+      if (authState.isOwner === true) return 'owner';
+      const ov = JSON.parse(localStorage.getItem('wh_device_overrides_v6') || 'null') || {};
+      if (ov.tier === 'premium' || ov.masterMode === 'all_on') return 'premium';
+      if (ov.tier === 'free') return 'free';
+      const rt = localStorage.getItem('wh_remote_tier_v6');
+      if (rt === 'premium' || rt === 'free') return rt;
+      const kt = localStorage.getItem('wh_key_tier_v6');
+      if (kt === 'premium' || kt === 'free') return kt;
+      const k = String(authState.key || '').toUpperCase();
+      if (k.includes('-PRO-') || k.includes('PREM') || k.includes('VIP')) return 'premium';
+      return 'free';
+    } catch (_) { return 'free'; }
+  }
+
+  function updateHeaderTierBadge() {
+    const el = document.getElementById('whHeaderTierBadge');
+    if (!el) return;
+    const t = detectHeaderTier();
+    if (t === 'none') {
+      el.className = 'ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle';
+      return;
+    }
+    if (t === 'owner') {
+      el.textContent = '👑 OWNER';
+      el.className = 'ml-1.5 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle wh-tier-owner';
+    } else if (t === 'premium') {
+      el.textContent = '👑 PREMIUM';
+      el.className = 'ml-1.5 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle wh-tier-premium';
+    } else {
+      el.textContent = 'FREE';
+      el.className = 'ml-1.5 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide align-middle wh-tier-free';
+    }
+  }
+
+  updateHeaderTierBadge();
+  setInterval(updateHeaderTierBadge, 1500);
 })();
 </script>
 

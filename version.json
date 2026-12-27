@@ -1,4 +1,6 @@
 {
-  "version": "7.6.0",
-  "notes": "WS Wai Hla TTS PRO v7.6.0: Free Voice ကို မိန်းကလေး Kore + ယောက်ျားလေး Charon (၂ ယောက်) သာ လျှော့ချထားပြီး Free သီးသန့် Badge ('Free' / 'Free +1' / '👑 အကုန်ဖွင့်') ပြပေး"
+  "version": "7.6.3",
+  "name": "WS Wai Hla TTS PRO",
+  "updatedAt": "2026-12-27T23:20:00+07:00",
+  "notes": "Live header tier badge beside version: muted flat FREE pill for Free keys, glowing animated rainbow-gold PREMIUM pill for Premium keys, and glowing gold OWNER pill for Owner."
 }
