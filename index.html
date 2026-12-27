@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '6.4.0';
+    const APP_VERSION = '6.5.0';
     const OWNER_KEY_SHA256 = '78d5e56148085a719ab252e6c78640d8722247ebb6a6401655630b4094f116fb';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -717,7 +717,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
   <!-- TOP NAVIGATION BAR -->
   <div class="h-1 w-full rainbow-bar shrink-0"></div>
-  <div id="updateBanner" class="hidden sticky top-0 z-40 shadow-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs px-3 py-2.5 flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap"><span class="inline-flex items-center gap-1.5 font-semibold"><span>🔔</span><span id="updateBannerText">Update အသစ် ရရှိနေပါပြီ!</span></span><button id="applyUpdateBtn" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-[11px] shadow-sm cursor-pointer transition-colors">Update တင်မည်</button><button id="dismissUpdateBtn" type="button" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-medium cursor-pointer transition-colors">နောက်မှ</button></div>
+  <div id="updateBanner" class="hidden sticky top-0 z-40 shadow-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs px-3 py-2.5 flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap"><span class="inline-flex items-center gap-1.5 font-semibold"><span>🔔</span><span id="updateBannerText">Update အသစ် ရရှိနေပါပြီ!</span></span><button id="updateMoreBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400/90 hover:bg-amber-300 text-slate-900 font-bold text-[11px] shadow-sm cursor-pointer transition-colors">More</button><button id="applyUpdateBtn" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-[11px] shadow-sm cursor-pointer transition-colors">Update တင်မည်</button><button id="dismissUpdateBtn" type="button" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-medium cursor-pointer transition-colors">နောက်မှ</button></div>
   <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-studio-border/80 bg-white/85 dark:bg-studio-bg/85 backdrop-blur-md">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
       <!-- Brand -->
@@ -728,7 +728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.4.0</span>
+              <span class="gemini-text-gradient">မစ္စတာ Wai Hla</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v6.5.0</span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -1021,7 +1021,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4 text-indigo-500"></i>
-            <h2 class="text-sm font-bold">အသံဖတ်မည့် စာသား (စာလုံးရေ ၃၀,၀၀၀ အထိ)</h2>
+            <h2 class="text-sm font-bold">အသံဖတ်မည့် စာသား (စာလုံးရေ ၅၀,၀၀၀ အထိ)</h2>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <select id="languageSelect" title="ဘာသာစကား ရွေးချယ်ရန် (၁၀ မျိုး)" class="bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 rounded-lg px-2 py-1 text-[11px] font-semibold cursor-pointer">
@@ -1050,6 +1050,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-indigo-700 dark:text-indigo-300 font-medium w-full leading-snug">
             <span>🎭</span>
             <span>ရွေးထားတဲ့ စတိုင် + ခံစားချက်အတိုင်း Script ထဲ Code များ စီထည့်ရန် <span id="dirActiveSelectionPill" class="ml-1 px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-800 dark:text-indigo-200 font-bold text-[10px]">—</span></span>
+          </div>
+          <div class="flex items-center gap-1.5 w-full">
+            <input id="aiDirCustomPromptInput" type="text" placeholder="Gemini စာစီရန် စိတ်ကြိုက်ခိုင်းစာ (ဥပမာ - အသံပျင်းပျင်းနဲ့ အော်ရယ်ပြောမယ် / သတင်းဩဇာပါပါ...)" class="flex-1 min-w-0 bg-white dark:bg-studio-panel border border-indigo-400/40 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+            <button id="aiDirMorePromptsBtn" type="button" title="အသင့်သုံး စာစီညွှန်ကြားချက်များ" class="px-2 py-1.5 rounded-lg text-[10px] font-bold bg-purple-500/20 hover:bg-purple-500/35 text-purple-700 dark:text-purple-200 border border-purple-400/40 cursor-pointer shrink-0">
+              More
+            </button>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap w-full">
             <select id="aiDirectorModelSelect" title="Script စီမည့် Gemini မော်ဒယ်" class="flex-1 min-w-[120px] max-w-full bg-white dark:bg-studio-panel border border-indigo-400/40 rounded-lg px-2 py-1.5 text-[10px] font-bold text-indigo-700 dark:text-indigo-300 font-en focus:outline-none cursor-pointer">
@@ -1085,7 +1091,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           </div>
         </div>
 
-        <textarea id="scriptInput" maxlength="30000" rows="7" placeholder="ဒီနေရာမှာ အသံထုတ်လိုတဲ့ မြန်မာစာ သို့မဟုတ် အင်္ဂလိပ်စာကို ရိုက်ထည့်ပါ (စာလုံးရေ ၃၀,၀၀၀ အထိ ရရှိပါသည်)..." class="w-full bg-slate-50 dark:bg-studio-panel/60 border border-slate-200 dark:border-studio-border rounded-xl p-3.5 text-sm sm:text-[15px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y custom-scroll"></textarea>
+        <textarea id="scriptInput" maxlength="50000" rows="7" placeholder="ဒီနေရာမှာ အသံထုတ်လိုတဲ့ မြန်မာစာ သို့မဟုတ် အင်္ဂလိပ်စာကို ရိုက်ထည့်ပါ (စာလုံးရေ ၅၀,၀၀၀ အထိ ရရှိပါသည်)..." class="w-full bg-slate-50 dark:bg-studio-panel/60 border border-slate-200 dark:border-studio-border rounded-xl p-3.5 text-sm sm:text-[15px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y custom-scroll"></textarea>
         <div class="flex items-center justify-end gap-2">
           <button id="clearTextBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/35 hover:bg-rose-500/25 cursor-pointer transition-colors">
             <span>🗑️ အားလုံးဖျက်မယ်</span>
@@ -1099,7 +1105,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           </div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 flex-wrap gap-2">
             <div class="flex items-center gap-2.5 flex-wrap">
-              <span>စာလုံးရေ: <strong id="charCountText" class="text-slate-800 dark:text-slate-200 font-en">0 / 30,000</strong></span>
+              <span>စာလုံးရေ: <strong id="charCountText" class="text-slate-800 dark:text-slate-200 font-en">0 / 50,000</strong></span>
               <span id="estDurationText">ခန့်မှန်းကြာချိန်: ~0 စက္ကန့်</span>
               <span id="chunkInfoBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium">API 1 ကြိမ်သာကုန်မည် · SRT အခမဲ့ (0 API)</span>
             </div>
@@ -1201,12 +1207,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div id="customFilenameBar" class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 mb-1">
             <label class="flex items-center gap-1.5 bg-slate-100 dark:bg-studio-panel border border-slate-300 dark:border-studio-border rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-emerald-500">
               <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">အသံနာမည်</span>
-              <input id="customAudioNameInput" type="text" placeholder="ဥပမာ - my-story" class="flex-1 min-w-0 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none" />
+              <input id="customAudioNameInput" type="text" value="Wai Hla TTS PRO" placeholder="Wai Hla TTS PRO" class="flex-1 min-w-0 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none" />
               <span id="customAudioExtLabel" class="text-[10px] font-mono font-en text-slate-500 dark:text-slate-400 shrink-0">.wav</span>
             </label>
             <label class="flex items-center gap-1.5 bg-slate-100 dark:bg-studio-panel border border-slate-300 dark:border-studio-border rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-indigo-500">
               <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 shrink-0">SRT နာမည်</span>
-              <input id="customSrtNameInput" type="text" placeholder="ဥပမာ - my-story" class="flex-1 min-w-0 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none" />
+              <input id="customSrtNameInput" type="text" value="Wai Hla TTS PRO" placeholder="Wai Hla TTS PRO" class="flex-1 min-w-0 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none" />
               <span class="text-[10px] font-mono font-en text-slate-500 dark:text-slate-400 shrink-0">.srt</span>
             </label>
           </div>
@@ -1374,10 +1380,16 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
         <div id="apiKeySlotsContainer" class="space-y-2.5"></div>
 
-        <button id="addKeySlotBtn" type="button" class="w-full py-2 rounded-xl border border-dashed border-indigo-500/50 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/10 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>API Key အသစ် ထပ်တိုးရန်</span>
-        </button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="addKeySlotBtn" type="button" class="flex-1 min-w-[160px] py-2 rounded-xl border border-dashed border-indigo-500/50 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/10 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>API Key အသစ် ထပ်တိုးရန်</span>
+          </button>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-600 dark:text-amber-300 text-xs font-bold whitespace-nowrap transition-colors">
+            <span>Key ယူမယ်</span>
+            <span>↗</span>
+          </a>
+        </div>
 
         <label class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer pt-1">
           <input id="rememberKeyCheckbox" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
@@ -1904,7 +1916,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     // =========================================================================
     // 3. APPLICATION STATE (UNLIMITED KEYS + 3800-CHAR CHUNKING + 24H VAULT)
     // =========================================================================
-    const MAX_CHARS_PER_API_CALL = 1500; // 1,500 chars per chunk (ultra-stable for Burmese TTS)
+    const MAX_CHARS_PER_API_CALL = 2000; // 2,000 chars per chunk (saves ~25% API calls while staying Burmese-stable)
 
     function getTodayDateKey() {
       const d = new Date();
@@ -2308,15 +2320,18 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       });
     }
 
-    function getAvailableKeyOrder() {
-      // Strict sequential single-key mode: keep using active key until exhausted or failed, then auto-switch
+    function getAvailableKeyOrder(preferredOffset = 0) {
+      // Shared parallel key pool (alpha-recap style): least-used + round-robin so all keys share load fairly
       refreshKeyCooldowns();
       const valid = getValidKeyIndices();
       if (valid.length === 0) return [];
-      const activePos = Math.max(0, valid.indexOf(state.activeKeyIndex));
+      if (typeof state.rrCursor !== 'number') state.rrCursor = 0;
+      const basePos = (state.rrCursor + preferredOffset) % valid.length;
       const rotated = [];
-      for (let i = 0; i < valid.length; i++) rotated.push(valid[(activePos + i) % valid.length]);
+      for (let i = 0; i < valid.length; i++) rotated.push(valid[(basePos + i) % valid.length]);
+      state.rrCursor = (state.rrCursor + 1) % valid.length;
       const fresh = rotated.filter(i => state.keyStatuses[i] !== 'limited' && state.keyStatuses[i] !== 'invalid');
+      fresh.sort((a, b) => ((state.keyUsage[a]?.reqs || 0) - (state.keyUsage[b]?.reqs || 0)));
       const fallback = rotated.filter(i => state.keyStatuses[i] === 'limited');
       return [...fresh, ...fallback];
     }
@@ -2999,7 +3014,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     function updateScriptStats() {
       const len = dom.scriptInput.value.length;
       const pct = Math.min(100, (len / 30000) * 100);
-      dom.charCountText.textContent = `${len.toLocaleString()} / 30,000`;
+      dom.charCountText.textContent = `${len.toLocaleString()} / 50,000`;
       dom.charProgressBar.style.width = `${pct}%`;
       dom.charProgressBar.classList.remove('bg-indigo-500', 'bg-amber-500', 'bg-rose-500');
       if (len > 9000) dom.charProgressBar.classList.add('bg-rose-500');
@@ -3716,7 +3731,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
       try {
         const validCount = Math.max(1, getValidKeyIndices().length);
-        const concurrency = 1; // Strict single-key sequential execution (auto-failover only on error/quota)
+        const concurrency = Math.min(chunks.length, Math.max(1, validCount), 4); // Shared parallel key pool
         const resultsArr = new Array(chunks.length);
         let doneCount = 0;
 
@@ -3792,7 +3807,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         dom.genProgressFill.style.width = '100%';
         dom.genProgressPct.textContent = '100%';
 
-        const baseName = `mr-wai-hla-${voice.id.toLowerCase()}-${state.contentModeId}`;
+        const baseName = 'Wai Hla TTS PRO';
         const filename = `${baseName}.wav`;
         const srtFilename = `${baseName}.srt`;
         const metaText = `${voice.id} (${voice.myName}) · Key #${lastKeyUsed}`;
@@ -4191,7 +4206,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const el = dom.scriptInput, start = el.selectionStart ?? el.value.length, end = el.selectionEnd ?? el.value.length;
         const next = el.value.slice(0, start) + tag + el.value.slice(end);
         if (next.length <= 30000) { el.value = next; el.focus(); el.setSelectionRange(start + tag.length, start + tag.length); updateScriptStats(); }
-        else showToast('စာလုံးရေ ၃၀,၀၀၀ ပြည့်နေပြီ ဖြစ်ပါသည်။', 'warning');
+        else showToast('စာလုံးရေ ၅၀,၀၀၀ ပြည့်နေပြီ ဖြစ်ပါသည်။', 'warning');
       });
 
       dom.scriptInput.addEventListener('input', updateScriptStats);
@@ -4383,7 +4398,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">မစ္စတာ Wai Hla</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.4.0 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v6.5.0 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4581,15 +4596,18 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="h-1 w-full rainbow-bar"></div>
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl gemini-gradient flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
-            <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
-          </div>
+          <label for="profileAvatarUploadInput" title="Profile ပုံပြောင်းရန် နှိပ်ပါ" class="relative w-12 h-12 rounded-2xl gemini-gradient flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0 cursor-pointer overflow-hidden ring-2 ring-white/25 hover:ring-cyan-400 transition-all">
+            <img id="profileAvatarImg" alt="Profile" class="hidden w-full h-full object-cover" />
+            <i id="profileAvatarDefaultIcon" data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
+            <span class="absolute bottom-0 inset-x-0 bg-black/55 text-[8px] text-white text-center font-bold py-0.5 leading-none">ပုံတင်</span>
+            <input id="profileAvatarUploadInput" type="file" accept="image/*" class="hidden" />
+          </label>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.4.0</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မစ္စတာ Wai Hla · v6.5.0</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4658,7 +4676,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.4.0</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.5.0</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -4694,7 +4712,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
           <h4 class="font-bold text-pink-600 dark:text-pink-300">၃။ Script ရေးနည်း &amp; ✨ Gemini ဖြင့် Script စီမည်</h4>
-          <p>စာလုံးရေ <strong>၃၀,၀၀၀ အထိ</strong> တစ်ခါတည်း ထည့်နိုင်ပါတယ်။ <strong>စတိုင်</strong> (သတင်း၊ ဇာတ်လမ်း၊ Movie Recap၊ သရဲ စသည်) နဲ့ <strong>ခံစားချက်</strong> (လေးနက်၊ ပျော်ရွှင်၊ ကြောက်လန့်၊ ဟာသ စသည်) ကို အရင်ရွေးပြီး <strong>✨ Gemini ဖြင့် Script စီမည်</strong> နှိပ်လိုက်ရင် ၂–၃ စက္ကန့်အတွင်း <code>&lt;short pause&gt;</code>, <code>&lt;pause&gt;</code>, <code>&lt;laugh&gt;</code>, <code>&lt;breath&gt;</code> စတဲ့ Code တွေကို သဘာဝကျကျ ညှပ်ထည့်ပေးပါမယ်။ <strong>↩️ မူလစာသား</strong> နဲ့ ပြန်ယူနိုင်ပါတယ်။</p>
+          <p>စာလုံးရေ <strong>၅၀,၀၀၀ အထိ</strong> တစ်ခါတည်း ထည့်နိုင်ပါတယ်။ <strong>စတိုင်</strong> (သတင်း၊ ဇာတ်လမ်း၊ Movie Recap၊ သရဲ စသည်) နဲ့ <strong>ခံစားချက်</strong> (လေးနက်၊ ပျော်ရွှင်၊ ကြောက်လန့်၊ ဟာသ စသည်) ကို အရင်ရွေးပြီး <strong>✨ Gemini ဖြင့် Script စီမည်</strong> နှိပ်လိုက်ရင် ၂–၃ စက္ကန့်အတွင်း <code>&lt;short pause&gt;</code>, <code>&lt;pause&gt;</code>, <code>&lt;laugh&gt;</code>, <code>&lt;breath&gt;</code> စတဲ့ Code တွေကို သဘာဝကျကျ ညှပ်ထည့်ပေးပါမယ်။ <strong>↩️ မူလစာသား</strong> နဲ့ ပြန်ယူနိုင်ပါတယ်။</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-studio-panel/70 border border-slate-200 dark:border-studio-border space-y-1">
@@ -4866,7 +4884,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.4.0` : 'မစ္စတာ Wai Hla · v6.4.0';
+          devEl.textContent = devName ? `${devName} · မစ္စတာ Wai Hla · v6.5.0` : 'မစ္စတာ Wai Hla · v6.5.0';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -5463,14 +5481,15 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               emotionLabel = emoObj.label || emoObj.id;
               emotionDesc = emoObj.stylePrompt || emoObj.prompt || emoObj.desc || emoObj.id;
             }
-            customStyle = (state.customStyle || document.getElementById('customStyleInput')?.value || '').trim();
+            const dirCustom = (document.getElementById('aiDirCustomPromptInput')?.value || '').trim();
+            customStyle = [dirCustom, (state.customStyle || document.getElementById('customStyleInput')?.value || '').trim()].filter(Boolean).join(' | ');
           }
         } catch (_) {}
         const styleLabel = `Content Style: ${modeLabel} (${modeDesc}) | Emotion & Delivery: ${emotionLabel} (${emotionDesc}) | Speed: ${speedVal}`;
 
         const OFFICIAL_TAG_MAP = {
-          neutral: ['<short pause>', '<long pause>', '<breath>', '<throat-clearing>'],
-          serious: ['<short pause>', '<long pause>', '<breath>', '<throat-clearing>', '<exhales>'],
+          neutral: ['<short pause>', '<long pause>', '<breath>'],
+          serious: ['<short pause>', '<long pause>', '<breath>'],
           cheerful: ['<short pause>', '<breath>', '<laugh>', '<chuckle>', '<giggle>', '<cheer>', '<phew>'],
           playful: ['<short pause>', '<laugh>', '<laughter>', '<chuckle>', '<chuckles>', '<giggle>', '<snicker>', '<snort>', '<tsk>'],
           sad: ['<short pause>', '<long pause>', '<breath>', '<sigh>', '<sighs>', '<exhales>', '<sob>', '<cry>', '<whimper>'],
@@ -5490,9 +5509,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           sarcastic: ['<snicker>', '<chuckle>', '<tsk>', '<snort>', '<pff>', '<sigh>', '<short pause>']
         };
         const MODE_TAG_GUARDS = {
-          news: ['<short pause>', '<long pause>', '<breath>', '<throat-clearing>'],
-          documentary: ['<short pause>', '<long pause>', '<breath>', '<exhales>', '<throat-clearing>'],
-          cartech: ['<short pause>', '<long pause>', '<breath>', '<chuckle>', '<throat-clearing>'],
+          news: ['<short pause>', '<long pause>', '<breath>'],
+          documentary: ['<short pause>', '<long pause>', '<breath>'],
+          cartech: ['<short pause>', '<long pause>', '<breath>', '<chuckle>'],
           horror: ['<short pause>', '<long pause>', '<whispers>', '<whispering>', '<gasp>', '<heavy breath>', '<pant>', '<scream>', '<shriek>', '<cackle>'],
           drama: ['<short pause>', '<long pause>', '<breath>', '<sigh>', '<sob>', '<cry>', '<groan>', '<gasp>', '<shout>', '<whispers>', '<growl>'],
           recap: ['<short pause>', '<long pause>', '<breath>', '<gasp>', '<chuckle>', '<snicker>', '<pant>', '<groan>', '<shout>', '<tsk>'],
@@ -5500,7 +5519,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           podcast: ['<short pause>', '<long pause>', '<breath>', '<sigh>', '<chuckle>', '<laugh>', '<yawn>', '<exhales>', '<phew>'],
           comedy: ['<laughter>', '<laugh>', '<cackle>', '<giggle>', '<chuckle>', '<snicker>', '<snort>', '<pff>', '<short pause>'],
           motivation: ['<cheer>', '<shout>', '<breath>', '<heavy breath>', '<phew>', '<gasp>', '<short pause>', '<long pause>'],
-          education: ['<short pause>', '<long pause>', '<breath>', '<throat-clearing>', '<chuckle>'],
+          education: ['<short pause>', '<long pause>', '<breath>', '<chuckle>'],
           romance: ['<sigh>', '<exhales>', '<whispers>', '<breath>', '<chuckle>', '<short pause>', '<long pause>'],
           breaking: ['<gasp>', '<breath>', '<short pause>', '<long pause>', '<heavy breath>'],
           action: ['<shout>', '<scream>', '<grunt>', '<growl>', '<heavy breath>', '<pant>', '<argh>', '<short pause>'],
@@ -5510,9 +5529,9 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const curModeId = (typeof state !== 'undefined' && state.contentModeId) ? state.contentModeId : 'news';
         const emoAllowed = OFFICIAL_TAG_MAP[curEmoId] || OFFICIAL_TAG_MAP.neutral;
         const modeAllowed = MODE_TAG_GUARDS[curModeId] || OFFICIAL_TAG_MAP.neutral;
-        const strictNewsLike = (curModeId === 'news' || curModeId === 'documentary') && (curEmoId === 'neutral' || curEmoId === 'serious' || curEmoId === 'warm');
+        const strictNewsLike = (curModeId === 'news' || curModeId === 'documentary');
         const allowedTagList = strictNewsLike
-          ? Array.from(new Set(['<short pause>', '<long pause>', '<breath>', '<throat-clearing>', '<exhales>']))
+          ? ['<short pause>', '<long pause>', '<breath>']
           : Array.from(new Set([...emoAllowed, ...modeAllowed]));
 
         const systemPrompt = [
@@ -5535,7 +5554,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           '  * Anger / action / fight -> alternate <growl>, <grunt>, <grr>, <shout>, <scream>, <argh>, <heavy breath>, <pant>, <hiss>',
           '  * Horror / suspense / whisper -> alternate <whispers>, <gasp>, <heavy breath>, <pant>, <shriek>, <long pause>',
           '  * Warm / romance / podcast -> alternate <sigh>, <exhales>, <breath>, <chuckle>, <whispers>, <phew>',
-          '  * News / documentary / serious -> stick strictly to <short pause>, <long pause>, <breath>, <throat-clearing>, <exhales> (NO laughs or screams)',
+          '  * News / documentary / serious -> stick STRICTLY to <short pause>, <long pause>, <breath> ONLY (ZERO coughs, ZERO throat-clearing, ZERO sighs, ZERO laughs, ZERO screams!). Focus on authoritative pitch rhythm, clear pauses after headlines/numbers, and strong emphasis.',
           '- Never repeat the exact same emotional tag twice in consecutive sentences.',
           '',
           'STRICT RULES:',
@@ -5570,6 +5589,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             const matches = m.match(/<[a-z -]+>/gi) || [];
             return matches[0] + ' ';
           });
+          const _mId = (typeof state !== 'undefined' && state.contentModeId) || '';
+          if (_mId === 'news' || _mId === 'documentary') {
+            out = out.replace(/<(throat-clearing|cough|sneeze|snort|yawn|sigh|sighs|exhales|laugh|laughter|cackle|giggle|chuckle|chuckles|snicker|sob|cry|scream|shout|shriek|growl|grunt|grr|hiss|whimper|moan|groan|argh|pff|tsk)>/gi, '');
+          }
           out = out.replace(/\s{2,}/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n').trim();
           return out;
         };
@@ -5604,11 +5627,11 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         directBtn.textContent = '⏳ Script စီနေပါသည်...';
         try {
           let directed = '';
-          if (raw.length <= 10000) {
+          if (raw.length <= 12000) {
             directed = await callGeminiTextWithPool(systemPrompt);
             directed = directed.replace(/^```[\w-]*\n?|\n?```$/g, '').trim();
           } else {
-            const parts = typeof splitScriptIntoChunks === 'function' ? splitScriptIntoChunks(raw, 9000) : [raw];
+            const parts = typeof splitScriptIntoChunks === 'function' ? splitScriptIntoChunks(raw, 11500) : [raw];
             let doneParts = 0;
             directBtn.textContent = `⏳ Script စီနေသည် (0/${parts.length})...`;
             if (pLabel) pLabel.textContent = `အပိုင်း 0 / ${parts.length} စီနေသည်...`;
@@ -5727,7 +5750,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
   <script>
     // =========================================================================
-    // v6.4.0: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
+    // v6.5.0: Web Audio API UI Click SFX + Haptic + Update Chime + Auto-Save Draft + Strip Tags
     // =========================================================================
     (function initV634Enhancements() {
       const SFX_KEY = 'wh_ui_sfx_enabled';
@@ -5921,7 +5944,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       });
 
       // =====================================================================
-      // v6.4.0: Saved Voice + Style + Emotion + Speed Presets (localStorage)
+      // v6.5.0: Saved Voice + Style + Emotion + Speed Presets (localStorage)
       // =====================================================================
       const PRESETS_KEY = 'wh_voice_presets_v6';
       function loadPresets() {
@@ -6018,6 +6041,158 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         if (typeof showToast === 'function') showToast(`"${name}" Preset ကို သိမ်းပြီးပါပြီ!`, 'success');
       });
       renderPresets();
+    })();
+  </script>
+
+  <!-- READY-TO-USE AI SCRIPT DIRECTOR PRESET PROMPTS MODAL -->
+  <div id="dirPresetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="h-1 w-full rainbow-bar"></div>
+      <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold gemini-text-gradient">✨ အသင့်သုံး စာစီညွှန်ကြားချက်များ</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">နှိပ်လိုက်ရုံဖြင့် စိတ်ကြိုက်ခိုင်းစာ Box ထဲ အလိုအလျောက်ဝင်ပါမည်</p>
+        </div>
+        <button id="closeDirPresetsModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="dirPresetsBody" class="p-4 space-y-2 max-h-[65vh] overflow-y-auto custom-scroll text-xs"></div>
+    </div>
+  </div>
+
+  <!-- UPDATE CHANGELOG MODAL ("More" in Update Banner) -->
+  <div id="changelogModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="h-1 w-full rainbow-bar"></div>
+      <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">မစ္စတာ Wai Hla · v6.5.0</p>
+        </div>
+        <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
+        <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1">
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300">✨ အသစ်ထပ်တိုးထားသည့်အရာများ</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
+            <li>Script Box အပေါ်တွင် <strong>စိတ်ကြိုက်ခိုင်းစာ Box + More ခလုပ်</strong> ထည့်ပြီး အသင့်သုံး ညွှန်ကြားချက်များ ၁ ချက်နှိပ်ထည့်နိုင်ပါပြီ။</li>
+            <li>အသံထုတ် Default နာမည်ကို <strong>Wai Hla TTS PRO</strong> လို့ သတ်မှတ်ထားပါသည်။</li>
+            <li>Logo Profile တွင် <strong>ကိုယ်ပိုင် Profile ပုံ</strong> တင်နိုင်ပါပြီ (Auto-Resize ပြီး စက်ထဲသိမ်းပေးသည်)။</li>
+            <li>Script စာလုံးရေ အကန့်အသတ်ကို <strong>၅၀,၀၀၀ အထိ</strong> တိုးမြှင့်ထားပါသည်။</li>
+            <li>Update Banner ဘေးတွင် <strong>More ခလုပ်</strong> ထည့်ပြီး အသစ်ပါလာသမျှ ခေါင်းစဉ်ခွဲဖြင့် ကြည့်နိုင်ပါပြီ။</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+          <h4 class="font-bold text-emerald-700 dark:text-emerald-300">⚡ မြန်နှုန်းနှင့် ကုန်ကျစရိတ် ချွေတာမှု</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><strong>Shared Parallel Key Pool:</strong> ထည့်ထားသည့် Gemini Key အားလုံး တစ်ပြိုင်နက် အလုပ်မျှလုပ်ပေးပြီး မြန်ဆန်မျှတစွာ ကုန်ဆုံးပါမည်။</li>
+            <li><strong>API Key ချွေတာစနစ်:</strong> TTS chunk ကို 2,000 လုံးနှင့် Script Director chunk ကို 12,000 လုံးအထိ မြှင့်တင်ထားလို့ Key ကုန်ကျစရိတ် ~၂၅% သက်သာပါမည်။</li>
+            <li>Gemini Key Box ဘေးတွင် <strong>Key ယူမယ် ↗</strong> ခလုပ် တိုက်ရိုက်ထားပေးပါသည်။</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 space-y-1">
+          <h4 class="font-bold text-rose-700 dark:text-rose-300">🛠️ ပြင်ဆင်ပြီးသော အမှားများ</h4>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-200">
+            <li>သတင်း (News) / မှတ်တမ်း စတိုင်တွင် မဆိုင်သော <strong>ချောင်းဆိုးသံ၊ လည်ချောင်းရှင်းသံ</strong> Code များ လုံးဝမပါအောင် အပြီးတိုင် ဖယ်ရှားပိတ်ပင်ထားပါသည်။</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initV650Enhancements() {
+      // 1. Custom Profile Avatar Upload (resized to 256x256 JPEG, saved locally)
+      const AVATAR_KEY = 'wh_profile_avatar_v6';
+      function applyAvatar(dataUrl) {
+        const img = document.getElementById('profileAvatarImg');
+        const icon = document.getElementById('profileAvatarDefaultIcon');
+        const brandBtn = document.getElementById('brandLogoContactBtn');
+        if (dataUrl && img) {
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+          if (icon) icon.classList.add('hidden');
+          if (brandBtn) {
+            brandBtn.innerHTML = `<img src="${dataUrl}" alt="Profile" class="w-full h-full object-cover rounded-xl" />`;
+          }
+        }
+      }
+      try {
+        const savedAv = localStorage.getItem(AVATAR_KEY);
+        if (savedAv) applyAvatar(savedAv);
+      } catch (_) {}
+      document.getElementById('profileAvatarUploadInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const sz = 256;
+            c.width = sz; c.height = sz;
+            const ctx = c.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, sz, sz);
+            const dataUrl = c.toDataURL('image/jpeg', 0.82);
+            try { localStorage.setItem(AVATAR_KEY, dataUrl); } catch (_) {}
+            applyAvatar(dataUrl);
+            if (typeof window.playUiSfx === 'function') window.playUiSfx('success');
+            if (typeof showToast === 'function') showToast('Profile ပုံအသစ်ကို သိမ်းပြီးပါပြီ!', 'success');
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 2. Ready-to-use AI Script Director Direction Templates ("More" modal)
+      const DIR_TEMPLATES = [
+        { title: '📰 သတင်းတင်ဆက်သူ (ဩဇာပါ · ပြတ်သား)', text: 'သတင်းတင်ဆက်သူတစ်ယောက်လို ပြတ်သားပြီး ဩဇာပါတဲ့ အသံအနိမ့်အမြင့်နဲ့ စီပေးပါ။ ခေါင်းစီးအပြီး ခဏနားပြီး ကိန်းဂဏန်းအရေးကြီးချက်တွေကို အားထည့်ပြောပါ။ ချောင်းဆိုးသံ၊ ရယ်သံ လုံးဝမထည့်ပါနဲ့။' },
+        { title: '🚨 အရေးပေါ်သတင်း (အရှိန်ပြင်း · သတိပေး)', text: 'အရေးပေါ် Breaking News လို အသံသွက်သွက်၊ အားမာန်ပြင်းပြင်းနဲ့ နားထောင်သူ သတိထားမိအောင် အနားယူချိန် တိတိကျကျ စီပေးပါ။ ချောင်းဆိုးသံ လုံးဝမထည့်ပါနဲ့။' },
+        { title: '😂 ပျင်းပျင်းလေးနဲ့ အော်ရယ်ပြီး ပြောမယ်', text: 'Script အစအဆုံးကို ပျင်းပျင်းရိရိ လေသံလေးနဲ့စပြီး ရယ်စရာအကွက်တွေရောက်တိုင်း အော်ရယ် (<laughter>, <cackle>, <chuckle>) ထည့်ပြီး သဘာဝကျကျ စီပေးပါ။' },
+        { title: '🎬 Movie Recap (စွဲဆောင်မှုပြင်း · အတက်အကျ)', text: 'Movie Recap တင်ဆက်သူလို စိတ်ဝင်စားဖွယ် စတင်ပြီး လှည့်ကွက်တွေမှာ <short pause>/<long pause> နဲ့ <gasp> ထည့်ကာ အသံအနိမ့်အမြင့် အပြည့်အဝ စီပေးပါ။' },
+        { title: '👻 သရဲ / လျှို့ဝှက် (တိုးတိုးလေး · သည်းထိတ်)', text: 'ညဘက်ပုံပြင်ပြောသလို တိုးတိုးလေး၊ ဖြည်းဖြည်းလေးနဲ့ ကြောက်စရာအခန်းတွေမှာ <whispers>, <heavy breath>, <long pause>, <gasp> ထည့်ပြီး ရင်ဖိုအောင် စီပေးပါ။' },
+        { title: '🎭 ဒရာမာ / ဝမ်းနည်း (အော်ငို · ခံစားချက်)', text: 'ခံစားချက်အပြည့်နဲ့ ဖြည်းညှင်းစွာ ပြောပြီး ဝမ်းနည်းစရာအကွက်တွေမှာ <sigh>, <sob>, <cry>, <long pause> တို့ကို သဘာဝကျကျ လှည့်ထည့်ပေးပါ။' },
+        { title: '🔥 စိတ်ခွန်အား / ကြော်ငြာ (အားမာန်အပြည့်)', text: 'အားမာန်အပြည့်၊ ဝမ်းသာအားရ လေသံနဲ့ အဓိက စာကြောင်းတွေကို အသံမြှင့်ပြီး <cheer>, <short pause>, <breath> နဲ့ ဆွဲဆောင်မှုရှိအောင် စီပေးပါ။' },
+        { title: '🥺 အချစ်ဇာတ်လမ်း / Podcast (နွေးထွေးနူးညံ့)', text: 'ရင်းနှီးနွေးထွေးပြီး နူးညံ့တဲ့လေသံနဲ့ စကားပြောနေသလို ဖြည်းဖြည်းချင်း နားထောင်ကောင်းအောင် <short pause>, <breath>, <chuckle>, <sigh> မျှထည့်ပေးပါ။' }
+      ];
+      const dpModal = document.getElementById('dirPresetsModal');
+      const dpBody = document.getElementById('dirPresetsBody');
+      if (dpBody) {
+        dpBody.innerHTML = '';
+        DIR_TEMPLATES.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left p-2.5 rounded-xl bg-slate-50 dark:bg-studio-panel border border-slate-200 dark:border-studio-border hover:border-purple-500/60 hover:bg-purple-500/10 cursor-pointer transition-all space-y-0.5';
+          btn.innerHTML = `<div class="font-bold text-indigo-700 dark:text-indigo-300">${item.title}</div><div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${item.text}</div>`;
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('aiDirCustomPromptInput');
+            if (inp) { inp.value = item.text; inp.focus(); }
+            if (dpModal) { dpModal.classList.add('hidden'); dpModal.classList.remove('flex'); }
+            if (typeof window.playUiSfx === 'function') window.playUiSfx('select');
+            if (typeof showToast === 'function') showToast('စာစီညွှန်ကြားချက် ထည့်ပြီးပါပြီ!', 'success');
+          });
+          dpBody.appendChild(btn);
+        });
+      }
+      document.getElementById('aiDirMorePromptsBtn')?.addEventListener('click', () => {
+        if (dpModal) { dpModal.classList.remove('hidden'); dpModal.classList.add('flex'); }
+      });
+      document.getElementById('closeDirPresetsModalBtn')?.addEventListener('click', () => {
+        if (dpModal) { dpModal.classList.add('hidden'); dpModal.classList.remove('flex'); }
+      });
+
+      // 3. Update Banner "More" -> Changelog Modal
+      const clModal = document.getElementById('changelogModal');
+      document.getElementById('updateMoreBtn')?.addEventListener('click', () => {
+        const sub = document.getElementById('changelogVersionSubtitle');
+        if (sub && window.__pendingUpdateVersion) sub.textContent = `မစ္စတာ Wai Hla · v${window.__pendingUpdateVersion}`;
+        if (clModal) { clModal.classList.remove('hidden'); clModal.classList.add('flex'); }
+      });
+      document.getElementById('closeChangelogModalBtn')?.addEventListener('click', () => {
+        if (clModal) { clModal.classList.add('hidden'); clModal.classList.remove('flex'); }
+      });
     })();
   </script>
 </body>
