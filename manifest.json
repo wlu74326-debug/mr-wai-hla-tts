@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "မစ္စတာ Wai Hla — မြန်မာ AI အသံထုတ်စက်",
-  "short_name": "မစ္စတာ Wai Hla",
-  "description": "Gemini 2.5 & 3.8 မြန်မာ AI အသံထုတ်စက်၊ ပြင်ပအသံ SRT စာတန်းထိုးနှင့် ၂၄ နာရီ ဖိုင်သိမ်းခန်း Studio App",
+  "name": "WS Wai Hla TTS PRO",
+  "short_name": "WS Wai Hla TTS PRO",
+  "description": "WS Wai Hla TTS PRO — Gemini AI Voice & SRT Studio (Burmese & Multilingual)",
   "lang": "my",
   "dir": "ltr",
   "start_url": "./",
