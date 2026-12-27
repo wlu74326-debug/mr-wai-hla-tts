@@ -1,4 +1,4 @@
 {
-  "version": "7.4.0",
-  "notes": "WS Wai Hla TTS PRO v7.4.0: Targeted Device Push (More ▾), 5-Second Real-Time Sync, Device Detail Full Toggles, Exact Key Expiry (နှစ်/လ/ရက်/နာရီ) + Extend Buttons, Auto Expiry-Soon Alert"
+  "version": "7.5.0",
+  "notes": "WS Wai Hla TTS PRO v7.5.0: Master 3 Mode (အကုန်ဖွင့်/အကုန်ပိတ်/မူအတိုင်း) + Choice Dialog + Undo + 🟢 Online/Offline Dot + 🗑 Ghost Device Delete + Persistent UID (localStorage+IndexedDB) + Real Target Push"
 }
