@@ -1,6 +1,6 @@
 {
-  "version": "7.6.3",
+  "version": "7.6.4",
   "name": "WS Wai Hla TTS PRO",
-  "updatedAt": "2026-12-27T23:20:00+07:00",
-  "notes": "Live header tier badge beside version: muted flat FREE pill for Free keys, glowing animated rainbow-gold PREMIUM pill for Premium keys, and glowing gold OWNER pill for Owner."
+  "updatedAt": "2026-12-27T23:38:00+07:00",
+  "notes": "Fixed header PREMIUM badge reading real sync keys, stopped Free/Premium UI flicker, added 1-tap Premium toggle button per device row, latest-only Update popup, and dynamic Free vs Premium user guides."
 }
