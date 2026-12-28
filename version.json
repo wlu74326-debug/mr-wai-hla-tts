@@ -1,6 +1,6 @@
 {
-  "version": "7.8.1",
+  "version": "7.9.0",
   "name": "WS Wai Hla TTS PRO",
-  "updatedAt": "2026-12-28T08:48:00+07:00",
-  "notes": "Voice Clone Only update: removed all built-in AI model voices (Nilar, Thiha, English, Korean, Portuguese) and AI tab from Voice Clone Premium. Shows empty state until a custom voice sample is uploaded."
+  "updatedAt": "2026-12-28T09:40:00+07:00",
+  "notes": "Direct in-app Auto Train button + progress bar, male/female base voice selector, and Modal.com Auto-Wake T4 GPU (*.modal.run) support."
 }
