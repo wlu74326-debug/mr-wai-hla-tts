@@ -1,6 +1,6 @@
 {
-  "version": "7.9.0",
+  "version": "7.9.1",
   "name": "WS Wai Hla TTS PRO",
-  "updatedAt": "2026-12-28T09:40:00+07:00",
-  "notes": "Direct in-app Auto Train button + progress bar, male/female base voice selector, and Modal.com Auto-Wake T4 GPU (*.modal.run) support."
+  "updatedAt": "2026-12-28T10:36:00+07:00",
+  "notes": "Shows exact server error details for easier debugging and displays live Modal Auto-Wake Online label."
 }
