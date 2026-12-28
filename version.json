@@ -1,6 +1,6 @@
 {
-  "version": "7.7.0",
+  "version": "7.8.1",
   "name": "WS Wai Hla TTS PRO",
-  "updatedAt": "2026-12-28T07:34:00+07:00",
-  "notes": "Added dedicated Voice Clone Premium module (Lime Neon UI, +Add Voice upload/mic, Daily Spin Wheel for bonus pool, Profile stats, NO Video Download tab) and Owner-Only Free T4 Control Room with live Firestore URL sync."
+  "updatedAt": "2026-12-28T08:48:00+07:00",
+  "notes": "Voice Clone Only update: removed all built-in AI model voices (Nilar, Thiha, English, Korean, Portuguese) and AI tab from Voice Clone Premium. Shows empty state until a custom voice sample is uploaded."
 }
