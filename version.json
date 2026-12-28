@@ -1,6 +1,5 @@
 {
-  "version": "7.9.3",
-  "name": "WS Wai Hla TTS PRO",
-  "updatedAt": "2026-12-28T14:12:00+07:00",
-  "notes": "Fixed stuck update banner (APP_VERSION sync + semver check), added Voice Clone sample playback (IndexedDB + Play/Stop buttons), and removed leaked changelog text."
+  "version": "7.9.5",
+  "updatedAt": "2026-12-28",
+  "notes": "6 energy presets, unified Device ID, real-time per-toggle Owner Remote Control, cleaner Script Director breaths, Owner unlimited Voice Clone, Recap Studio 7 styles + 24h Vault + timer."
 }
