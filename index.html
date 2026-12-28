@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '7.6.0';
+    const APP_VERSION = '7.9.3';
     const OWNER_KEY_SHA256 = 'effe54f274566f1c5208732cf6a836a8465f052aff0c3f690e590d6250b09909';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -411,8 +411,18 @@
         const _vc = new AbortController(); const _vt = setTimeout(() => _vc.abort(), 8000); const r = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store', signal: _vc.signal }).finally(() => clearTimeout(_vt));
         if (!r.ok) return;
         const d = await r.json();
-        if (d.version && d.version !== APP_VERSION) {
+        const _cmpVer = (a, b) => {
+          const pa = String(a || '').split('.').map(n => parseInt(n, 10) || 0);
+          const pb = String(b || '').split('.').map(n => parseInt(n, 10) || 0);
+          for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+            if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+          }
+          return 0;
+        };
+        if (d.version && _cmpVer(d.version, APP_VERSION) > 0) {
           showUpdateBanner(d.version, d.notes || '');
+        } else {
+          document.getElementById('updateBanner')?.classList.add('hidden');
         }
       } catch (e) {}
     }
@@ -571,7 +581,11 @@
             await Promise.all(keys.map((k) => caches.delete(k)));
           }
         } catch (_) {}
-        location.reload();
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('_v', Date.now());
+          location.replace(u.toString());
+        } catch (_) { location.reload(); }
       });
       document.getElementById('dismissUpdateBtn')?.addEventListener('click', () => {
         window.__dismissedUpdateVersion = window.__pendingUpdateVersion || '__sw__';
@@ -788,7 +802,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.9.1</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.9.3</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -826,7 +840,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <span id="openRecapStudioLabel">Recap Studio</span>
         </button>
 
-        <!-- Voice Clone Premium Button (v7.9.1) -->
+        <!-- Voice Clone Premium Button (v7.9.3) -->
         <button id="openVoiceCloneProBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer shrink-0" style="background:rgba(163,230,53,0.14);color:#bef264;border-color:rgba(163,230,53,0.45);">
           <span>🎙️</span>
           <span>Voice Clone</span>
@@ -1664,7 +1678,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     // =========================================================================
     (function setupPwa() {
       try {
-        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.6.0.1';
+        const isHttp = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
         if (isHttp && 'serviceWorker' in navigator) {
           window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
@@ -4489,7 +4503,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.9.1 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.9.3 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4714,7 +4728,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v7.9.1</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v7.9.3</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4799,7 +4813,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.9.1</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.9.3</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -5007,7 +5021,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v7.9.1` : 'WS Wai Hla TTS PRO · v7.9.1';
+          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v7.9.3` : 'WS Wai Hla TTS PRO · v7.9.3';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -6190,28 +6204,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
-          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.9.1</p>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.9.3</p>
         </div>
         <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
       <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 space-y-1.5 text-xs text-slate-200 leading-relaxed">
-        <div class="font-extrabold text-emerald-300">✨ v7.9.1 အသစ်ပါဝင်ချက်များ</div>
-        <div>• <strong>App ကနေ တိုက်ရိုက် Train:</strong> <code>+ အသံသစ် ထည့်ရန်</code> ထဲမှာ <code>🚀 App ကနေ တိုက်ရိုက် Train ပြီး သိမ်းမယ်</code> ခလုတ်နဲ့ Progress Bar (0–100%) ပါဝင်လာပါပြီ။</div>
-        <div>• <strong>ကျား / မ အသံရွေးချယ်မှု:</strong> ယောက်ျားလေးအသံ (<code>Thiha</code>) / မိန်းကလေးအသံ (<code>Nilar</code>) အတိအကျ ရွေးနိုင်လို့ BBC ယောက်ျားလေးအသံကို မိန်းကလေးအသံအဖြစ် မှားထုတ်တာ လုံးဝ မရှိတော့ပါ။</div>
-        <div>• <strong>Modal Auto-Wake T4 ပံ့ပိုးမှု:</strong> <code>*.modal.run</code> Permanent URL ချိတ်ထားရုံနဲ့ အသံထုတ်ချိန် / Train ချိန်မှာ GPU အလိုအလျောက် နိုးပေးပါမယ်။</div>
+        <div class="font-extrabold text-emerald-300">✨ v7.9.3 အသစ်ပါဝင်ချက်များ</div>
+        <div>• <strong>Update ခလုတ် မပျောက်သည့် Error ပြင်ဆင်ပြီး:</strong> <code>APP_VERSION</code> ကို <code>v7.9.3</code> သို့ မှန်ကန်စွာ ချိန်ညှိပြီး Update တင်ပြီးတာနဲ့ Banner အလိုအလျောက် ပျောက်သွားအောင် ပြင်ထားပါပြီ။</div>
+        <div>• <strong>Voice Clone အသံ ပြန်နားထောင်ခလုတ် (▶):</strong> ကိုယ် Upload / Record လုပ်ထားတဲ့ အသံဖိုင်တွေကို IndexedDB ထဲ သိမ်းထားပေးပြီး Voice Card ပေါ်ကနေ တိုက်ရိုက် ပြန်နားထောင်နိုင်ပါပြီ။</div>
+        <div>• <strong>UI ရှင်းလင်းရေး:</strong> အောက်ခြေမှာ အပိုပေါ်နေတဲ့ စာကြောင်းဟောင်းတွေကို အပြီးဖျောက်ပြီး သန့်ရှင်းအောင် ပြင်ဆင်ထားပါပြီ။</div>
       </div>
-    </div>
-        <div>• <strong>Voice Clone Only:</strong> Voice Clone Premium ထဲက Built-in AI အသံအားလုံး (<code>Nilar</code>, <code>Thiha</code>, English, Korean, Portuguese) ကို အပြီးဖယ်ရှားလိုက်ပါပြီ။</div>
-        <div>• <strong>အသံဖိုင်မရှိရင် အလွှတ်ပြမည်:</strong> ကိုယ်တိုင် Upload / Record လုပ်ထားတဲ့ Clone အသံဖိုင်တွေပဲ ပြသမှာဖြစ်ပြီး မတင်ရသေးရင် အလွှတ်အဖြစ် သန့်ရှင်းစွာ ပြပါမယ်။</div>
-        <div>• <strong>Mode Bar ရှင်းလင်း:</strong> <code>AI အသံများ</code> tab ဖြုတ်ချပြီး <code>အခမဲ့ Clone</code> နဲ့ <code>ပရီမီယံ Clone</code> ၂ ခုတည်း ထားရှိပါပြီ။</div>
-      </div>
-    </div>
-        <div>• <strong>HF Auto-Wake Server (0 ကျပ်):</strong> Permanent URL တစ်ခါထည့်ထားရုံနဲ့ Server အိပ်နေရင်တောင် အသံထုတ်မယ် နှိပ်တာနဲ့ အလိုအလျောက် ပြန်နိုးပြီး အသံထုတ်ပေးပါတယ်။</div>
-        <div>• <strong>စာရှည် အလိုအလျောက် အပိုင်းခွဲထုတ်စနစ်:</strong> 2,500+ လုံး စာရှည်တွေကို ချိတ်မပြတ်အောင် Timeout 95s + Retry ပါ ထည့်ပေးထားပါတယ်။</div>
-        <div>• <strong>Voice Server Control Room:</strong> Hugging Face Spaces (Auto-Wake) နဲ့ Colab T4 (Train ရန်) နှစ်မျိုးလုံးကို တစ်နေရာတည်းကနေ ထိန်းချုပ်နိုင်ပါပြီ။</div>
-      </div>
-    </div>
       </div>
     </div>
   </div>
@@ -6824,7 +6827,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const lastPing = localStorage.getItem('wh_fb_ping_day');
         const today = new Date().toISOString().slice(0, 10);
         if (lastPing !== today) {
-          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.6.0' } }).then(ok => {
+          fbPatchDoc('users', getDeviceId(), { lastSeen: { stringValue: new Date().toISOString() }, version: { stringValue: '7.9.3' } }).then(ok => {
             if (ok) localStorage.setItem('wh_fb_ping_day', today);
           }).catch(() => {});
         }
@@ -8339,7 +8342,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               fields: {
                 deviceName: { stringValue: myName },
                 lastSeen: { stringValue: new Date().toISOString() },
-                version: { stringValue: '7.6.0' }
+                version: { stringValue: '7.9.3' }
               }
             })
           }).catch(() => {});
@@ -8423,7 +8426,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.9.1) -->
+  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.9.3) -->
   <div id="deviceDetailModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="h-1 w-full rainbow-bar"></div>
@@ -8715,7 +8718,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const devName = (typeof authState !== 'undefined' && authState?.deviceName) ? String(authState.deviceName).trim() : '';
         const fields = {
           lastSeen: { stringValue: new Date().toISOString() },
-          version: { stringValue: '7.6.0' },
+          version: { stringValue: '7.9.3' },
           todayGens: { integerValue: String(todayGens) },
           todayChars: { integerValue: String(todayChars) },
           totalGens: { integerValue: String(totalGens) },
@@ -9087,7 +9090,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.9.1');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.9.3');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -9110,7 +9113,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-<!-- ===== v7.9.1 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
+<!-- ===== v7.9.3 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
 <script>
 (function () {
   const LOCK_MSG = '🔒 သော့ခတ်ထားသည် · Premium Key သမားများအတွက်သာ';
@@ -9512,7 +9515,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
+<!-- ===== v7.9.3 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
 <script>
 (function () {
   const FREE_VOICES = new Set(['Kore', 'Charon']);
@@ -9720,7 +9723,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
+<!-- ===== v7.9.3 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
 <div id="recapStudioModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
   <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-fuchsia-500/40 bg-slate-950/95 text-slate-100 shadow-2xl overflow-hidden">
     <!-- Top bar -->
@@ -10282,7 +10285,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 STRICT OWNER-ONLY SECURITY LOCK ===== -->
+<!-- ===== v7.9.3 STRICT OWNER-ONLY SECURITY LOCK ===== -->
 <script>
 (function () {
   function isRealOwner() {
@@ -10343,7 +10346,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 TARGETED DEVICE PUSH + REAL-TIME 5S SYNC + EXACT KEY EXPIRY + AUTO WARN ===== -->
+<!-- ===== v7.9.3 TARGETED DEVICE PUSH + REAL-TIME 5S SYNC + EXACT KEY EXPIRY + AUTO WARN ===== -->
 <div id="keyExpiryWarnModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
   <div class="w-full max-w-sm rounded-2xl border border-amber-500/60 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-3 text-center">
     <div class="text-3xl">⏳</div>
@@ -10448,7 +10451,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const fields = {
           keyActivatedAt: { integerValue: String(actAt) },
           lastSeen: { stringValue: new Date().toISOString() },
-          version: { stringValue: '7.6.0' }
+          version: { stringValue: '7.9.3' }
         };
         const mask = ['keyActivatedAt', 'lastSeen', 'version'];
         if (localExp > 0) {
@@ -10769,7 +10772,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 MASTER 3-MODE CONTROL + CHOICE DIALOG + ONLINE DOT + GHOST CLEANUP + REAL PUSH ===== -->
+<!-- ===== v7.9.3 MASTER 3-MODE CONTROL + CHOICE DIALOG + ONLINE DOT + GHOST CLEANUP + REAL PUSH ===== -->
 <div id="whMasterChoiceModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
   <div class="w-full max-w-sm rounded-2xl border border-indigo-500/50 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-3 text-center">
     <div id="whMcIcon" class="text-3xl">🎛️</div>
@@ -11262,7 +11265,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 TARGETED-FIRST BUTTON + 1-TAP GHOST/DUPLICATE CLEANER ===== -->
+<!-- ===== v7.9.3 TARGETED-FIRST BUTTON + 1-TAP GHOST/DUPLICATE CLEANER ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11340,7 +11343,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 CUSTOM SELECTED PILLS PUSH + 3-OPTION POPUP + PER-ROW ON/OFF PILL & MODE BADGE ===== -->
+<!-- ===== v7.9.3 CUSTOM SELECTED PILLS PUSH + 3-OPTION POPUP + PER-ROW ON/OFF PILL & MODE BADGE ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11508,7 +11511,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const paused = f.paused?.booleanValue === true;
         // Update status text right inside the row so Owner always sees exact state!
         const spans = btn.querySelectorAll('span');
-        /* v7.9.1: badge rendered solely by applyV761Badges() to prevent flicker */
+        /* v7.9.3: badge rendered solely by applyV761Badges() to prevent flicker */
         // Inject compact ON/OFF quick toggle beside the row
         const rowWrap = btn.parentElement;
         if (!rowWrap) return;
@@ -11551,7 +11554,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 ONE-TAP DEVICE LIVE INSPECTOR MODAL (USAGE + LIMITS + EXPIRY + FEATURES) ===== -->
+<!-- ===== v7.9.3 ONE-TAP DEVICE LIVE INSPECTOR MODAL (USAGE + LIMITS + EXPIRY + FEATURES) ===== -->
 <div id="whDeviceInspectorModal" class="fixed inset-0 z-[97] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
   <div class="w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl border border-cyan-500/50 bg-slate-950 text-slate-100 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-slate-950 via-indigo-950/60 to-cyan-950/60">
@@ -11719,7 +11722,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 PER-ROW FEATURE COUNT BADGE (X/6) + HARD API KEY SLOT LOCK ===== -->
+<!-- ===== v7.9.3 PER-ROW FEATURE COUNT BADGE (X/6) + HARD API KEY SLOT LOCK ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11790,7 +11793,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         ];
         const openCount = paused ? 0 : feats.filter(Boolean).length;
         const badgeText = paused ? '🔒 ပိတ်' : (openCount === 6 ? '🟢 6/6' : (openCount > 0 ? `🟢 ${openCount}/6` : '🎯 0/6'));
-        /* v7.9.1: badge rendered solely by applyV761Badges() — no 6/6 group count! */
+        /* v7.9.3: badge rendered solely by applyV761Badges() — no 6/6 group count! */
       });
     } catch (_) {}
   }
@@ -11846,7 +11849,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 AUTHORITATIVE 1-BY-1 BADGE COUNTER + 6-OPTION TARGETED PUSH MODAL ===== -->
+<!-- ===== v7.9.3 AUTHORITATIVE 1-BY-1 BADGE COUNTER + 6-OPTION TARGETED PUSH MODAL ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -12184,7 +12187,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 HEADER FREE / PREMIUM / OWNER BADGE ===== -->
+<!-- ===== v7.9.3 HEADER FREE / PREMIUM / OWNER BADGE ===== -->
 <style>
   @keyframes whPremShimmer {
     0% { background-position: 0% 50%; }
@@ -12262,7 +12265,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 ONE-TAP PREMIUM BUTTON + TIER-SPECIFIC GUIDE + ANTI-FLICKER FIX ===== -->
+<!-- ===== v7.9.3 ONE-TAP PREMIUM BUTTON + TIER-SPECIFIC GUIDE + ANTI-FLICKER FIX ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -12466,7 +12469,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.9.1 VOICE CLONE PREMIUM (LIME NEON UI + DAILY SPIN + OWNER T4 CONTROL ROOM) ===== -->
+<!-- ===== v7.9.3 VOICE CLONE PREMIUM (LIME NEON UI + DAILY SPIN + OWNER T4 CONTROL ROOM) ===== -->
 <style>
   #vcProModal { font-family: inherit; }
   .vc-card { background: #0c0f0a; border: 1px solid #22291c; }
@@ -12747,8 +12750,8 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <span>ဒီအသံကို ကျွန်ုပ် ပိုင်ဆိုင်ပါတယ် သို့မဟုတ် အသံဖန်တီးဖို့ ခွင့်ပြုချက် ရထားပါတယ်။</span>
       </label>
       <div class="grid grid-cols-2 gap-2">
-        <button id="vcGenderMaleBtn" type="button" data-vcgender="male" class="vc-gender-btn vc-pill-active py-2 rounded-xl text-[11px] font-bold cursor-pointer">👨 ယောက်ျားလေး (Thiha)</button>
-        <button id="vcGenderFemaleBtn" type="button" data-vcgender="female" class="vc-gender-btn vc-pill-idle py-2 rounded-xl text-[11px] font-bold cursor-pointer">👩 မိန်းကလေး (Nilar)</button>
+        <button id="vcGenderMaleBtn" type="button" data-vcgender="male" class="vc-gender-btn vc-pill-active py-2 rounded-xl text-[11px] font-bold cursor-pointer">👨 ယောက်ျားလေး</button>
+        <button id="vcGenderFemaleBtn" type="button" data-vcgender="female" class="vc-gender-btn vc-pill-idle py-2 rounded-xl text-[11px] font-bold cursor-pointer">👩 မိန်းကလေး</button>
       </div>
       <div id="vcTrainProgressBox" class="hidden rounded-xl bg-[#10150d] border border-[#2c3822] p-3 space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-bold">
@@ -12778,14 +12781,14 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     <div class="px-4 py-3 border-b border-[#252b1f] flex items-center justify-between bg-amber-500/10">
       <div>
         <h4 class="text-sm font-extrabold text-amber-200">⚙️ Voice Server Control Room</h4>
-        <p class="text-[10px] text-amber-100/70">Owner တစ်ဦးတည်း · 0 ကျပ် HF Auto-Wake &amp; Colab T4</p>
+        <p class="text-[10px] text-amber-100/70">Owner တစ်ဦးတည်း · Real RVC Human Voice Clone Only (0 ကျပ်)</p>
       </div>
       <button id="vcCloseOwnerT4Btn" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-200 cursor-pointer">✕</button>
     </div>
     <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll text-xs">
       <div class="grid grid-cols-1 gap-2">
-        <a href="https://modal.com" target="_blank" rel="noopener" class="w-full py-2.5 px-3 rounded-xl font-extrabold text-[#090c06] bg-[#c3ff2e] inline-flex items-center justify-center gap-1.5">
-          ⚡ Modal.com ဖွင့်မည် (Auto-Wake T4 · $1/လ Free)
+        <a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="w-full py-2.5 px-3 rounded-xl font-extrabold text-[#090c06] bg-[#c3ff2e] inline-flex items-center justify-center gap-1.5">
+          🚀 Google Colab Free T4 ဖွင့်မည် (Real RVC · 0 ကျပ်)
         </a>
         <a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-xl font-bold text-slate-200 bg-[#1a2216] border border-[#2f3d26] inline-flex items-center justify-center gap-1.5">
           🚀 Google Colab Free T4 ဖွင့်မည် (Train ရန်)
@@ -12793,7 +12796,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       </div>
       <div class="space-y-1.5">
         <label class="text-[11px] font-bold text-slate-300">🔗 Voice Server URL (Hugging Face / trycloudflare)</label>
-        <input id="vcT4UrlInput" type="url" placeholder="https://your-name--ws-wai-hla-voice-web.modal.run" class="w-full rounded-xl bg-[#060805] border border-[#2d3624] px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#c3ff2e]" />
+        <input id="vcT4UrlInput" type="url" placeholder="https://xxxx.gradio.live" class="w-full rounded-xl bg-[#060805] border border-[#2d3624] px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#c3ff2e]" />
         <div class="grid grid-cols-2 gap-2">
           <button id="vcT4SaveSyncBtn" type="button" class="py-2 rounded-xl font-extrabold text-white bg-gradient-to-r from-emerald-600 to-teal-500 cursor-pointer">Save &amp; Auto Sync</button>
           <button id="vcT4PingBtn" type="button" class="py-2 rounded-xl font-bold bg-slate-800 border border-slate-600 text-slate-200 cursor-pointer">🟢 စမ်းသပ်မည်</button>
@@ -12846,6 +12849,89 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   let vcSelectedGender = 'male';
   let vcMediaRec = null;
   let vcRecChunks = [];
+  let vcPreviewAudioEl = null;
+  let vcPreviewPlayingId = '';
+  let vcPreviewObjUrl = '';
+
+  const VC_IDB_NAME = 'ws_wai_hla_vc_audio_v1';
+  const VC_IDB_STORE = 'samples';
+  function openVcAudioDb() {
+    return new Promise((resolve, reject) => {
+      try {
+        const req = indexedDB.open(VC_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(VC_IDB_STORE)) db.createObjectStore(VC_IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      } catch (e) { reject(e); }
+    });
+  }
+  async function saveVcAudioBlob(id, blob) {
+    if (!id || !blob) return false;
+    try {
+      const db = await openVcAudioDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(VC_IDB_STORE, 'readwrite');
+        tx.objectStore(VC_IDB_STORE).put(blob, id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (_) { return false; }
+  }
+  async function getVcAudioBlob(id) {
+    if (!id) return null;
+    try {
+      const db = await openVcAudioDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(VC_IDB_STORE, 'readonly');
+        const req = tx.objectStore(VC_IDB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) { return null; }
+  }
+  async function deleteVcAudioBlob(id) {
+    if (!id) return;
+    try {
+      const db = await openVcAudioDb();
+      const tx = db.transaction(VC_IDB_STORE, 'readwrite');
+      tx.objectStore(VC_IDB_STORE).delete(id);
+    } catch (_) {}
+  }
+  function stopVcSamplePreview() {
+    try {
+      if (vcPreviewAudioEl) { vcPreviewAudioEl.pause(); vcPreviewAudioEl.currentTime = 0; }
+      if (vcPreviewObjUrl) { URL.revokeObjectURL(vcPreviewObjUrl); vcPreviewObjUrl = ''; }
+    } catch (_) {}
+    vcPreviewPlayingId = '';
+  }
+  async function togglePlayVcSample(voiceId) {
+    if (vcPreviewPlayingId === voiceId && vcPreviewAudioEl && !vcPreviewAudioEl.paused) {
+      stopVcSamplePreview();
+      renderVoices();
+      return;
+    }
+    stopVcSamplePreview();
+    const blob = await getVcAudioBlob(voiceId);
+    if (!blob) {
+      toast('ဒီအသံကို v7.9.3 မတိုင်ခင် သိမ်းထားတာဖြစ်လို့ ဖိုင်ပြန်တင်ပေးမှ နားထောင်လို့ရပါမယ်။', 'warning');
+      return;
+    }
+    vcPreviewObjUrl = URL.createObjectURL(blob);
+    vcPreviewAudioEl = new Audio(vcPreviewObjUrl);
+    vcPreviewPlayingId = voiceId;
+    vcPreviewAudioEl.onended = () => { stopVcSamplePreview(); renderVoices(); };
+    vcPreviewAudioEl.onerror = () => { stopVcSamplePreview(); renderVoices(); toast('အသံဖိုင် ဖွင့်မရပါ။', 'error'); };
+    try {
+      await vcPreviewAudioEl.play();
+      renderVoices();
+    } catch (_) {
+      stopVcSamplePreview();
+      toast('အသံဖိုင် ဖွင့်မရပါ။', 'error');
+    }
+  }
   let spinAngle = 0;
   let spinning = false;
 
@@ -12921,15 +13007,19 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       if (!all.some(v => v.id === vcSelectedVoiceId)) vcSelectedVoiceId = all[0].id;
       box.innerHTML = all.map(v => {
         const sel = v.id === vcSelectedVoiceId;
-        return `<button type="button" data-vcid="${v.id}" class="vc-voice-card shrink-0 w-32 rounded-2xl p-2.5 text-left border cursor-pointer transition-all ${sel ? 'bg-[#172110] border-[#c3ff2e] shadow-[0_0_12px_rgba(195,255,46,0.2)]' : 'bg-[#0f130d] border-[#222c1b]'}">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-7 h-7 rounded-xl ${sel ? 'bg-[#c3ff2e] text-[#090c06]' : 'bg-[#1b2416] text-slate-300'} flex items-center justify-center text-xs font-black">ılı</span>
-            <span class="text-[9px] text-slate-400">Clone</span>
+        const playing = vcPreviewPlayingId === v.id;
+        return `<div data-vcid="${v.id}" class="vc-voice-card shrink-0 w-36 rounded-2xl p-2.5 text-left border cursor-pointer transition-all ${sel ? 'bg-[#172110] border-[#c3ff2e] shadow-[0_0_12px_rgba(195,255,46,0.2)]' : 'bg-[#0f130d] border-[#222c1b]'}">
+          <div class="flex items-center justify-between mb-2 gap-1">
+            <button type="button" data-vcplay="${v.id}" title="နားထောင်ရန်" class="w-7 h-7 rounded-xl ${playing ? 'bg-amber-400 text-[#090c06]' : (sel ? 'bg-[#c3ff2e] text-[#090c06]' : 'bg-[#1b2416] text-[#c3ff2e]')} flex items-center justify-center text-[11px] font-black cursor-pointer shrink-0">${playing ? '⏹' : '▶'}</button>
+            <span class="text-[9px] text-slate-400 truncate">${playing ? 'ဖွင့်နေ...' : 'Clone'}</span>
           </div>
           <div class="text-[11px] font-extrabold text-white truncate">${v.name}</div>
           <div class="text-[9px] text-slate-400 truncate">${v.dur || 'Custom Sample'}</div>
-        </button>`;
+        </div>`;
       }).join('');
+      box.querySelectorAll('[data-vcplay]').forEach(p => {
+        p.addEventListener('click', (e) => { e.stopPropagation(); togglePlayVcSample(p.dataset.vcplay); });
+      });
       box.querySelectorAll('.vc-voice-card').forEach(b => {
         b.addEventListener('click', () => { vcSelectedVoiceId = b.dataset.vcid; renderVoices(); });
       });
@@ -12943,24 +13033,34 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     const mgr = document.getElementById('vcSavedVoicesMgr');
     if (mgr) {
       const custom = loadJson(K_VOICES, []);
-      mgr.innerHTML = custom.length ? custom.map(v => `
+      mgr.innerHTML = custom.length ? custom.map(v => {
+        const playing = vcPreviewPlayingId === v.id;
+        return `
         <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#11160e] border border-[#242f1c]">
           <div class="min-w-0">
             <div class="font-bold text-white truncate">${v.name}</div>
             <div class="text-[9px] text-slate-400">${v.dur || 'Custom Sample'}</div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-vcplay-mgr="${v.id}" class="px-2 py-1 rounded-lg ${playing ? 'bg-amber-400 text-[#090c06]' : 'bg-[#192312] border border-[#c3ff2e]/40 text-[#c3ff2e]'} text-[10px] font-bold cursor-pointer">${playing ? '⏹' : '▶'}</button>
             <button type="button" data-vcuse="${v.id}" class="px-2 py-1 rounded-lg bg-[#c3ff2e] text-[#090c06] text-[10px] font-extrabold cursor-pointer">သုံးမယ်</button>
             <button type="button" data-vcdel="${v.id}" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] cursor-pointer">🗑</button>
           </div>
-        </div>`).join('') : '<div class="text-[10px] text-slate-500 text-center py-2">သိမ်းထားသော ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
+        </div>`;
+      }).join('') : '<div class="text-[10px] text-slate-500 text-center py-2">သိမ်းထားသော ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
+      mgr.querySelectorAll('[data-vcplay-mgr]').forEach(b => b.onclick = () => {
+        togglePlayVcSample(b.dataset.vcplayMgr);
+      });
       mgr.querySelectorAll('[data-vcuse]').forEach(b => b.onclick = () => {
         vcSelectedVoiceId = b.dataset.vcuse; renderVoices();
         document.getElementById('vcAddVoiceModal').classList.add('hidden');
         document.getElementById('vcAddVoiceModal').classList.remove('flex');
       });
-      mgr.querySelectorAll('[data-vcdel]').forEach(b => b.onclick = () => {
-        const list = loadJson(K_VOICES, []).filter(x => x.id !== b.dataset.vcdel);
+      mgr.querySelectorAll('[data-vcdel]').forEach(b => b.onclick = async () => {
+        const delId = b.dataset.vcdel;
+        if (vcPreviewPlayingId === delId) stopVcSamplePreview();
+        await deleteVcAudioBlob(delId);
+        const list = loadJson(K_VOICES, []).filter(x => x.id !== delId);
         saveJson(K_VOICES, list); renderVoices(); renderPoolAndProfile();
       });
     }
@@ -13398,17 +13498,18 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const data = await r.json();
         const hz = data?.meta?.pitch_hz ? ` · ${data.meta.pitch_hz}Hz` : '';
         const gLabel = (data?.meta?.gender || vcSelectedGender) === 'male' ? 'ကျား' : 'မ';
-        const baseEdge = (data?.meta?.gender || vcSelectedGender) === 'male' ? 'my-MM-ThihaNeural' : 'my-MM-NilarNeural';
+        const savedVid = data?.voice_id || voiceId;
+        const hasAudio = vcPendingBlob ? await saveVcAudioBlob(savedVid, vcPendingBlob) : false;
         const list = loadJson(K_VOICES, []);
         list.unshift({
-          id: data?.voice_id || voiceId,
+          id: savedVid,
           name: nm,
           dur: `✅ Trained · ${gLabel}${hz}`,
           gender: data?.meta?.gender || vcSelectedGender,
           mode: 'premium',
-          edgeVoice: baseEdge,
           trained: true,
-          builtIn: false
+          builtIn: false,
+          hasAudio
         });
         saveJson(K_VOICES, list);
         vcSelectedVoiceId = data?.voice_id || voiceId;
@@ -13425,22 +13526,26 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       }
     });
 
-    document.getElementById('vcSaveVoiceBtn')?.addEventListener('click', () => {
+    document.getElementById('vcSaveVoiceBtn')?.addEventListener('click', async () => {
       const nm = (document.getElementById('vcNewVoiceName')?.value || '').trim();
       const ok = document.getElementById('vcConsentCheck')?.checked;
       if (!nm) { toast('အသံနာမည် ထည့်ပါ။', 'warning'); return; }
       if (!ok) { toast('ခွင့်ပြုချက် Checkbox ကို အမှန်ခြစ်ပေးပါ။', 'warning'); return; }
-      const baseEdge = vcSelectedGender === 'male' ? 'my-MM-ThihaNeural' : 'my-MM-NilarNeural';
       const gLabel = vcSelectedGender === 'male' ? 'ကျား' : 'မ';
+      const newId = 'vc_' + Date.now();
+      let hasAudio = false;
+      if (vcPendingBlob) {
+        hasAudio = await saveVcAudioBlob(newId, vcPendingBlob);
+      }
       const list = loadJson(K_VOICES, []);
-      const newV = { id: 'vc_' + Date.now(), name: nm, dur: `Sample · ${gLabel}`, gender: vcSelectedGender, mode: 'premium', edgeVoice: baseEdge, trained: false, builtIn: false };
+      const newV = { id: newId, name: nm, dur: `Sample · ${gLabel}${hasAudio ? ' · ▶' : ''}`, gender: vcSelectedGender, mode: 'premium', trained: false, builtIn: false, hasAudio };
       list.unshift(newV);
       saveJson(K_VOICES, list);
       vcSelectedVoiceId = newV.id;
       document.getElementById('vcNewVoiceName').value = '';
       document.getElementById('vcConsentCheck').checked = false;
       renderVoices(); renderPoolAndProfile();
-      toast(`✅ "${nm}" အသံကို သိမ်းပြီးပါပြီ!`, 'success');
+      toast(hasAudio ? `✅ "${nm}" အသံကို သိမ်းပြီးပါပြီ! (▶ နှိပ်ပြီး ပြန်နားထောင်နိုင်ပါသည်)` : `✅ "${nm}" အသံနာမည်ကို သိမ်းပြီးပါပြီ!`, 'success');
     });
 
     // Premium Admin Chat link

@@ -1,6 +1,6 @@
 {
-  "version": "7.9.1",
+  "version": "7.9.3",
   "name": "WS Wai Hla TTS PRO",
-  "updatedAt": "2026-12-28T10:36:00+07:00",
-  "notes": "Shows exact server error details for easier debugging and displays live Modal Auto-Wake Online label."
+  "updatedAt": "2026-12-28T14:12:00+07:00",
+  "notes": "Fixed stuck update banner (APP_VERSION sync + semver check), added Voice Clone sample playback (IndexedDB + Play/Stop buttons), and removed leaked changelog text."
 }
