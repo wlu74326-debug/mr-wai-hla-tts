@@ -1,6 +1,6 @@
 {
-  "version": "7.6.4",
+  "version": "7.7.0",
   "name": "WS Wai Hla TTS PRO",
-  "updatedAt": "2026-12-27T23:38:00+07:00",
-  "notes": "Fixed header PREMIUM badge reading real sync keys, stopped Free/Premium UI flicker, added 1-tap Premium toggle button per device row, latest-only Update popup, and dynamic Free vs Premium user guides."
+  "updatedAt": "2026-12-28T07:34:00+07:00",
+  "notes": "Added dedicated Voice Clone Premium module (Lime Neon UI, +Add Voice upload/mic, Daily Spin Wheel for bonus pool, Profile stats, NO Video Download tab) and Owner-Only Free T4 Control Room with live Firestore URL sync."
 }

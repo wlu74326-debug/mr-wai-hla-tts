@@ -788,7 +788,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.6.4</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v7.7.0</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -824,6 +824,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <button id="openRecapStudioBtn" type="button" title="1GB Video/Audio → Transcript & Gemini ဘာသာပြန် Studio" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-gradient-to-r from-fuchsia-500/20 to-indigo-500/20 text-fuchsia-300 border-fuchsia-500/40 hover:border-fuchsia-400">
           <span>🎬</span>
           <span id="openRecapStudioLabel">Recap Studio</span>
+        </button>
+
+        <!-- Voice Clone Premium Button (v7.7.0) -->
+        <button id="openVoiceCloneProBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer shrink-0" style="background:rgba(163,230,53,0.14);color:#bef264;border-color:rgba(163,230,53,0.45);">
+          <span>🎙️</span>
+          <span>Voice Clone</span>
         </button>
 
         <!-- Install / App Guide Button -->
@@ -4483,7 +4489,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.6.4 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v7.7.0 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4708,7 +4714,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v7.6.4</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v7.7.0</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -4793,7 +4799,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.6.4</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.7.0</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -5001,7 +5007,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v7.6.4` : 'WS Wai Hla TTS PRO · v7.6.4';
+          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v7.7.0` : 'WS Wai Hla TTS PRO · v7.7.0';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -6184,17 +6190,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
-          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.6.4</p>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v7.7.0</p>
         </div>
         <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
-        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-500/15 via-purple-500/10 to-cyan-500/15 border border-indigo-400/35 space-y-2">
-          <h4 class="font-extrabold text-indigo-300 text-[13px]">✨ v7.6.4 အသစ်ပိုကောင်းလာသောအရာများ</h4>
+        <div class="p-3.5 rounded-2xl border space-y-2" style="background:rgba(163,230,53,0.08);border-color:rgba(163,230,53,0.35);">
+          <h4 class="font-extrabold text-[13px]" style="color:#bef264;">🎙️ v7.7.0 အသစ် — Voice Clone Premium</h4>
           <ul class="list-disc pl-4 space-y-1.5 text-slate-200 leading-relaxed">
-            <li><strong>Header Badge ချက်ချင်းပြ:</strong> <code>FREE</code> (မှိန်) နဲ့ <code>👑 PREMIUM</code> (Neon အရောင်တောက်) Badge ကို Version ဘေးမှာ တိုက်ရိုက် ချက်ချင်းပြပေးပါပြီ။</li>
-            <li><strong>မျက်နှာပြင် ပေါ်လိုက်ပျောက်လိုက် မဖြစ်တော့ပါ:</strong> Free နဲ့ Premium အကူးအပြောင်းကို တည်ငြိမ်အောင် ပြင်ဆင်ပြီး <strong>More ▾</strong> ဘား မိတ်တုတ်မိတ်တုတ် ဖြစ်တာ ရှင်းလင်းထားပါတယ်။</li>
-            <li><strong>Free &amp; Premium အသုံးပြုနည်း ခွဲပြပြီး:</strong> မိမိသုံးနေတဲ့ Key အမျိုးအစားအလိုက် လိုအပ်တဲ့ အသုံးပြုနည်းလမ်းညွှန်ကိုပဲ အတိအကျ ဖော်ပြပေးပါတယ်။</li>
+            <li><strong>Voice Clone Premium UI အသစ်:</strong> အနက်ရောင် + Lime-Yellow Neon ဒီဇိုင်းအသစ်နဲ့ <strong>① ပုံစံရွေး → ② အသံရွေး → ③ စာသားရိုက်</strong> လွယ်ကူစွာ အသံထုတ်နိုင်ပါပြီ။</li>
+            <li><strong>+ အသံသစ် ထည့်ရန်:</strong> MP3/WAV/M4A ဖိုင်တင်ခြင်း (သို့) Mic နဲ့ 10–15 စက္ကန့် ဖမ်းပြီး ကိုယ်ပိုင်အသံ သိမ်းထားနိုင်ပါပြီ။</li>
+            <li><strong>🎰 နေ့စဉ် ကံစမ်း Spin ဘီး:</strong> နေ့တိုင်း Spin လှည့်ပြီး အပို Character Pool ဆုတွေ (+1,000 မှ +30,000 လုံး) ရယူနိုင်ပါပြီ။</li>
           </ul>
         </div>
       </div>
@@ -8408,7 +8414,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.6.4) -->
+  <!-- PER-DEVICE FULL CONTROL & USAGE STATS MODAL (v7.7.0) -->
   <div id="deviceDetailModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-studio-card border border-slate-200 dark:border-studio-border rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="h-1 w-full rainbow-bar"></div>
@@ -9072,7 +9078,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.6.4');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v7.7.0');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -9095,7 +9101,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     })();
   </script>
 
-<!-- ===== v7.6.4 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
+<!-- ===== v7.7.0 ROCK-SOLID FREE TIER AUTO-LOCK ENGINE ===== -->
 <script>
 (function () {
   const LOCK_MSG = '🔒 သော့ခတ်ထားသည် · Premium Key သမားများအတွက်သာ';
@@ -9497,7 +9503,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
+<!-- ===== v7.7.0 CLEAN FREE UI + COLLAPSIBLE MORE + DYNAMIC 3,000 LIMIT ===== -->
 <script>
 (function () {
   const FREE_VOICES = new Set(['Kore', 'Charon']);
@@ -9705,7 +9711,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
+<!-- ===== v7.7.0 DEDICATED 2-STEP RECAP & TRANSCRIPT STUDIO (PREMIUM & OWNER) ===== -->
 <div id="recapStudioModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
   <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-fuchsia-500/40 bg-slate-950/95 text-slate-100 shadow-2xl overflow-hidden">
     <!-- Top bar -->
@@ -10267,7 +10273,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 STRICT OWNER-ONLY SECURITY LOCK ===== -->
+<!-- ===== v7.7.0 STRICT OWNER-ONLY SECURITY LOCK ===== -->
 <script>
 (function () {
   function isRealOwner() {
@@ -10328,7 +10334,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 TARGETED DEVICE PUSH + REAL-TIME 5S SYNC + EXACT KEY EXPIRY + AUTO WARN ===== -->
+<!-- ===== v7.7.0 TARGETED DEVICE PUSH + REAL-TIME 5S SYNC + EXACT KEY EXPIRY + AUTO WARN ===== -->
 <div id="keyExpiryWarnModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
   <div class="w-full max-w-sm rounded-2xl border border-amber-500/60 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-3 text-center">
     <div class="text-3xl">⏳</div>
@@ -10754,7 +10760,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 MASTER 3-MODE CONTROL + CHOICE DIALOG + ONLINE DOT + GHOST CLEANUP + REAL PUSH ===== -->
+<!-- ===== v7.7.0 MASTER 3-MODE CONTROL + CHOICE DIALOG + ONLINE DOT + GHOST CLEANUP + REAL PUSH ===== -->
 <div id="whMasterChoiceModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
   <div class="w-full max-w-sm rounded-2xl border border-indigo-500/50 bg-slate-950 text-slate-100 p-4 shadow-2xl space-y-3 text-center">
     <div id="whMcIcon" class="text-3xl">🎛️</div>
@@ -11247,7 +11253,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 TARGETED-FIRST BUTTON + 1-TAP GHOST/DUPLICATE CLEANER ===== -->
+<!-- ===== v7.7.0 TARGETED-FIRST BUTTON + 1-TAP GHOST/DUPLICATE CLEANER ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11325,7 +11331,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 CUSTOM SELECTED PILLS PUSH + 3-OPTION POPUP + PER-ROW ON/OFF PILL & MODE BADGE ===== -->
+<!-- ===== v7.7.0 CUSTOM SELECTED PILLS PUSH + 3-OPTION POPUP + PER-ROW ON/OFF PILL & MODE BADGE ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11493,7 +11499,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const paused = f.paused?.booleanValue === true;
         // Update status text right inside the row so Owner always sees exact state!
         const spans = btn.querySelectorAll('span');
-        /* v7.6.4: badge rendered solely by applyV761Badges() to prevent flicker */
+        /* v7.7.0: badge rendered solely by applyV761Badges() to prevent flicker */
         // Inject compact ON/OFF quick toggle beside the row
         const rowWrap = btn.parentElement;
         if (!rowWrap) return;
@@ -11536,7 +11542,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 ONE-TAP DEVICE LIVE INSPECTOR MODAL (USAGE + LIMITS + EXPIRY + FEATURES) ===== -->
+<!-- ===== v7.7.0 ONE-TAP DEVICE LIVE INSPECTOR MODAL (USAGE + LIMITS + EXPIRY + FEATURES) ===== -->
 <div id="whDeviceInspectorModal" class="fixed inset-0 z-[97] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
   <div class="w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl border border-cyan-500/50 bg-slate-950 text-slate-100 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-slate-950 via-indigo-950/60 to-cyan-950/60">
@@ -11704,7 +11710,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 PER-ROW FEATURE COUNT BADGE (X/6) + HARD API KEY SLOT LOCK ===== -->
+<!-- ===== v7.7.0 PER-ROW FEATURE COUNT BADGE (X/6) + HARD API KEY SLOT LOCK ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -11775,7 +11781,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         ];
         const openCount = paused ? 0 : feats.filter(Boolean).length;
         const badgeText = paused ? '🔒 ပိတ်' : (openCount === 6 ? '🟢 6/6' : (openCount > 0 ? `🟢 ${openCount}/6` : '🎯 0/6'));
-        /* v7.6.4: badge rendered solely by applyV761Badges() — no 6/6 group count! */
+        /* v7.7.0: badge rendered solely by applyV761Badges() — no 6/6 group count! */
       });
     } catch (_) {}
   }
@@ -11831,7 +11837,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 AUTHORITATIVE 1-BY-1 BADGE COUNTER + 6-OPTION TARGETED PUSH MODAL ===== -->
+<!-- ===== v7.7.0 AUTHORITATIVE 1-BY-1 BADGE COUNTER + 6-OPTION TARGETED PUSH MODAL ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -12169,7 +12175,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 HEADER FREE / PREMIUM / OWNER BADGE ===== -->
+<!-- ===== v7.7.0 HEADER FREE / PREMIUM / OWNER BADGE ===== -->
 <style>
   @keyframes whPremShimmer {
     0% { background-position: 0% 50%; }
@@ -12247,7 +12253,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- ===== v7.6.4 ONE-TAP PREMIUM BUTTON + TIER-SPECIFIC GUIDE + ANTI-FLICKER FIX ===== -->
+<!-- ===== v7.7.0 ONE-TAP PREMIUM BUTTON + TIER-SPECIFIC GUIDE + ANTI-FLICKER FIX ===== -->
 <script>
 (function () {
   const FB_PROJECT = 'mr-wai-hla-tts';
@@ -12447,6 +12453,833 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   window.__whUpdateHeaderAndGuide = syncAllV764;
   setTimeout(syncAllV764, 600);
   setInterval(syncAllV764, 1500);
+})();
+</script>
+
+
+<!-- ===== v7.7.0 VOICE CLONE PREMIUM (LIME NEON UI + DAILY SPIN + OWNER T4 CONTROL ROOM) ===== -->
+<style>
+  #vcProModal { font-family: inherit; }
+  .vc-card { background: #0c0f0a; border: 1px solid #22291c; }
+  .vc-lime-btn { background: #c3ff2e; color: #0b0e08; font-weight: 800; }
+  .vc-lime-btn:hover { filter: brightness(1.06); }
+  .vc-pill-active { background: #1c2414; color: #c3ff2e; border: 1px solid #c3ff2e; }
+  .vc-pill-idle { background: #111510; color: #94a3b8; border: 1px solid #232a1d; }
+  .vc-nav-active { color: #c3ff2e; }
+  .vc-nav-idle { color: #64748b; }
+  .vc-no-scroll::-webkit-scrollbar { display: none; }
+  .vc-no-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<div id="vcProModal" class="fixed inset-0 z-[95] hidden flex-col bg-[#050705] text-slate-100">
+  <!-- Top Bar -->
+  <div class="shrink-0 px-3.5 py-2.5 flex items-center justify-between border-b border-[#1c2218] bg-[#070a06]">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="vcCloseBtn" type="button" class="w-8 h-8 rounded-full bg-[#131811] border border-[#242d1e] flex items-center justify-center text-slate-200 cursor-pointer">✕</button>
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm font-extrabold tracking-tight text-white truncate">Voice Clone Pro</span>
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#c3ff2e] text-[#090c06]">PRO</span>
+        </div>
+        <div class="text-[10px] text-slate-400 flex items-center gap-1.5">
+          <span id="vcConnDot" class="inline-block w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+          <span id="vcConnTxt">T4 Server စစ်ဆေးနေသည်...</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="vcOwnerOpenT4Btn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold bg-amber-500/20 border border-amber-400/50 text-amber-200 cursor-pointer">
+        ⚙️ T4 Control
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scroll Body -->
+  <div class="flex-1 overflow-y-auto px-3.5 py-3 pb-24 space-y-3 custom-scroll">
+
+    <!-- TAB 1: GENERATE (အသံထုတ်) -->
+    <div id="vcTabGenerate" class="space-y-3">
+      <!-- Greeting + Pool Ring Card -->
+      <div class="vc-card rounded-2xl p-3 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="vcAvatarInitial" class="w-9 h-9 rounded-full bg-[#1a2214] border border-[#324024] flex items-center justify-center text-sm font-extrabold text-[#c3ff2e]">W</div>
+            <div class="min-w-0">
+              <div class="text-[10px] text-slate-400">မင်္ဂလာပါ</div>
+              <div class="flex items-center gap-1.5">
+                <span id="vcUserNameLbl" class="text-xs font-extrabold text-white truncate">User</span>
+                <span id="vcUserTierTag" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#1a2214] text-[#c3ff2e] border border-[#314021]">PRO</span>
+              </div>
+            </div>
+          </div>
+          <button id="vcQuickSpinJumpBtn" type="button" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#171e12] border border-[#c3ff2e]/40 text-[#c3ff2e] cursor-pointer">
+            🎰 ဆုယူရန်
+          </button>
+        </div>
+
+        <div class="rounded-xl p-2.5 bg-[#0f140c] border border-[#222c1b] flex items-center gap-3">
+          <div class="relative w-12 h-12 shrink-0">
+            <svg viewBox="0 0 44 44" class="w-12 h-12 -rotate-90">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#1f2918" stroke-width="4" />
+              <circle id="vcPoolRingArc" cx="22" cy="22" r="18" fill="none" stroke="#c3ff2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" />
+            </svg>
+            <span id="vcPoolRingPct" class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-[#c3ff2e]">100%</span>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] text-slate-400">ကျန်ရှိသော Character Pool</div>
+            <div id="vcPoolNumbers" class="text-sm font-extrabold text-white font-en">500,000 / 500,000 လုံး</div>
+            <div id="vcPoolDaysLbl" class="text-[10px] text-[#c3ff2e]">အသင့်သုံးနိုင်ပါသည်</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ① ပုံစံ ရွေးပါ -->
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-1.5 text-xs font-extrabold">
+          <span class="w-4 h-4 rounded-full bg-[#c3ff2e] text-[#090c06] text-[10px] flex items-center justify-center font-black">၁</span>
+          <span>ပုံစံ ရွေးပါ</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0e120c] border border-[#1f261a]">
+          <button type="button" data-vcmode="free" class="vc-mode-btn vc-pill-idle py-2 rounded-xl text-[11px] font-bold cursor-pointer">အခမဲ့ Clone</button>
+          <button type="button" data-vcmode="premium" class="vc-mode-btn vc-pill-active py-2 rounded-xl text-[11px] font-bold cursor-pointer">ပရီမီယံ</button>
+          <button type="button" data-vcmode="ai" class="vc-mode-btn vc-pill-idle py-2 rounded-xl text-[11px] font-bold cursor-pointer">AI အသံများ</button>
+        </div>
+        <p id="vcModeHint" class="text-[10px] text-slate-400">Premium Pool မှ နုတ်မယ် · T4 Voice Clone အသံအရည်အသွေး အကောင်းဆုံး</p>
+      </div>
+
+      <!-- ② အသံ ရွေးချယ်ပါ -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-extrabold">
+            <span class="w-4 h-4 rounded-full bg-[#c3ff2e] text-[#090c06] text-[10px] flex items-center justify-center font-black">၂</span>
+            <span>အသံ ရွေးချယ်ပါ</span>
+          </div>
+          <button id="vcOpenAddVoiceBtn" type="button" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border border-[#c3ff2e]/60 bg-[#182111] text-[#c3ff2e] cursor-pointer">
+            + အသံသစ် ထည့်ရန်
+          </button>
+        </div>
+        <div id="vcVoicesCarousel" class="flex gap-2 overflow-x-auto pb-1 vc-no-scroll"></div>
+        <p class="text-[10px] text-[#a3e635]">Sample အသင့်သင့် — အသံထုတ်လို့ ရပါပြီ</p>
+      </div>
+
+      <!-- ③ စာသား ရိုက်ပါ -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-1.5 text-xs font-extrabold">
+          <span class="w-4 h-4 rounded-full bg-[#c3ff2e] text-[#090c06] text-[10px] flex items-center justify-center font-black">၃</span>
+          <span>စာသား ရိုက်ပါ</span>
+        </div>
+        <div class="vc-card rounded-2xl p-3 space-y-2.5">
+          <textarea id="vcScriptInput" rows="5" placeholder="အသံထုတ်ချင်သော စာသားကို ဒီမှာ ရိုက်ထည့်ပါ (သို့) Paste လုပ်ပါ..." class="w-full rounded-xl bg-[#070a06] border border-[#222c1b] px-3 py-2.5 text-xs text-slate-100 leading-relaxed focus:outline-none focus:border-[#c3ff2e]"></textarea>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="vcCharCount" class="text-[10px] text-slate-400 font-en">0 / 30,000 လုံး</span>
+            <div class="flex items-center gap-1.5">
+              <label class="px-2 py-1 rounded-lg bg-[#141a11] border border-[#25301d] text-[10px] text-slate-200 cursor-pointer">.txt<input id="vcTxtImport" type="file" accept=".txt" class="hidden" /></label>
+              <button id="vcClearScriptBtn" type="button" class="px-2 py-1 rounded-lg bg-[#141a11] border border-[#25301d] text-[10px] text-slate-300 cursor-pointer">ဖျက်</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-300 font-bold">အသံနှုန်း</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-vcspeed="0.8" class="vc-spd-btn vc-pill-idle px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer">0.8x</button>
+              <button type="button" data-vcspeed="1.0" class="vc-spd-btn vc-pill-active px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer">1.0x</button>
+              <button type="button" data-vcspeed="1.2" class="vc-spd-btn vc-pill-idle px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer">1.2x</button>
+              <button type="button" data-vcspeed="1.5" class="vc-spd-btn vc-pill-idle px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer">1.5x</button>
+            </div>
+          </div>
+          <button id="vcGenerateBtn" type="button" class="vc-lime-btn w-full py-3 rounded-2xl text-sm shadow-lg cursor-pointer">
+            အသံ ထုတ်မယ်
+          </button>
+          <div id="vcGenStatus" class="text-[10px] text-center text-slate-400"></div>
+        </div>
+      </div>
+
+      <!-- Recent Creations -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-slate-200">လတ်တလော ဖန်တီးမှုများ</span>
+          <span id="vcHistoryCount" class="text-[10px] text-slate-400">0 ခု</span>
+        </div>
+        <div id="vcRecentList" class="space-y-1.5"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PREMIUM INFO (NO fake KBZPay!) -->
+    <div id="vcTabPremium" class="hidden space-y-3">
+      <div class="vc-card rounded-2xl p-4 space-y-2 border-[#c3ff2e]/40">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-[#c3ff2e]">💎 Voice Clone Premium</h3>
+          <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-[#c3ff2e] text-[#090c06]">PRO</span>
+        </div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          Owner မှ ခွင့်ပြုပေးထားသော Premium Key ဖြင့် <strong>Google Colab Free T4</strong> Voice Clone စနစ်ကို 0 ကျပ်ဖြင့် အပြည့်အဝ သုံးနိုင်ပါသည်။
+        </p>
+        <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-200 pt-1">
+          <li>ကိုယ်ပိုင်အသံ Sample သိမ်းဆည်းခြင်း &amp; Mic ဖမ်းခြင်း</li>
+          <li>နေ့စဉ် <strong>Spin ဘီး</strong> လှည့်ပြီး အပို Character Pool ရယူခြင်း</li>
+          <li>တစ်ခါလျှင် စာလုံး <strong>30,000</strong> အထိ အမြန်ထုတ်နိုင်ခြင်း</li>
+          <li>အရည်အသွေးမြင့် MP3 Download &amp; History သိမ်းခြင်း</li>
+        </ul>
+      </div>
+      <div class="vc-card rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-extrabold text-white">Admin ဆက်သွယ်ရန် / Pool တိုးရန်</div>
+        <button id="vcPremChatAdminBtn" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-indigo-600 to-violet-600 cursor-pointer">
+          💬 Admin နှင့် တိုက်ရိုက် Chat ပို့ရန်
+        </button>
+        <a href="https://t.me/waihla42" target="_blank" rel="noopener" class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-sky-500 to-cyan-500 inline-flex items-center justify-center">
+          ✈️ စော်ချစ်ကောင် Admin ကို ဆက်သွယ်ရန်
+        </a>
+      </div>
+    </div>
+
+    <!-- TAB 3: DAILY SPIN WHEEL (ကံစမ်း) -->
+    <div id="vcTabSpin" class="hidden space-y-3">
+      <div class="vc-card rounded-2xl p-4 text-center space-y-3">
+        <div>
+          <div class="text-[11px] text-[#c3ff2e] font-bold">နေ့စဉ် ကံစမ်း</div>
+          <h3 class="text-base font-extrabold text-white">နေ့တိုင်း လှည့်ပြီး ဆုရယူပါ</h3>
+          <p class="text-[11px] text-slate-400">လက်ရှိ Pool: <strong id="vcSpinPoolLbl" class="text-[#c3ff2e]">500,000 လုံး</strong></p>
+        </div>
+
+        <div class="relative mx-auto w-64 h-64 flex items-center justify-center">
+          <div class="absolute -top-1 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[18px] border-l-transparent border-r-transparent border-t-[#c3ff2e] drop-shadow"></div>
+          <canvas id="vcSpinCanvas" width="260" height="260" class="w-64 h-64 rounded-full"></canvas>
+          <div class="absolute w-14 h-14 rounded-full bg-[#090c06] border-2 border-[#c3ff2e] flex items-center justify-center text-[9px] font-extrabold text-[#c3ff2e] leading-tight text-center shadow-lg">နေ့စဉ်<br/>ကံစမ်း</div>
+        </div>
+
+        <button id="vcSpinBtn" type="button" class="vc-lime-btn w-full py-3 rounded-2xl text-sm cursor-pointer">
+          🎰 လှည့်မည်
+        </button>
+        <div id="vcSpinLeftLbl" class="text-[11px] text-slate-400">ယနေ့ ကျန်ရှိသော အလှည့် — 3 ကြိမ်</div>
+      </div>
+
+      <div class="vc-card rounded-2xl p-3 space-y-2">
+        <div class="text-xs font-extrabold text-slate-200">🏆 Spin ဆုမှတ်တမ်း</div>
+        <div id="vcSpinHistory" class="space-y-1.5 text-[11px]"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PROFILE (ပရိုဖိုင်) -->
+    <div id="vcTabProfile" class="hidden space-y-3">
+      <div class="vc-card rounded-2xl p-4 space-y-3 text-center">
+        <div id="vcProfAvatar" class="mx-auto w-14 h-14 rounded-full bg-[#1a2214] border-2 border-[#c3ff2e] flex items-center justify-center text-xl font-extrabold text-[#c3ff2e]">W</div>
+        <div>
+          <div id="vcProfName" class="text-sm font-extrabold text-white">User</div>
+          <div id="vcProfTier" class="text-[11px] text-[#c3ff2e]">Voice Clone Premium</div>
+        </div>
+        <div class="h-2 rounded-full bg-[#1a2214] overflow-hidden">
+          <div id="vcProfBar" class="h-full bg-[#c3ff2e]" style="width:100%;"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="rounded-xl bg-[#0f140c] border border-[#222c1b] p-2">
+            <div id="vcStatJobs" class="text-sm font-extrabold text-white font-en">0</div>
+            <div class="text-[9px] text-slate-400">ထုတ်ပြီး Job</div>
+          </div>
+          <div class="rounded-xl bg-[#0f140c] border border-[#222c1b] p-2">
+            <div id="vcStatChars" class="text-sm font-extrabold text-white font-en">0</div>
+            <div class="text-[9px] text-slate-400">ထုတ်ပြီး စာလုံး</div>
+          </div>
+          <div class="rounded-xl bg-[#0f140c] border border-[#222c1b] p-2">
+            <div id="vcStatSpin" class="text-sm font-extrabold text-[#c3ff2e] font-en">0</div>
+            <div class="text-[9px] text-slate-400">Spin ဆု</div>
+          </div>
+        </div>
+      </div>
+      <div class="vc-card rounded-2xl p-3 space-y-2 text-xs">
+        <div class="flex items-center justify-between py-1.5 border-b border-[#1c2317]">
+          <span class="text-slate-300">ကျွန်ုပ် အသံများ</span>
+          <span id="vcProfVoicesCnt" class="font-extrabold text-[#c3ff2e]">0 သံ</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-[#1c2317]">
+          <span class="text-slate-300">T4 Server အခြေအနေ</span>
+          <span id="vcProfServerState" class="font-bold text-slate-400">—</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5">
+          <span class="text-slate-300">အရောင် (Theme)</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1a2214] text-[#c3ff2e]">● Lime</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation (4 crisp tabs — NO Video Download tab!) -->
+  <div class="shrink-0 fixed bottom-0 left-0 right-0 bg-[#070a06]/95 backdrop-blur border-t border-[#1e2618] px-2 py-1.5 grid grid-cols-4 gap-1 z-[96]">
+    <button type="button" data-vctab="generate" class="vc-nav-btn vc-nav-active flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold cursor-pointer"><span class="text-base leading-none">🎙️</span><span>အသံထုတ်</span></button>
+    <button type="button" data-vctab="premium" class="vc-nav-btn vc-nav-idle flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold cursor-pointer"><span class="text-base leading-none">💎</span><span>ပရီမီယံ</span></button>
+    <button type="button" data-vctab="spin" class="vc-nav-btn vc-nav-idle flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold cursor-pointer"><span class="text-base leading-none">🎰</span><span>ကံစမ်း</span></button>
+    <button type="button" data-vctab="profile" class="vc-nav-btn vc-nav-idle flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold cursor-pointer"><span class="text-base leading-none">👤</span><span>ပရိုဖိုင်</span></button>
+  </div>
+</div>
+
+<!-- Add New Voice Sub-Modal (+ အသံသစ် ထည့်ရန်) -->
+<div id="vcAddVoiceModal" class="fixed inset-0 z-[101] hidden items-center justify-center bg-black/85 p-3">
+  <div class="w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl bg-[#0c0f0a] border border-[#2a3521] text-slate-100 overflow-hidden shadow-2xl">
+    <div class="px-4 py-3 border-b border-[#1f261a] flex items-center justify-between">
+      <h4 class="text-sm font-extrabold text-white">အသံသစ် ထည့်မယ်</h4>
+      <button id="vcCloseAddVoiceBtn" type="button" class="w-7 h-7 rounded-lg bg-[#161c12] text-slate-300 cursor-pointer">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll text-xs">
+      <p class="text-[11px] text-slate-400">တိတ်ဆိတ်တဲ့ နေရာမှာ ၁၀–၁၅ စက္ကန့်လောက် ဖတ်ပါ (MP3 · WAV · M4A · 15 MB အထိ)။</p>
+      <div class="grid grid-cols-3 gap-2">
+        <label class="col-span-2 py-3 px-3 rounded-xl border border-dashed border-[#39482c] bg-[#11160e] text-center cursor-pointer font-bold text-[#c3ff2e]">
+          📁 Sample အသံ ဖိုင်တင်ရန်
+          <input id="vcSampleFileInput" type="file" accept="audio/*" class="hidden" />
+        </label>
+        <button id="vcRecordMicBtn" type="button" class="py-3 px-2 rounded-xl border border-rose-500/40 bg-rose-500/15 text-rose-300 font-extrabold cursor-pointer">
+          ● အသံဖမ်း
+        </button>
+      </div>
+      <div id="vcPreviewBox" class="hidden rounded-xl bg-[#10150d] border border-[#2c3822] p-3 space-y-2">
+        <div class="text-[11px] font-bold text-[#c3ff2e]">Sample အသံကို ပြန်စစ်ပါ</div>
+        <audio id="vcSampleAudioPreview" controls class="w-full h-9"></audio>
+      </div>
+      <input id="vcNewVoiceName" type="text" placeholder="အသံအတွက် နာမည် (ဥပမာ — သတင်းဖတ်အသံ)" class="w-full rounded-xl bg-[#070a06] border border-[#2a3521] px-3 py-2.5 text-xs focus:outline-none focus:border-[#c3ff2e]" />
+      <input id="vcNewVoiceTranscript" type="text" placeholder="အသံထဲက စာသား အတိအကျ (ချန်ထားလို့ရ)" class="w-full rounded-xl bg-[#070a06] border border-[#2a3521] px-3 py-2 text-[11px] focus:outline-none focus:border-[#c3ff2e]" />
+      <label class="flex items-start gap-2 text-[11px] text-slate-300 cursor-pointer">
+        <input id="vcConsentCheck" type="checkbox" class="mt-0.5 accent-[#c3ff2e]" />
+        <span>ဒီအသံကို ကျွန်ုပ် ပိုင်ဆိုင်ပါတယ် သို့မဟုတ် အသံဖန်တီးဖို့ ခွင့်ပြုချက် ရထားပါတယ်။</span>
+      </label>
+      <button id="vcSaveVoiceBtn" type="button" class="vc-lime-btn w-full py-2.5 rounded-xl text-xs cursor-pointer">သိမ်းမယ်</button>
+
+      <div class="pt-2 border-t border-[#1e2618] space-y-1.5">
+        <div class="text-[11px] font-bold text-slate-300">သိမ်းပြီးသား ကိုယ်ပိုင်အသံများ</div>
+        <div id="vcSavedVoicesMgr" class="space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OWNER-ONLY T4 FREE CONTROL ROOM (HIDDEN FROM ALL NON-OWNER DEVICES!) -->
+<div id="vcOwnerT4Modal" class="fixed inset-0 z-[102] hidden items-center justify-center bg-black/85 p-3">
+  <div class="w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl bg-[#0b0e0a] border border-amber-400/50 text-slate-100 overflow-hidden shadow-2xl">
+    <div class="px-4 py-3 border-b border-[#252b1f] flex items-center justify-between bg-amber-500/10">
+      <div>
+        <h4 class="text-sm font-extrabold text-amber-200">⚙️ Voice Clone T4 Control Room</h4>
+        <p class="text-[10px] text-amber-100/70">Owner တစ်ဦးတည်းသာ မြင်ရသော အခန်း (0 ကျပ် Free T4)</p>
+      </div>
+      <button id="vcCloseOwnerT4Btn" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-200 cursor-pointer">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll text-xs">
+      <a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="w-full py-2.5 px-3 rounded-xl font-extrabold text-[#090c06] bg-[#c3ff2e] inline-flex items-center justify-center gap-1.5">
+        🚀 Google Colab Free T4 ဖွင့်မည်
+      </a>
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold text-slate-300">🔗 T4 Server URL (Gradio / trycloudflare)</label>
+        <input id="vcT4UrlInput" type="url" placeholder="https://xxxx.trycloudflare.com" class="w-full rounded-xl bg-[#060805] border border-[#2d3624] px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#c3ff2e]" />
+        <div class="grid grid-cols-2 gap-2">
+          <button id="vcT4SaveSyncBtn" type="button" class="py-2 rounded-xl font-extrabold text-white bg-gradient-to-r from-emerald-600 to-teal-500 cursor-pointer">Save &amp; Auto Sync</button>
+          <button id="vcT4PingBtn" type="button" class="py-2 rounded-xl font-bold bg-slate-800 border border-slate-600 text-slate-200 cursor-pointer">🟢 စမ်းသပ်မည်</button>
+        </div>
+        <div id="vcT4PingResult" class="text-[10px] text-slate-400"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <div class="space-y-1">
+          <label class="text-[10px] text-slate-400">Default Pool (လုံး)</label>
+          <input id="vcOwnerDefaultPool" type="number" value="500000" class="w-full rounded-xl bg-[#060805] border border-[#2d3624] px-2.5 py-1.5 text-xs" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-[10px] text-slate-400">နေ့စဉ် Spin အကြိမ်</label>
+          <input id="vcOwnerDailySpins" type="number" value="3" min="1" max="10" class="w-full rounded-xl bg-[#060805] border border-[#2d3624] px-2.5 py-1.5 text-xs" />
+        </div>
+      </div>
+      <div class="rounded-xl bg-[#11160e] border border-[#26301e] p-3 text-[10px] text-slate-300 leading-relaxed space-y-1">
+        <div class="font-bold text-[#c3ff2e]">အသုံးပြုပုံ အတိုချုံး:</div>
+        <div>1. အပေါ်က <strong>Google Colab Free T4</strong> ကိုဖွင့်ပြီး <code>RVC_Voice_Clone_Free_T4.ipynb</code> တင်ပါ။</div>
+        <div>2. Runtime → <strong>T4 GPU</strong> ရွေးပြီး Cell 1–3 Run ပါ။</div>
+        <div>3. ထွက်လာတဲ့ <code>https://xxxx.trycloudflare.com</code> ကို ဒီမှာ Paste → <strong>Save &amp; Auto Sync</strong> နှိပ်လိုက်ပါ။</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FB_PROJECT = 'mr-wai-hla-tts';
+  const FB_KEY = 'AIzaSyCfdNi07hQPqa2U0TmjyIk_yWSEFYkN5Gg';
+  const FB_BASE = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents`;
+  const K_VOICES = 'wh_vc_voices_v77';
+  const K_POOL = 'wh_vc_pool_v77';
+  const K_HIST = 'wh_vc_history_v77';
+  const K_SPIN = 'wh_vc_spin_v77';
+  const K_SPIN_HIST = 'wh_vc_spin_hist_v77';
+  const K_T4_URL = 'wh_vc_t4_url_v77';
+  const K_DAILY_SPINS = 'wh_vc_daily_spins_v77';
+
+  const DEFAULT_VOICES = [
+    { id: 'nilar', name: 'သတင်း မြန်မာ (မ)', dur: 'မြန်မာ · AI', mode: 'free', edgeVoice: 'my-MM-NilarNeural', builtIn: true },
+    { id: 'thiha', name: 'သတင်း မြန်မာ (ကျား)', dur: 'မြန်မာ · AI', mode: 'free', edgeVoice: 'my-MM-ThihaNeural', builtIn: true },
+    { id: 'en_f', name: 'နီလာ English', dur: 'English · F', mode: 'ai', edgeVoice: 'en-US-AvaNeural', builtIn: true },
+    { id: 'en_m', name: 'ဘလေ့ English', dur: 'English · M', mode: 'ai', edgeVoice: 'en-US-AndrewNeural', builtIn: true },
+    { id: 'ko_f', name: 'ဟန်ဆူ Seoul', dur: 'Korean · F', mode: 'ai', edgeVoice: 'ko-KR-SunHiNeural', builtIn: true },
+    { id: 'pt_m', name: 'သာလီတာ Rio', dur: 'Portuguese · M', mode: 'ai', edgeVoice: 'pt-BR-AntonioNeural', builtIn: true }
+  ];
+
+  const SPIN_PRIZES = [1000, 2000, 3000, 5000, 10000, 15000, 20000, 30000];
+  let vcMode = 'premium';
+  let vcSpeed = 1.0;
+  let vcSelectedVoiceId = 'nilar';
+  let vcServerOnline = false;
+  let vcPendingAudioUrl = '';
+  let vcMediaRec = null;
+  let vcRecChunks = [];
+  let spinAngle = 0;
+  let spinning = false;
+
+  function isOwnerNow() {
+    try { return !!(typeof authState !== 'undefined' && authState && authState.loggedIn && authState.isOwner === true); }
+    catch (_) { return false; }
+  }
+  function toast(m, t) { if (typeof showToast === 'function') showToast(m, t || 'info'); }
+  function loadJson(k, fb) { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fb; } catch (_) { return fb; } }
+  function saveJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+  function getPool() {
+    const p = loadJson(K_POOL, null);
+    if (p && typeof p.total === 'number') return p;
+    const init = { remaining: 500000, total: 500000, usedChars: 0, jobs: 0, spinBonus: 0 };
+    saveJson(K_POOL, init);
+    return init;
+  }
+  function getVoices() {
+    const custom = loadJson(K_VOICES, []);
+    return [...custom, ...DEFAULT_VOICES];
+  }
+  function getDailySpinState() {
+    const today = new Date().toISOString().slice(0, 10);
+    const max = Math.max(1, Number(localStorage.getItem(K_DAILY_SPINS) || 3));
+    const st = loadJson(K_SPIN, { date: today, used: 0 });
+    if (st.date !== today) return { date: today, used: 0, max };
+    return { ...st, max };
+  }
+
+  function renderPoolAndProfile() {
+    const p = getPool();
+    const pct = p.total > 0 ? Math.max(0, Math.min(100, Math.round((p.remaining / p.total) * 100))) : 0;
+    const circ = 113.1;
+    const arc = document.getElementById('vcPoolRingArc');
+    if (arc) arc.setAttribute('stroke-dashoffset', String(circ - (circ * pct) / 100));
+    const pctEl = document.getElementById('vcPoolRingPct');
+    if (pctEl) pctEl.textContent = pct + '%';
+    const numEl = document.getElementById('vcPoolNumbers');
+    if (numEl) numEl.textContent = `${p.remaining.toLocaleString()} / ${p.total.toLocaleString()} လုံး`;
+    const spPool = document.getElementById('vcSpinPoolLbl');
+    if (spPool) spPool.textContent = `${p.remaining.toLocaleString()} လုံး`;
+
+    const nm = (typeof authState !== 'undefined' && authState?.deviceName) ? authState.deviceName : (isOwnerNow() ? 'Owner' : 'User');
+    const av = nm.slice(0, 1).toUpperCase();
+    ['vcUserNameLbl', 'vcProfName'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = nm; });
+    ['vcAvatarInitial', 'vcProfAvatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = av; });
+    const bar = document.getElementById('vcProfBar'); if (bar) bar.style.width = pct + '%';
+    const sj = document.getElementById('vcStatJobs'); if (sj) sj.textContent = String(p.jobs || 0);
+    const sc = document.getElementById('vcStatChars'); if (sc) sc.textContent = (p.usedChars || 0).toLocaleString();
+    const ss = document.getElementById('vcStatSpin'); if (ss) ss.textContent = '+' + (p.spinBonus || 0).toLocaleString();
+    const vc = document.getElementById('vcProfVoicesCnt'); if (vc) vc.textContent = `${loadJson(K_VOICES, []).length} သံ`;
+    const ownBtn = document.getElementById('vcOwnerOpenT4Btn');
+    if (ownBtn) ownBtn.classList.toggle('hidden', !isOwnerNow());
+  }
+
+  function renderVoices() {
+    const box = document.getElementById('vcVoicesCarousel');
+    if (!box) return;
+    const all = getVoices();
+    box.innerHTML = all.map(v => {
+      const sel = v.id === vcSelectedVoiceId;
+      return `<button type="button" data-vcid="${v.id}" class="vc-voice-card shrink-0 w-32 rounded-2xl p-2.5 text-left border cursor-pointer transition-all ${sel ? 'bg-[#172110] border-[#c3ff2e] shadow-[0_0_12px_rgba(195,255,46,0.2)]' : 'bg-[#0f130d] border-[#222c1b]'}">
+        <div class="flex items-center justify-between mb-2">
+          <span class="w-7 h-7 rounded-xl ${sel ? 'bg-[#c3ff2e] text-[#090c06]' : 'bg-[#1b2416] text-slate-300'} flex items-center justify-center text-xs font-black">ılı</span>
+          <span class="text-[9px] text-slate-400">${v.builtIn ? 'AI' : 'Clone'}</span>
+        </div>
+        <div class="text-[11px] font-extrabold text-white truncate">${v.name}</div>
+        <div class="text-[9px] text-slate-400 truncate">${v.dur || 'Sample'}</div>
+      </button>`;
+    }).join('');
+    box.querySelectorAll('.vc-voice-card').forEach(b => {
+      b.addEventListener('click', () => { vcSelectedVoiceId = b.dataset.vcid; renderVoices(); });
+    });
+
+    const mgr = document.getElementById('vcSavedVoicesMgr');
+    if (mgr) {
+      const custom = loadJson(K_VOICES, []);
+      mgr.innerHTML = custom.length ? custom.map(v => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#11160e] border border-[#242f1c]">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">${v.name}</div>
+            <div class="text-[9px] text-slate-400">${v.dur || 'Custom Sample'}</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-vcuse="${v.id}" class="px-2 py-1 rounded-lg bg-[#c3ff2e] text-[#090c06] text-[10px] font-extrabold cursor-pointer">သုံးမယ်</button>
+            <button type="button" data-vcdel="${v.id}" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] cursor-pointer">🗑</button>
+          </div>
+        </div>`).join('') : '<div class="text-[10px] text-slate-500 text-center py-2">သိမ်းထားသော ကိုယ်ပိုင်အသံ မရှိသေးပါ</div>';
+      mgr.querySelectorAll('[data-vcuse]').forEach(b => b.onclick = () => {
+        vcSelectedVoiceId = b.dataset.vcuse; renderVoices();
+        document.getElementById('vcAddVoiceModal').classList.add('hidden');
+        document.getElementById('vcAddVoiceModal').classList.remove('flex');
+      });
+      mgr.querySelectorAll('[data-vcdel]').forEach(b => b.onclick = () => {
+        const list = loadJson(K_VOICES, []).filter(x => x.id !== b.dataset.vcdel);
+        saveJson(K_VOICES, list); renderVoices(); renderPoolAndProfile();
+      });
+    }
+  }
+
+  function renderHistory() {
+    const hist = loadJson(K_HIST, []);
+    const box = document.getElementById('vcRecentList');
+    const cnt = document.getElementById('vcHistoryCount');
+    if (cnt) cnt.textContent = `${hist.length} ခု`;
+    if (!box) return;
+    box.innerHTML = hist.length ? hist.slice(0, 12).map(h => `
+      <div class="vc-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold text-white truncate">${h.title}</div>
+          <div class="text-[9px] text-slate-400">${h.voiceName} · ${h.chars} လုံး · ${h.time}</div>
+        </div>
+        ${h.url ? `<a href="${h.url}" download="voice-clone.mp3" class="px-2 py-1 rounded-lg bg-[#192312] border border-[#c3ff2e]/40 text-[#c3ff2e] text-[10px] font-bold shrink-0">⬇</a>` : ''}
+      </div>`).join('') : '<div class="text-[10px] text-slate-500 text-center py-3">ထုတ်ပြီးသား အသံဖိုင် မရှိသေးပါ</div>';
+  }
+
+  // Daily Spin Wheel Canvas
+  function drawSpinWheel() {
+    const c = document.getElementById('vcSpinCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const w = c.width, r = w / 2 - 4, cx = w / 2, cy = w / 2;
+    const n = SPIN_PRIZES.length;
+    const step = (2 * Math.PI) / n;
+    ctx.clearRect(0, 0, w, w);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(spinAngle);
+    for (let i = 0; i < n; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, r, i * step, (i + 1) * step);
+      ctx.closePath();
+      ctx.fillStyle = i % 2 === 0 ? '#c3ff2e' : '#141a10';
+      ctx.fill();
+      ctx.strokeStyle = '#070a06';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.rotate(i * step + step / 2);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = i % 2 === 0 ? '#090c06' : '#e2e8f0';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`+${(SPIN_PRIZES[i] / 1000)}K`, r - 14, 4);
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#2d3b21';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+
+  function renderSpinInfo() {
+    const st = getDailySpinState();
+    const rem = Math.max(0, st.max - st.used);
+    const lbl = document.getElementById('vcSpinLeftLbl');
+    if (lbl) lbl.textContent = `ယနေ့ ကျန်ရှိသော အလှည့် — ${rem} ကြိမ်`;
+    const btn = document.getElementById('vcSpinBtn');
+    if (btn) btn.disabled = rem <= 0 || spinning;
+    const h = loadJson(K_SPIN_HIST, []);
+    const hb = document.getElementById('vcSpinHistory');
+    if (hb) hb.innerHTML = h.length ? h.slice(0, 8).map(x => `
+      <div class="flex items-center justify-between py-1 border-b border-[#1c2317]">
+        <span class="text-slate-300">${x.date}</span>
+        <span class="font-extrabold text-[#c3ff2e]">+${x.prize.toLocaleString()} လုံး</span>
+      </div>`).join('') : '<div class="text-slate-500 text-center py-2">Spin ဆုမှတ်တမ်း မရှိသေးပါ</div>';
+  }
+
+  async function syncT4UrlFromFirestore() {
+    try {
+      const r = await fetch(`${FB_BASE}/config/global?key=${FB_KEY}`, { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      const url = d.fields?.voiceCloneUrl?.stringValue || '';
+      const ds = Number(d.fields?.vcDailySpins?.integerValue || 0);
+      if (url) localStorage.setItem(K_T4_URL, url);
+      if (ds > 0) localStorage.setItem(K_DAILY_SPINS, String(ds));
+      const inp = document.getElementById('vcT4UrlInput');
+      if (inp && !inp.value && url) inp.value = url;
+      pingT4(url, true);
+    } catch (_) {}
+  }
+
+  async function pingT4(url, silent) {
+    const clean = String(url || localStorage.getItem(K_T4_URL) || '').trim().replace(/\/+$/, '');
+    const dot = document.getElementById('vcConnDot');
+    const txt = document.getElementById('vcConnTxt');
+    const pState = document.getElementById('vcProfServerState');
+    const pRes = document.getElementById('vcT4PingResult');
+    if (!clean) {
+      vcServerOnline = false;
+      if (dot) dot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-slate-500';
+      if (txt) txt.textContent = 'T4 Server မချိတ်ရသေးပါ';
+      if (pState) pState.textContent = 'Offline';
+      if (!silent && pRes) pRes.textContent = 'URL ထည့်ပေးပါ။';
+      return false;
+    }
+    try {
+      const ctrl = new AbortController();
+      const to = setTimeout(() => ctrl.abort(), 4500);
+      const r = await fetch(`${clean}/health`, { signal: ctrl.signal });
+      clearTimeout(to);
+      vcServerOnline = r.ok;
+    } catch (_) {
+      vcServerOnline = false;
+    }
+    if (dot) dot.className = vcServerOnline ? 'inline-block w-1.5 h-1.5 rounded-full bg-[#c3ff2e] shadow-[0_0_6px_#c3ff2e]' : 'inline-block w-1.5 h-1.5 rounded-full bg-rose-500';
+    if (txt) txt.textContent = vcServerOnline ? 'T4 Free Server Online' : 'T4 Server Offline (Colab ဖွင့်ရန်လို)';
+    if (pState) pState.textContent = vcServerOnline ? '🟢 Online' : '🔴 Offline';
+    if (!silent && pRes) pRes.textContent = vcServerOnline ? '✅ T4 Server အောင်မြင်စွာ ချိတ်ဆက်ပြီးပါပြီ!' : '❌ ချိတ်မရပါ — Colab T4 Run ထားလား စစ်ပေးပါ။';
+    return vcServerOnline;
+  }
+
+  function switchTab(tab) {
+    ['generate', 'premium', 'spin', 'profile'].forEach(t => {
+      const sec = document.getElementById('vcTab' + t.charAt(0).toUpperCase() + t.slice(1));
+      if (sec) sec.classList.toggle('hidden', t !== tab);
+    });
+    document.querySelectorAll('.vc-nav-btn').forEach(b => {
+      const active = b.dataset.vctab === tab;
+      b.className = `vc-nav-btn ${active ? 'vc-nav-active' : 'vc-nav-idle'} flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold cursor-pointer`;
+    });
+    if (tab === 'spin') { drawSpinWheel(); renderSpinInfo(); }
+  }
+
+  function bindAll() {
+    document.getElementById('openVoiceCloneProBtn')?.addEventListener('click', () => {
+      const m = document.getElementById('vcProModal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+      renderPoolAndProfile(); renderVoices(); renderHistory(); drawSpinWheel(); renderSpinInfo();
+      syncT4UrlFromFirestore();
+    });
+    document.getElementById('vcCloseBtn')?.addEventListener('click', () => {
+      const m = document.getElementById('vcProModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    });
+    document.querySelectorAll('.vc-nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.vctab)));
+    document.getElementById('vcQuickSpinJumpBtn')?.addEventListener('click', () => switchTab('spin'));
+
+    // Mode pills
+    document.querySelectorAll('.vc-mode-btn').forEach(b => b.addEventListener('click', () => {
+      vcMode = b.dataset.vcmode;
+      document.querySelectorAll('.vc-mode-btn').forEach(x => x.className = `vc-mode-btn ${x === b ? 'vc-pill-active' : 'vc-pill-idle'} py-2 rounded-xl text-[11px] font-bold cursor-pointer`);
+      const hints = {
+        free: 'အခမဲ့ Clone — အခြေခံ မြန်မာ/AI အသံများဖြင့် စမ်းသပ်ထုတ်နိုင်ပါသည်',
+        premium: 'Premium Pool မှ နုတ်မယ် · T4 Voice Clone အသံအရည်အသွေး အကောင်းဆုံး',
+        ai: 'AI အသံများ — မြန်မာ/English/Korean/Portuguese စုံလင်စွာ ထုတ်နိုင်ပါသည်'
+      };
+      const h = document.getElementById('vcModeHint'); if (h) h.textContent = hints[vcMode] || '';
+    }));
+
+    // Speed pills
+    document.querySelectorAll('.vc-spd-btn').forEach(b => b.addEventListener('click', () => {
+      vcSpeed = parseFloat(b.dataset.vcspeed || '1.0');
+      document.querySelectorAll('.vc-spd-btn').forEach(x => x.className = `vc-spd-btn ${x === b ? 'vc-pill-active' : 'vc-pill-idle'} px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer`);
+    }));
+
+    // Script input & .txt import
+    const inp = document.getElementById('vcScriptInput');
+    const updCnt = () => {
+      const len = (inp?.value || '').length;
+      const el = document.getElementById('vcCharCount');
+      if (el) el.textContent = `${len.toLocaleString()} / 30,000 လုံး`;
+    };
+    inp?.addEventListener('input', updCnt);
+    document.getElementById('vcClearScriptBtn')?.addEventListener('click', () => { if (inp) inp.value = ''; updCnt(); });
+    document.getElementById('vcTxtImport')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const fr = new FileReader();
+      fr.onload = () => { if (inp) inp.value = String(fr.result || '').slice(0, 30000); updCnt(); };
+      fr.readAsText(f);
+    });
+
+    // Generate Audio via T4 Free Server
+    document.getElementById('vcGenerateBtn')?.addEventListener('click', async () => {
+      const text = (inp?.value || '').trim();
+      const st = document.getElementById('vcGenStatus');
+      if (!text) { toast('အသံထုတ်မည့် စာသားကို အရင်ရိုက်ပါ။', 'warning'); return; }
+      const p = getPool();
+      if (p.remaining < text.length) { toast('Character Pool မလုံလောက်ပါ — Spin လှည့်ပါ သို့မဟုတ် Admin ကို ဆက်သွယ်ပါ။', 'warning'); return; }
+      const t4 = String(localStorage.getItem(K_T4_URL) || '').trim().replace(/\/+$/, '');
+      if (!t4) {
+        if (st) st.textContent = '⚠️ Owner မှ T4 Free Server URL မချိတ်ရသေးပါ။';
+        toast('T4 Server မချိတ်ရသေးပါ။', 'warning');
+        return;
+      }
+      const voice = getVoices().find(v => v.id === vcSelectedVoiceId) || DEFAULT_VOICES[0];
+      const gBtn = document.getElementById('vcGenerateBtn');
+      if (gBtn) { gBtn.disabled = true; gBtn.textContent = 'အသံထုတ်နေပါသည်...'; }
+      if (st) st.textContent = '🔄 Colab Free T4 ဆီသို့ ပို့နေပါသည်...';
+      try {
+        const fd = new FormData();
+        fd.append('text', text);
+        fd.append('voice', voice.edgeVoice || voice.id);
+        fd.append('speed', String(vcSpeed));
+        fd.append('mode', vcMode);
+        fd.append('voice_name', voice.name);
+        const r = await fetch(`${t4}/clone`, { method: 'POST', body: fd });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const blob = await r.blob();
+        const url = URL.createObjectURL(blob);
+        p.remaining = Math.max(0, p.remaining - text.length);
+        p.usedChars = (p.usedChars || 0) + text.length;
+        p.jobs = (p.jobs || 0) + 1;
+        saveJson(K_POOL, p);
+        const hist = loadJson(K_HIST, []);
+        hist.unshift({ title: text.slice(0, 36), voiceName: voice.name, chars: text.length, time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), url });
+        saveJson(K_HIST, hist.slice(0, 20));
+        renderPoolAndProfile(); renderHistory();
+        if (st) st.innerHTML = `<audio src="${url}" controls autoplay class="w-full h-9 mt-2"></audio>`;
+        toast('✅ Voice Clone အသံထုတ်ပြီးပါပြီ!', 'success');
+      } catch (err) {
+        if (st) st.textContent = '❌ T4 Server ချိတ်မရပါ — Colab ဖွင့်ထားလား စစ်ပေးပါ။';
+        toast('T4 Server Error: ' + err.message, 'error');
+      } finally {
+        if (gBtn) { gBtn.disabled = false; gBtn.textContent = 'အသံ ထုတ်မယ်'; }
+      }
+    });
+
+    // Daily Spin Wheel
+    document.getElementById('vcSpinBtn')?.addEventListener('click', () => {
+      if (spinning) return;
+      const st = getDailySpinState();
+      if (st.used >= st.max) { toast('ယနေ့ Spin အလှည့် ကုန်သွားပါပြီ။', 'warning'); return; }
+      spinning = true;
+      const idx = Math.floor(Math.random() * SPIN_PRIZES.length);
+      const prize = SPIN_PRIZES[idx];
+      const n = SPIN_PRIZES.length;
+      const step = (2 * Math.PI) / n;
+      const targetAngle = (2 * Math.PI * 5) + (-Math.PI / 2 - (idx * step + step / 2));
+      const start = spinAngle % (2 * Math.PI);
+      const delta = targetAngle - start;
+      const t0 = performance.now(), dur = 3600;
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - k, 3);
+        spinAngle = start + delta * ease;
+        drawSpinWheel();
+        if (k < 1) { requestAnimationFrame(tick); return; }
+        spinning = false;
+        st.used += 1;
+        saveJson(K_SPIN, { date: st.date, used: st.used });
+        const p = getPool();
+        p.remaining += prize; p.total += prize; p.spinBonus = (p.spinBonus || 0) + prize;
+        saveJson(K_POOL, p);
+        const sh = loadJson(K_SPIN_HIST, []);
+        sh.unshift({ date: new Date().toLocaleString('en-GB', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }), prize });
+        saveJson(K_SPIN_HIST, sh.slice(0, 20));
+        renderPoolAndProfile(); renderSpinInfo();
+        toast(`🎉 ဂုဏ်ယူပါတယ်! +${prize.toLocaleString()} လုံး ရရှိပါပြီ!`, 'success');
+      };
+      requestAnimationFrame(tick);
+    });
+
+    // Add Voice Sub-Modal
+    document.getElementById('vcOpenAddVoiceBtn')?.addEventListener('click', () => {
+      document.getElementById('vcAddVoiceModal').classList.remove('hidden');
+      document.getElementById('vcAddVoiceModal').classList.add('flex');
+    });
+    document.getElementById('vcCloseAddVoiceBtn')?.addEventListener('click', () => {
+      document.getElementById('vcAddVoiceModal').classList.add('hidden');
+      document.getElementById('vcAddVoiceModal').classList.remove('flex');
+    });
+    document.getElementById('vcSampleFileInput')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      if (f.size > 15 * 1024 * 1024) { toast('15 MB ထက်မကြီးရပါ။', 'warning'); return; }
+      vcPendingAudioUrl = URL.createObjectURL(f);
+      const pv = document.getElementById('vcSampleAudioPreview');
+      if (pv) pv.src = vcPendingAudioUrl;
+      document.getElementById('vcPreviewBox')?.classList.remove('hidden');
+    });
+    document.getElementById('vcRecordMicBtn')?.addEventListener('click', async () => {
+      const rb = document.getElementById('vcRecordMicBtn');
+      if (vcMediaRec && vcMediaRec.state === 'recording') {
+        vcMediaRec.stop();
+        if (rb) rb.textContent = '● အသံဖမ်း';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        vcRecChunks = [];
+        vcMediaRec = new MediaRecorder(stream);
+        vcMediaRec.ondataavailable = e => { if (e.data.size > 0) vcRecChunks.push(e.data); };
+        vcMediaRec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(vcRecChunks, { type: 'audio/webm' });
+          vcPendingAudioUrl = URL.createObjectURL(blob);
+          const pv = document.getElementById('vcSampleAudioPreview');
+          if (pv) pv.src = vcPendingAudioUrl;
+          document.getElementById('vcPreviewBox')?.classList.remove('hidden');
+        };
+        vcMediaRec.start();
+        if (rb) rb.textContent = '⏹ ရပ်မည်';
+      } catch (_) { toast('Mic ခွင့်ပြုချက် မရပါ။', 'error'); }
+    });
+    document.getElementById('vcSaveVoiceBtn')?.addEventListener('click', () => {
+      const nm = (document.getElementById('vcNewVoiceName')?.value || '').trim();
+      const ok = document.getElementById('vcConsentCheck')?.checked;
+      if (!nm) { toast('အသံနာမည် ထည့်ပါ။', 'warning'); return; }
+      if (!ok) { toast('ခွင့်ပြုချက် Checkbox ကို အမှန်ခြစ်ပေးပါ။', 'warning'); return; }
+      const list = loadJson(K_VOICES, []);
+      const newV = { id: 'vc_' + Date.now(), name: nm, dur: 'Custom Sample', mode: 'premium', edgeVoice: 'my-MM-NilarNeural', builtIn: false };
+      list.unshift(newV);
+      saveJson(K_VOICES, list);
+      vcSelectedVoiceId = newV.id;
+      document.getElementById('vcNewVoiceName').value = '';
+      document.getElementById('vcConsentCheck').checked = false;
+      renderVoices(); renderPoolAndProfile();
+      toast(`✅ "${nm}" အသံကို သိမ်းပြီးပါပြီ!`, 'success');
+    });
+
+    // Premium Admin Chat link
+    document.getElementById('vcPremChatAdminBtn')?.addEventListener('click', () => {
+      document.getElementById('openAdminChatBtn')?.click();
+    });
+
+    // Owner-Only T4 Control Room
+    document.getElementById('vcOwnerOpenT4Btn')?.addEventListener('click', () => {
+      if (!isOwnerNow()) return;
+      const inpUrl = document.getElementById('vcT4UrlInput');
+      if (inpUrl) inpUrl.value = localStorage.getItem(K_T4_URL) || '';
+      document.getElementById('vcOwnerT4Modal').classList.remove('hidden');
+      document.getElementById('vcOwnerT4Modal').classList.add('flex');
+    });
+    document.getElementById('vcCloseOwnerT4Btn')?.addEventListener('click', () => {
+      document.getElementById('vcOwnerT4Modal').classList.add('hidden');
+      document.getElementById('vcOwnerT4Modal').classList.remove('flex');
+    });
+    document.getElementById('vcT4PingBtn')?.addEventListener('click', () => {
+      pingT4(document.getElementById('vcT4UrlInput')?.value || '', false);
+    });
+    document.getElementById('vcT4SaveSyncBtn')?.addEventListener('click', async () => {
+      if (!isOwnerNow()) return;
+      const url = String(document.getElementById('vcT4UrlInput')?.value || '').trim().replace(/\/+$/, '');
+      const spins = Math.max(1, Number(document.getElementById('vcOwnerDailySpins')?.value || 3));
+      localStorage.setItem(K_T4_URL, url);
+      localStorage.setItem(K_DAILY_SPINS, String(spins));
+      try {
+        const r = await fetch(`${FB_BASE}/config/global?updateMask.fieldPaths=voiceCloneUrl&updateMask.fieldPaths=vcDailySpins&key=${FB_KEY}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { voiceCloneUrl: { stringValue: url }, vcDailySpins: { integerValue: String(spins) } } })
+        });
+        if (r.ok) {
+          toast('✅ T4 URL ကို Device အားလုံးဆီ Auto Sync လွှတ်ပြီးပါပြီ!', 'success');
+          pingT4(url, false);
+        } else toast('Firestore Save မရပါ။', 'error');
+      } catch (_) { toast('အင်တာနက် စစ်ပေးပါ။', 'error'); }
+    });
+  }
+
+  bindAll();
+  renderPoolAndProfile();
+  drawSpinWheel();
 })();
 </script>
 
