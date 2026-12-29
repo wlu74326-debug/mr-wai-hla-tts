@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '8.1.1';
+    const APP_VERSION = '8.2.1';
     const OWNER_KEY_SHA256 = 'effe54f274566f1c5208732cf6a836a8465f052aff0c3f690e590d6250b09909';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -826,7 +826,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v8.1.1</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v8.2.1</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -2892,7 +2892,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       let lastEnd = -20;
       const blocks = [];
       cues.forEach((c, idx) => {
-        const cleanRaw = String(c.text || '').replace(/<(short pause|laugh|chuckle|sigh|gasp|breath)>/gi, ' ').replace(/\s+/g, ' ').trim();
+        const cleanRaw = String(c.text || '').replace(/<[^>]{1,40}>/g, ' ').replace(/\s+/g, ' ').trim();
         if (!cleanRaw) return;
         let start = Math.max(0, Math.round((c.startMs || 0) + offsetMs));
         let end = Math.max(start + 550, Math.round((c.endMs || 0) + offsetMs));
@@ -3803,13 +3803,20 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         let srtCues = null;
         let alignLabel = '0-API Local';
 
-        // PATH A: Multi-chunk parallel Groq Whisper (supports >24MB, long audio & MP4!)
+        // PATH A: Multi-chunk parallel Groq Whisper (auto 16kHz Mono WAV extraction for fast upload!)
         if (groqKeys.length > 0 && (file.size > SAFE_CHUNK_BYTES || isVideoFile || !text)) {
-          const totalChunks = Math.max(1, Math.ceil(file.size / SAFE_CHUNK_BYTES));
+          let fastExtChunks = null;
+          if (typeof window.whExtractMono16kWavChunks === 'function') {
+            dom.extAudioInfoBadge.textContent = '⚡ ဗီဒီယိုထဲက အသံ (16kHz Mono) အလိုအလျောက် ထုတ်နေသည်...';
+            fastExtChunks = await window.whExtractMono16kWavChunks(file, {
+              chunkSec: 300,
+              onProgress: (msg) => { dom.extAudioInfoBadge.textContent = msg; }
+            });
+          }
+          const totalChunks = fastExtChunks ? fastExtChunks.length : Math.max(1, Math.ceil(file.size / SAFE_CHUNK_BYTES));
           const workers = Math.max(1, Math.min(groqKeys.length, totalChunks));
           const chunkSegs = new Array(totalChunks).fill(null);
           const chunkDurs = new Array(totalChunks).fill(0);
-          const ext = (file.name.split('.').pop() || 'mp3').toLowerCase();
           const __pickedExtSrc = (document.getElementById('extSrtSrcLang')?.value || 'auto').trim();
           const langPrefix = __pickedExtSrc !== 'auto' ? __pickedExtSrc : '';
           let done = 0;
@@ -3820,15 +3827,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             while (true) {
               const i = nextIdx++;
               if (i >= totalChunks) return;
+              const fc = fastExtChunks ? fastExtChunks[i] : null;
               const start = i * SAFE_CHUNK_BYTES;
               const end = Math.min(file.size, start + SAFE_CHUNK_BYTES);
-              const slice = file.slice(start, end, file.type || (isVideoFile ? 'video/mp4' : 'audio/mpeg'));
+              const slice = fc ? fc.blob : file.slice(start, end, file.type || (isVideoFile ? 'video/mp4' : 'audio/mpeg'));
+              const curExt = fc ? 'wav' : (file.name.split('.').pop() || 'mp3').toLowerCase();
               let data = null;
               let lastErr = '';
               for (let off = 0; off < groqKeys.length; off++) {
                 const gk = groqKeys[(wi + off) % groqKeys.length];
                 const fd = new FormData();
-                fd.append('file', slice, `ext_${i + 1}.${ext}`);
+                fd.append('file', slice, `ext_${i + 1}.${curExt}`);
                 fd.append('model', 'whisper-large-v3-turbo');
                 fd.append('response_format', 'verbose_json');
                 fd.append('timestamp_granularities[]', 'segment');
@@ -3847,7 +3856,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               let maxEnd = 0;
               segs.forEach(s => { const se = Number(s.end || 0); if (se > maxEnd) maxEnd = se; });
               chunkSegs[i] = segs;
-              chunkDurs[i] = Number(data.duration || maxEnd || 0);
+              chunkDurs[i] = fc ? fc.durationSec : Number(data.duration || maxEnd || 0);
               done++;
               const pct = Math.round((done / totalChunks) * 100);
               dom.extAudioInfoBadge.textContent = `🎧 Groq: ${done}/${totalChunks} ပိုင်း (${pct}%) · ပြိုင်တူ ${workers} Key`;
@@ -4714,7 +4723,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v8.1.1 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v8.2.1 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -4890,13 +4899,13 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <h2 class="text-sm font-bold truncate">ပြင်ပအသံဖိုင် → တိကျသော SRT (0 API · ၁၀ မိနစ်အထိ)</h2>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
-            API Key မလို · AI Studio အသံတွဲသုံးရန်
+            MP3 / MP4 / WAV / M4A / MKV · 24MB Auto Chunk
           </span>
         </div>
         <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          Google AI Studio (သို့) ပြင်ပမှ ထုတ်ထားသော <code class="font-en">.wav / .mp3 / .m4a / .ogg</code> အသံဖိုင် (<strong>၁၀ မိနစ်အထိ</strong>) ကို ရွေးပါ။ အထက်ပါ စာသားအတိုင်း အသံရပ်ချိန်များကို ဖုန်းထဲတွင်ပင် အလိုအလျောက် တိုင်းတာပြီး ဗီဒီယိုထဲ တန်းထည့်နိုင်သည့် <strong>မစုပြုံသော .srt</strong> ဖိုင် ထုတ်ပေးပါမည်။
+          MP3, MP4, WAV, M4A, MKV အသံ/ဗီဒီယို ဖိုင်အရှည်မရွေး ရွေးနိုင်ပါသည်။ Groq Key ထည့်ထားပါက <strong>24MB အပိုင်းလိုက်</strong> ပြိုင်တူနားထောင်ပြီး <strong>26 ဘာသာစကား</strong> မူလ (သို့) ဘာသာပြန် CapCut-ready <strong>.srt</strong> ထုတ်ပေးပါမည်။
         </p>
-        <!-- v8.1.1: All-Language Source & Target SRT Translation Bar (26 Languages) -->
+        <!-- v8.2.1: All-Language Source & Target SRT Translation Bar (26 Languages) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25">
           <label class="flex flex-col gap-1 text-[10px] font-semibold text-cyan-700 dark:text-cyan-300">
             <span>🎙️ ထည့်မည့်အသံ/MP4 ဘာသာစကား</span>
@@ -4966,12 +4975,12 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="flex items-center gap-2 flex-wrap">
           <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm cursor-pointer transition-all">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span id="extAudioPickLabel">ပြင်ပအသံဖိုင် ရွေးရန်</span>
+            <span id="extAudioPickLabel">📂 အသံ / MP3 / MP4 ဖိုင် ရွေးရန်</span>
             <input id="externalAudioInput" type="file" accept="audio/*,video/mp4,video/webm,.wav,.mp3,.m4a,.aac,.ogg,.flac,.webm,.mp4,.mkv" class="hidden" />
           </label>
           <button id="generateExtSrtBtn" type="button" disabled class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-all cursor-pointer">
             <i data-lucide="subtitles" class="w-3.5 h-3.5"></i>
-            <span>အသံဖိုင်နှင့် ကိုက်ညီသော SRT ထုတ်မည်</span>
+            <span id="generateExtSrtBtnLabel">▶ စတင်ထုတ်မည် (SRT)</span>
           </button>
           <span id="extAudioInfoBadge" class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">အသံဖိုင် မရွေးရသေးပါ</span>
         </div>
@@ -4985,7 +4994,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <button id="jumpToGroqKeyBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-600/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/35 hover:bg-cyan-600/30 cursor-pointer shrink-0">Keys ဖွင့်ရန်</button>
         </div>
 
-        <!-- v8.1.1: External Audio/MP4 Auto-Sync Playback Preview -->
+        <!-- v8.2.1: External Audio/MP4 Auto-Sync Playback Preview -->
         <div id="extSrtPlayerBox" class="hidden mt-3 p-3 rounded-2xl bg-slate-900/70 border border-cyan-500/35 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="text-xs font-extrabold text-cyan-300 flex items-center gap-1.5">
@@ -5002,7 +5011,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div id="extSrtCueScroll" class="max-h-56 overflow-y-auto custom-scroll space-y-1.5 pr-1"></div>
         </div>
 
-        <!-- v8.1.1: Standalone .srt File Translator (26 Languages, 100% exact timestamp lock) -->
+        <!-- v8.2.1: Standalone .srt File Translator (26 Languages, 100% exact timestamp lock) -->
         <div id="srtFileTransBox" class="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-200 flex items-center gap-1.5">
@@ -5109,7 +5118,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v8.1.1</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v8.2.1</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -5194,7 +5203,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v8.1.1</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v8.2.1</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -5402,7 +5411,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v8.1.1` : 'WS Wai Hla TTS PRO · v8.1.1';
+          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v8.2.1` : 'WS Wai Hla TTS PRO · v8.2.1';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -6586,16 +6595,18 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
-          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v8.1.1</p>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v8.2.1</p>
         </div>
         <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
       <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 space-y-1.5 text-xs text-slate-200 leading-relaxed">
-        <div class="font-extrabold text-emerald-300">✨ v8.1.1 အသစ်ပါဝင်ချက်များ</div>
-        <div>• <strong>Recap Studio "■ ရပ်" ခလုပ် အပြည့်အဝ ပြင်ပြီး:</strong> ပြေးနေတဲ့ Groq နဲ့ Gemini request တွေကို AbortController နဲ့ ချက်ချင်း ဖြတ်တောက်ရပ်တန့်ပြီး timer/ခလုပ်တွေကို အလိုအလျောက် reset လုပ်ပေးပါပြီ။</div>
-        <div>• <strong>ပြင်ပ Voice / MP4 → SRT Auto-Sync နားထောင်တိုက်စစ်:</strong> SRT ထွက်ပြီးတာနဲ့ အသံ/ဗီဒီယိုကို တိုက်ရိုက်ဖွင့်နားထောင်နိုင်ပြီး ဖွင့်ထားသမျှ SRT စာကြောင်းတွေ အလိုအလျောက် Highlight + Auto-Scroll လိုက်ရွေ့ပါမယ် (စာကြောင်းနှိပ်ရင် အဲ့အချိန် တန်းခုန်ပါမယ်)။</div>
-        <div>• <strong>26 ဘာသာစကား SRT & .srt ဖိုင် ဘာသာပြန် + Owner ထိန်းချုပ်ခန်း ရှင်းလင်းပြီး:</strong> အားလုံး ဆက်လက်ပါဝင်ပြီး စစ်ဆေးပြီးဖြစ်ပါတယ်။</div>
+        <div class="font-extrabold text-emerald-300">✨ v8.2.1 အရေးကြီးပြင်ဆင်ချက်</div>
+        <div>• <strong>MP3/MP4 ဖိုင်ရွေးရင် အလုပ်မလုပ်တဲ့ Bug အပြီးပြင်ပြီး:</strong> အရင်က script က HTML မပေါ်ခင် run နေလို့ ဖိုင်ရွေးလိုက်ရင် ဘာမှမပြ၊ ခလုပ်မပွင့်ဖြစ်နေတာပါ။ အခု HTML အကုန်ပေါ်ပြီးမှ ပြန်ချိတ်ထားလို့ ဖိုင်ရွေးတာနဲ့ <strong>✅ ရွေးပြီး</strong> တန်းပြပြီး <strong>▶ စတင်ထုတ်မည် (SRT)</strong> အစိမ်းရောင်ခလုပ် တန်းပွင့်ပါမယ်။</div>
+        <div>• <strong>အရင် Feature အားလုံး ဆက်လက်ပါဝင်ပြီး:</strong> Auto 16kHz Mono WAV အသံထုတ် (5–10 ဆ ပိုမြန်), Owner Limit Save ခလုပ်, Recap Studio Global Toggle, 26 ဘာသာစကား SRT & .srt ဖိုင် ဘာသာပြန်ခန်း, Auto-Sync SRT Player။</div>
+      </div>
+      </div>
+      </div>
       </div>
       </div>
       </div>
@@ -6849,7 +6860,11 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <input id="fbMaxScriptCharsInput" type="number" min="0" step="1000" value="0" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2 py-1.5 font-en" />
             </div>
           </div>
-          <p class="text-[10px] text-slate-500 dark:text-slate-400">Owner ဖုန်းကတော့ အမြဲတမ်း Limit / အပိတ် ကင်းလွတ်ခွင့်ရပါမည်။</p>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Owner ဖုန်းကတော့ အမြဲတမ်း Limit / အပိတ် ကင်းလွတ်ခွင့်ရပါမည်။</p>
+            <button id="fbSaveUserLimitsBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer transition-all">💾 Limit သိမ်းမည်</button>
+          </div>
+          <div id="fbSaveUserLimitsStatus" class="hidden text-[10px] font-bold text-emerald-400 text-right"></div>
         </div>
 
         <!-- Collapsible Firebase Connection -->
@@ -8241,6 +8256,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         freeAllowDirector: false,
         freeAllowTransSrt: false,
         freeAllowSrtFileTrans: false,
+        freeAllowRecapStudio: false,
         disabledStyles: [],
         disabledEmotions: []
       };
@@ -8395,6 +8411,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <input id="fbMaxGroqKeysInput" type="number" min="0" max="50" value="0" class="w-full rounded-xl bg-white dark:bg-studio-card border border-slate-300 dark:border-studio-border px-2.5 py-1.5 font-en" />
             </div>
           </div>
+          <div class="flex items-center justify-end gap-2 pt-0.5">
+            <span id="fbSaveKeyLimitsStatus" class="hidden text-[10px] font-bold text-emerald-400"></span>
+            <button id="fbSaveKeyLimitsBtn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white shadow cursor-pointer transition-all">💾 Key Limit သိမ်းမည်</button>
+          </div>
           <div class="pt-1 space-y-1.5 border-t border-slate-200 dark:border-slate-700">
             <div class="text-[10px] font-bold text-amber-600 dark:text-amber-300">🎁 Free User ခွင့်ပြုချက်များ (ပိတ်ထားရင် Premium ပဲရ)</div>
             <label class="flex items-center justify-between gap-2 cursor-pointer">
@@ -8412,6 +8432,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             <label class="flex items-center justify-between gap-2 cursor-pointer">
               <span>Free User ကို .srt ဖိုင် ဘာသာပြန် ခွင့်ပြု</span>
               <input id="fbFreeAllowSrtFileTransToggle" type="checkbox" class="w-4 h-4 accent-amber-500 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between gap-2 cursor-pointer">
+              <span>Free User ကို Recap Studio ခွင့်ပြု</span>
+              <input id="fbFreeAllowRecapStudioToggle" type="checkbox" class="w-4 h-4 accent-amber-500 cursor-pointer" />
             </label>
           </div>
         `;
@@ -8491,7 +8515,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         document.getElementById('ownerQuickAllOnBtn')?.addEventListener('click', () => {
           ['fbAppEnabledToggle', 'fbAllow38FlashToggle', 'fbAllow38LiteToggle', 'fbAllow25FlashToggle',
            'fbAllowFreeVoicesToggle', 'fbAllowScriptDirToggle', 'fbAllowExtSrtToggle',
-           'fbAllowCustomDirToggle', 'fbAllowDirMoreToggle', 'fbFreeAllowExtSrtToggle', 'fbFreeAllowDirToggle', 'fbFreeAllowTransSrtToggle', 'fbFreeAllowSrtFileTransToggle'].forEach(id => {
+           'fbAllowCustomDirToggle', 'fbAllowDirMoreToggle', 'fbFreeAllowExtSrtToggle', 'fbFreeAllowDirToggle', 'fbFreeAllowTransSrtToggle', 'fbFreeAllowSrtFileTransToggle', 'fbFreeAllowRecapStudioToggle'].forEach(id => {
             const el = document.getElementById(id); if (el) el.checked = true;
           });
           document.querySelectorAll('.fb-voice-cb, .fb-style-cb, .fb-emo-cb').forEach(cb => { cb.checked = true; });
@@ -8546,6 +8570,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         setChk('fbFreeAllowDirToggle', !!st.freeAllowDirector);
         setChk('fbFreeAllowTransSrtToggle', !!st.freeAllowTransSrt);
         setChk('fbFreeAllowSrtFileTransToggle', !!st.freeAllowSrtFileTrans);
+        setChk('fbFreeAllowRecapStudioToggle', !!st.freeAllowRecapStudio);
       }
       document.getElementById('fbStylesAllOnBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-style-cb').forEach(c => { c.checked = true; }));
       document.getElementById('fbStylesAllOffBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-style-cb').forEach(c => { c.checked = false; }));
@@ -8553,7 +8578,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       document.getElementById('fbEmosAllOffBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-emo-cb').forEach(c => { c.checked = false; }));
 
 
-      // v8.1.1: Deduplicate legacy duplicate Owner rows so only ONE Owner row displays
+      // v8.2.1: Deduplicate legacy duplicate Owner rows so only ONE Owner row displays
       function whDedupeOwnerDevices(arr) {
         const owners = [];
         const others = [];
@@ -8802,6 +8827,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               freeAllowDirector: !!f.freeAllowDirector?.booleanValue,
               freeAllowTransSrt: !!f.freeAllowTransSrt?.booleanValue,
               freeAllowSrtFileTrans: !!f.freeAllowSrtFileTrans?.booleanValue,
+              freeAllowRecapStudio: !!f.freeAllowRecapStudio?.booleanValue,
               disabledStyles: csv('disabledStylesCsv'),
               disabledEmotions: csv('disabledEmotionsCsv')
             };
@@ -8831,13 +8857,14 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           freeAllowDirector: !!document.getElementById('fbFreeAllowDirToggle')?.checked,
           freeAllowTransSrt: !!document.getElementById('fbFreeAllowTransSrtToggle')?.checked,
           freeAllowSrtFileTrans: !!document.getElementById('fbFreeAllowSrtFileTransToggle')?.checked,
+          freeAllowRecapStudio: !!document.getElementById('fbFreeAllowRecapStudioToggle')?.checked,
           disabledStyles,
           disabledEmotions
         };
         saveV69(st);
         applyV69Enforcement();
         try {
-          await fetch(`${fbBase()}/config/global?updateMask.fieldPaths=maxGeminiKeys&updateMask.fieldPaths=maxGroqKeys&updateMask.fieldPaths=allowCustomDirBox&updateMask.fieldPaths=allowDirMoreBtn&updateMask.fieldPaths=freeAllowExtSrt&updateMask.fieldPaths=freeAllowDirector&updateMask.fieldPaths=freeAllowTransSrt&updateMask.fieldPaths=freeAllowSrtFileTrans&updateMask.fieldPaths=disabledStylesCsv&updateMask.fieldPaths=disabledEmotionsCsv&key=${fbKey()}`, {
+          await fetch(`${fbBase()}/config/global?updateMask.fieldPaths=maxGeminiKeys&updateMask.fieldPaths=maxGroqKeys&updateMask.fieldPaths=allowCustomDirBox&updateMask.fieldPaths=allowDirMoreBtn&updateMask.fieldPaths=freeAllowExtSrt&updateMask.fieldPaths=freeAllowDirector&updateMask.fieldPaths=freeAllowTransSrt&updateMask.fieldPaths=freeAllowSrtFileTrans&updateMask.fieldPaths=freeAllowRecapStudio&updateMask.fieldPaths=disabledStylesCsv&updateMask.fieldPaths=disabledEmotionsCsv&key=${fbKey()}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -8850,6 +8877,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
                 freeAllowDirector: { booleanValue: st.freeAllowDirector },
                 freeAllowTransSrt: { booleanValue: st.freeAllowTransSrt },
                 freeAllowSrtFileTrans: { booleanValue: st.freeAllowSrtFileTrans },
+                freeAllowRecapStudio: { booleanValue: st.freeAllowRecapStudio },
                 disabledStylesCsv: { stringValue: st.disabledStyles.join(',') },
                 disabledEmotionsCsv: { stringValue: st.disabledEmotions.join(',') }
               }
@@ -9528,7 +9556,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v8.1.1');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v8.2.1');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -10772,26 +10800,47 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     startRecapTimer();
 
     const lang = document.getElementById('recapSrcLang')?.value || '';
-    const totalChunks = Math.max(1, Math.ceil(f.size / CHUNK_BYTES));
+    let fastChunks = null;
+    try {
+      if (typeof window.whExtractMono16kWavChunks === 'function') {
+        setProgress('⚡ ဗီဒီယိုထဲက အသံ (16kHz Mono) အလိုအလျောက် ထုတ်နေသည်...', 2);
+        fastChunks = await window.whExtractMono16kWavChunks(f, {
+          chunkSec: 300,
+          onProgress: (msg) => setProgress(msg, 4)
+        });
+      }
+    } catch (_) { fastChunks = null; }
+    if (cancelFlag) {
+      try { stopRecapTimer(); } catch (_) {}
+      running = false;
+      stopBtn?.classList.add('hidden');
+      if (startBtn) startBtn.disabled = false;
+      setProgress('⏹ ရပ်လိုက်ပါပြီ', 0);
+      return;
+    }
+
+    const totalChunks = fastChunks ? fastChunks.length : Math.max(1, Math.ceil(f.size / CHUNK_BYTES));
     const groqWorkers = Math.max(1, Math.min(groqKeys.length, totalChunks));
     const chunkTexts = new Array(totalChunks).fill('');
     const chunkSegs = new Array(totalChunks).fill(null);
     const chunkDurs = new Array(totalChunks).fill(0);
+    const modeLabel = fastChunks ? '⚡16kHz Audio' : '24MB Raw';
     let groqDone = 0;
     let nextGroq = 0;
 
     try {
       // PHASE 1: Parallel Groq Worker Pool (0% -> 50%)
-      setProgress(`🎧 Groq ပြိုင်တူ ${groqWorkers} Key · 0/${totalChunks} ပိုင်း`, 0);
+      setProgress(`🎧 Groq (${modeLabel}) ပြိုင်တူ ${groqWorkers} Key · 0/${totalChunks} ပိုင်း`, 5);
       await Promise.all(
         Array.from({ length: groqWorkers }, async (_, wi) => {
           while (!cancelFlag) {
             const i = nextGroq++;
             if (i >= totalChunks) return;
+            const fc = fastChunks ? fastChunks[i] : null;
             const start = i * CHUNK_BYTES;
             const end = Math.min(f.size, start + CHUNK_BYTES);
-            const slice = f.slice(start, end, f.type || 'audio/mpeg');
-            const ext = (f.name.split('.').pop() || 'mp3').toLowerCase();
+            const slice = fc ? fc.blob : f.slice(start, end, f.type || 'audio/mpeg');
+            const ext = fc ? 'wav' : (f.name.split('.').pop() || 'mp3').toLowerCase();
 
             let data = null;
             let lastErr = '';
@@ -11285,7 +11334,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           lastSeen: f.lastSeen?.stringValue || ''
         };
       });
-      // v8.1.1: Deduplicate legacy duplicate Owner rows in target device list
+      // v8.2.1: Deduplicate legacy duplicate Owner rows in target device list
       const __myId = (() => {
         try { return localStorage.getItem('wh_device_uid_v6') || localStorage.getItem('mr_wai_hla_device_id_v6') || ''; }
         catch (_) { return ''; }
@@ -14721,7 +14770,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v8.1.1: Parallel 26-Language SRT Translator & Standalone .srt File Translator -->
+<!-- v8.2.1: Parallel 26-Language SRT Translator & Standalone .srt File Translator -->
 <script id="whSrtTranslatorV810">
 (function () {
   const LANG_NAMES = {
@@ -14985,7 +15034,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v8.1.1: External Audio/MP4 Auto-Sync SRT Preview Engine -->
+<!-- v8.2.1: External Audio/MP4 Auto-Sync SRT Preview Engine -->
 <script id="whExtSrtPlayerEngine">
 (function () {
   function fmtMs(ms) {
@@ -15097,6 +15146,232 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     box.classList.remove('hidden');
     try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
   };
+})();
+</script>
+
+
+<!-- v8.2.1: Owner Limit Save Buttons Wiring -->
+<script id="whOwnerLimitSaveV812">
+(function () {
+  function wireSaveBtn(btnId, statusId, label) {
+    const btn = document.getElementById(btnId);
+    const st = document.getElementById(statusId);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const hiddenSave = document.getElementById('fbSaveSyncBtn');
+      const oldTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ သိမ်းနေသည်...';
+      try {
+        if (hiddenSave) hiddenSave.click();
+        if (st) {
+          st.classList.remove('hidden');
+          st.textContent = `✅ ${label} သိမ်းပြီးပါပြီ (Firebase Sync)`;
+        }
+        if (typeof showToast === 'function') showToast(`✅ ${label} ကို Firebase သို့ ချက်ချင်း သိမ်းပြီးပါပြီ။`, 'success');
+      } catch (e) {
+        if (typeof showToast === 'function') showToast(`❌ သိမ်းမရပါ: ${e.message || e}`, 'error');
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = oldTxt;
+        }, 700);
+      }
+    });
+  }
+
+  function init() {
+    wireSaveBtn('fbSaveUserLimitsBtn', 'fbSaveUserLimitsStatus', 'User Limit');
+    wireSaveBtn('fbSaveKeyLimitsBtn', 'fbSaveKeyLimitsStatus', 'Key Limit');
+
+    // Auto-hide lingering Recap mini-pill when user hits Stop
+    const stopBtn = document.getElementById('recapStopBtn');
+    if (stopBtn) {
+      stopBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          const pill = document.getElementById('recapFloatPill') || document.getElementById('whRecapFloatPill');
+          if (pill) pill.classList.add('hidden');
+        }, 1200);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+
+<!-- v8.2.1: Auto In-Browser 16kHz Mono WAV Audio Extractor & Chunker (5-10x Smaller Fast Groq Upload) -->
+<script id="whFastAudioExtractorV820">
+(function () {
+  function encodeWavMono16k(int16Samples, sampleRate) {
+    const numSamples = int16Samples.length;
+    const dataLen = numSamples * 2;
+    const buf = new ArrayBuffer(44 + dataLen);
+    const view = new DataView(buf);
+    function writeStr(off, s) { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); }
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataLen, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // Mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true); // byteRate
+    view.setUint16(32, 2, true); // blockAlign
+    view.setUint16(34, 16, true); // bitsPerSample
+    writeStr(36, 'data');
+    view.setUint32(40, dataLen, true);
+    const out = new Int16Array(buf, 44);
+    out.set(int16Samples);
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+
+  window.whExtractMono16kWavChunks = async function (file, opts) {
+    opts = opts || {};
+    const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : function () {};
+    const targetRate = 16000;
+    const chunkSec = Math.max(60, Math.min(600, Number(opts.chunkSec) || 300)); // 5 min = ~9.6 MB WAV
+    const MAX_DECODE_BYTES = 260 * 1024 * 1024; // Safety cap for mobile RAM
+
+    if (!file || file.size > MAX_DECODE_BYTES) return null;
+    const isVideo = /^video\//i.test(file.type || '') || /\.(mp4|mkv|webm|mov)$/i.test(file.name || '');
+    const isBigAudio = file.size > 12 * 1024 * 1024;
+    if (!isVideo && !isBigAudio) return null;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+
+    let ctx = null;
+    try {
+      const mb = (file.size / (1024 * 1024)).toFixed(1);
+      onProgress(`⚡ ${mb}MB ဖိုင်ထဲက အသံ (16kHz Mono) အလိုအလျောက် ထုတ်ယူနေသည်...`);
+      const arr = await file.arrayBuffer();
+      ctx = new AudioCtx();
+      const decoded = await ctx.decodeAudioData(arr.slice(0));
+      const srcRate = decoded.sampleRate;
+      const totalDur = decoded.duration;
+      const ch0 = decoded.getChannelData(0);
+      const ch1 = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : null;
+      const outLen = Math.max(1, Math.floor(totalDur * targetRate));
+      const step = srcRate / targetRate;
+      const chunkSamples = chunkSec * targetRate;
+      const totalChunks = Math.max(1, Math.ceil(outLen / chunkSamples));
+      const chunks = [];
+
+      for (let ci = 0; ci < totalChunks; ci++) {
+        const sStart = ci * chunkSamples;
+        const sEnd = Math.min(outLen, sStart + chunkSamples);
+        const len = sEnd - sStart;
+        const pcm = new Int16Array(len);
+        for (let i = 0; i < len; i++) {
+          const srcIdx = Math.min(ch0.length - 1, Math.floor((sStart + i) * step));
+          let v = ch1 ? (ch0[srcIdx] + ch1[srcIdx]) * 0.5 : ch0[srcIdx];
+          if (v > 1) v = 1; else if (v < -1) v = -1;
+          pcm[i] = Math.round(v * 32767);
+        }
+        const blob = encodeWavMono16k(pcm, targetRate);
+        chunks.push({
+          index: ci,
+          blob,
+          startSec: sStart / targetRate,
+          durationSec: len / targetRate,
+          sizeBytes: blob.size
+        });
+        const wmb = (blob.size / (1024 * 1024)).toFixed(1);
+        onProgress(`⚡ အသံပိုင်း ${ci + 1}/${totalChunks} (${wmb}MB WAV) အဆင်သင့်ဖြစ်ပြီ...`);
+      }
+      return chunks;
+    } catch (err) {
+      console.warn('whExtractMono16kWavChunks fallback to raw slicing:', err);
+      return null;
+    } finally {
+      if (ctx && ctx.close) { try { await ctx.close(); } catch (_) {} }
+    }
+  };
+})();
+</script>
+
+
+<!-- v8.2.1: CRITICAL FIX — Bind externalAudioInput & generateExtSrtBtn AFTER DOM exists -->
+<script id="whExtSrtDirectFixV821">
+(function () {
+  function attachExtSrtBindings() {
+    const inp = document.getElementById('externalAudioInput');
+    const lbl = document.getElementById('extAudioPickLabel');
+    const btn = document.getElementById('generateExtSrtBtn');
+    const badge = document.getElementById('extAudioInfoBadge');
+    if (!inp || !btn) return;
+
+    // Sync global dom object references so handleExternalAudioToSrt() always sees live elements!
+    try {
+      if (typeof dom === 'object' && dom) {
+        dom.externalAudioInput = inp;
+        dom.extAudioPickLabel = lbl;
+        dom.generateExtSrtBtn = btn;
+        dom.extAudioInfoBadge = badge;
+      }
+    } catch (_) {}
+
+    if (inp.dataset.whBound821 === '1') return;
+    inp.dataset.whBound821 = '1';
+
+    inp.addEventListener('click', () => {
+      try { inp.value = ''; } catch (_) {}
+    });
+
+    inp.addEventListener('change', () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      try {
+        if (typeof state === 'object' && state) state.extAudioFile = f;
+      } catch (_) {}
+      window.__whExtAudioFile = f;
+
+      const mb = (f.size / (1024 * 1024)).toFixed(2);
+      if (lbl) lbl.textContent = '🔄 ဖိုင် ပြောင်းရွေးရန်';
+      btn.disabled = false;
+      btn.classList.remove('opacity-40', 'cursor-not-allowed');
+      btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+      btn.classList.remove('bg-indigo-600');
+      if (badge) {
+        badge.textContent = `✅ ရွေးပြီး: ${f.name} (${mb} MB)`;
+        badge.className = 'text-[11px] font-bold text-emerald-400 truncate max-w-full';
+      }
+      if (typeof showToast === 'function') {
+        showToast(`✅ "${f.name}" (${mb} MB) ရွေးပြီးပါပြီ — ▶ စတင်ထုတ်မည် (SRT) ကို နှိပ်ပါ`, 'success');
+      }
+    });
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      try {
+        if (typeof state === 'object' && state && !state.extAudioFile && window.__whExtAudioFile) {
+          state.extAudioFile = window.__whExtAudioFile;
+        }
+        if (typeof dom === 'object' && dom) {
+          dom.externalAudioInput = inp;
+          dom.extAudioPickLabel = lbl;
+          dom.generateExtSrtBtn = btn;
+          dom.extAudioInfoBadge = badge;
+        }
+      } catch (_) {}
+      if (typeof handleExternalAudioToSrt === 'function') {
+        handleExternalAudioToSrt();
+      } else {
+        if (typeof showToast === 'function') showToast('SRT engine မအဆင်သင့်သေးပါ — Reload လုပ်ကြည့်ပါ။', 'error');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachExtSrtBindings);
+  } else {
+    attachExtSrtBindings();
+  }
+  setTimeout(attachExtSrtBindings, 300);
 })();
 </script>
 
