@@ -1,22 +1,10 @@
-/index.html
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate
 
 /sw.js
   Content-Type: application/javascript; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate
 
-/manifest.json
-  Content-Type: application/manifest+json; charset=utf-8
+/index.html
   Cache-Control: public, max-age=0, must-revalidate
-
-/version.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/app.config.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/revoked.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: no-store, max-age=0, must-revalidate
