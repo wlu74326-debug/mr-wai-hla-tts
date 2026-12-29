@@ -706,7 +706,7 @@ textarea { min-height: 74px; resize: vertical; }
 .nudge-row { display: flex; gap: 6px; align-items: center; }
 .nudge-row .btn { flex: 1; }
 
-/* v9.1.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
+/* v9.2.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
 .owner-badge {
   display: inline-flex; align-items: center; gap: 3px;
   font-size: 10px; font-weight: 800; color: #fbbf24;
@@ -782,7 +782,7 @@ textarea { min-height: 74px; resize: vertical; }
 .cap-box { background: var(--input); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 
 
-/* v9.1.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
+/* v9.2.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
 .mode-strip { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px; scrollbar-width: none; }
 .mode-strip::-webkit-scrollbar { display: none; }
 .mode-tab { flex: 0 0 auto !important; padding: 8px 12px !important; font-size: 12.5px !important; }
@@ -882,7 +882,7 @@ textarea { min-height: 74px; resize: vertical; }
         </div>
         <div style="display:flex; flex-direction:column; line-height:1.08; min-width:0;">
           <strong style="font-size:13.5px; white-space:nowrap;">Wai Hla</strong>
-          <span class="ver-sub" id="topVerBadge">v9.1.0</span>
+          <span class="ver-sub" id="topVerBadge">v9.2.0</span>
         </div>
       </div>
       <div class="topbar-right hidden" id="topbarControls" style="gap:6px; flex-shrink:0;">
@@ -917,7 +917,7 @@ textarea { min-height: 74px; resize: vertical; }
         <div class="login-icon">
           <img src="./icon-192.png" alt="Wai Hla Recap" />
         </div>
-        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v9.1.0</span></h1>
+        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v9.2.0</span></h1>
         <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
         <div class="field">
           <label for="loginKeyInput">Access Key</label>
@@ -1093,7 +1093,7 @@ textarea { min-height: 74px; resize: vertical; }
             <div class="field">
               <label>အမြန်နှုန်း (Speed)</label>
               <div class="slider-row">
-                <input type="range" id="voiceSpeedSlider" min="0.9" max="1.5" step="0.05" value="1.0" />
+                <input type="range" id="voiceSpeedSlider" min="0.75" max="1.5" step="0.05" value="1.0" />
                 <span class="slider-val" id="voiceSpeedVal">1.00x</span>
               </div>
             </div>
@@ -1131,8 +1131,7 @@ textarea { min-height: 74px; resize: vertical; }
             </div>
             <input class="input" id="voiceSearchInput" placeholder="🔍 အသံအမည် သို့မဟုတ် ပုံစံ ရှာရန်..." />
             <div class="voice-filter-strip" id="voiceFilterStrip">
-              <button class="vchip active" data-vf="all">အားလုံး (38)</button>
-              <button class="vchip" data-vf="free">🆓 Free (6)</button>
+              <button class="vchip active" data-vf="all">အားလုံး (32)</button>
               <button class="vchip" data-vf="female">အမျိုးသမီး (15)</button>
               <button class="vchip" data-vf="male">အမျိုးသား (23)</button>
               <button class="vchip" data-vf="news">သတင်း</button>
@@ -1437,9 +1436,9 @@ textarea { min-height: 74px; resize: vertical; }
   <div class="toast" id="toastBox"></div>
 
   <script>
-// Wai Hla Recap v9.1.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
+// Wai Hla Recap v9.2.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
 (function () {
-  const APP_VERSION = "9.1.0";
+  const APP_VERSION = "9.2.0";
   const OWNER_KEY_HASH = "e3f726e00c88c4046a789b74042a2aad40962dc294b94470bab97f8253f9454c";
   const KEY_SIGN_SALT = "WHR_SIGN_V3_STUDIO_991";
 
@@ -1527,9 +1526,9 @@ textarea { min-height: 74px; resize: vertical; }
     groqModel: "whisper-large-v3-turbo",
     geminiScriptModel: "gemini-3.5-flash-lite",
     geminiTtsModel: "gemini-3.8-flash-tts",
-    chunkSeconds: 10,
+    chunkSeconds: 180,
     latestVersion: APP_VERSION,
-    updateNote: "v9.1.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
+    updateNote: "v9.2.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
   };
 
   function defaultEditConfig() {
@@ -1720,6 +1719,7 @@ textarea { min-height: 74px; resize: vertical; }
 
   function getOwnerConfig() {
     const c = { ...DEFAULT_OWNER_CONFIG, ...load(KEYS.OWNER_CONFIG, {}) };
+    if (!c.chunkSeconds || Number(c.chunkSeconds) < 60) { c.chunkSeconds = 180; }
     if (!c.geminiScriptModel || c.geminiScriptModel === "gemini-2.5-flash") {
       c.geminiScriptModel = "gemini-3.5-flash-lite";
     }
@@ -1867,7 +1867,7 @@ textarea { min-height: 74px; resize: vertical; }
   }
 
 
-  // v9.1.0 Usage Stats (permanent across updates)
+  // v9.2.0 Usage Stats (permanent across updates)
   const STATS_KEY = "whr_stats_perm";
   function getStats() {
     return load(STATS_KEY, { voiceRuns: 0, logins: 0, charsGenerated: 0, deviceName: "My Device" });
@@ -1932,7 +1932,7 @@ textarea { min-height: 74px; resize: vertical; }
 
 </script>
 <script>
-// Wai Hla Recap v9.1.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
+// Wai Hla Recap v9.2.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
 (function () {
   function sleep(ms) {
     return new Promise((r) => setTimeout(r, ms));
@@ -2210,7 +2210,7 @@ textarea { min-height: 74px; resize: vertical; }
     }
     let extracted;
     try {
-      const chunkSec = Math.max(5, Number(settings.chunkSeconds || 10));
+      const chunkSec = Math.max(5, Number(settings.chunkSeconds || 180));
       extracted = await extractAudioChunksFromFile(fileOrBlob, chunkSec, (msg) => onChunk && onChunk(0, 1, msg));
     } catch {
       throw new Error(
@@ -2498,7 +2498,7 @@ Rules:
   }
 
   async function generateScriptByChunks({ project, transcript, settings, onProgress, onChunkDone, onWait, signal }) {
-    const chunkSec = Math.max(5, Number(settings.chunkSeconds || 10));
+    const chunkSec = Math.max(5, Number(settings.chunkSeconds || 180));
     const chunks = splitTranscriptIntoChunks(transcript, chunkSec);
     if (!chunks.length) {
       return await generateScriptWithGemini({ project, transcript, keyFrames: [], settings, onProgress, onWait, signal });
@@ -2641,7 +2641,7 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v9.1.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
+// Wai Hla Recap v9.2.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
 (function () {
   let getProject = () => null;
   let savePatch = () => {};
@@ -3317,7 +3317,7 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v9.1.0 — Main Controller (95% Reference Video 2 Structure)
+// Wai Hla Recap v9.2.0 — Main Controller (95% Reference Video 2 Structure)
 (function () {
   const S = window.WHRStore;
   const API = window.WHRApi;
@@ -3333,13 +3333,6 @@ ${src}`;
   let waitingSW = null;
 
   const VOICES = [
-    // 6 Free Edge TTS Neural Voices (TeamAlpha Recap Screenshot)
-    { id: "Thiha", name: "Thiha · သီဟ", gender: "male", tier: "free", edgeVoice: "my-MM-ThihaNeural", cats: ["recap", "story", "news"], col: "#10b981", desc: "Free · မြန်မာ အမျိုးသား (Edge TTS)" },
-    { id: "Nilar", name: "Nilar · နီလာ", gender: "female", tier: "free", edgeVoice: "my-MM-NilarNeural", cats: ["recap", "story", "news"], col: "#059669", desc: "Free · မြန်မာ အမျိုးသမီး (Edge TTS)" },
-    { id: "William", name: "William · ဝီလျံ", gender: "male", tier: "free", edgeVoice: "en-AU-WilliamMultilingualNeural", cats: ["recap", "news"], col: "#0d9488", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
-    { id: "Andrew", name: "Andrew · အန်ဒရူး", gender: "male", tier: "free", edgeVoice: "en-US-AndrewMultilingualNeural", cats: ["recap", "story"], col: "#14b8a6", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
-    { id: "Brian", name: "Brian · ဘရိုင်ယန်", gender: "male", tier: "free", edgeVoice: "en-US-BrianMultilingualNeural", cats: ["recap", "news"], col: "#0f766e", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
-    { id: "Hyunsu", name: "Hyunsu · ဟွန်ဆူး", gender: "male", tier: "free", edgeVoice: "ko-KR-HyunsuMultilingualNeural", cats: ["recap", "story"], col: "#047857", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
     // 14 Female Gemini TTS Voices
     { id: "Kore", name: "Kore · ကိုရီ", gender: "female", cats: ["news", "recap"], col: "#6366f1", desc: "ကြည်လင်ပြတ်သား · သတင်း၊ ကြော်ငြာ" },
     { id: "Zephyr", name: "Zephyr · ဇက်ဖာ", gender: "female", cats: ["recap"], col: "#06b6d4", desc: "လန်းဆန်းတက်ကြွ · Vlog၊ ကြော်ငြာ" },
@@ -3509,7 +3502,7 @@ ${src}`;
       groqModel: cfg.groqModel || "whisper-large-v3-turbo",
       geminiScriptModel: cfg.geminiScriptModel || "gemini-3.5-flash-lite",
       geminiTtsModel: cfg.geminiTtsModel || "gemini-3.8-flash-tts",
-      chunkSeconds: Number(document.getElementById("setChunkSecSelect")?.value || cfg.chunkSeconds || 10),
+      chunkSeconds: Number(document.getElementById("setChunkSecSelect")?.value || cfg.chunkSeconds || 180),
     };
   }
 
@@ -3686,7 +3679,7 @@ ${src}`;
     });
   }
 
-  // v9.1.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
+  // v9.2.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
   const SAMPLE_DB = "whr_voice_samples_v1";
   function openSampleDb() {
     return new Promise((res, rej) => {
@@ -3887,7 +3880,7 @@ ${src}`;
       const stageLbl = (pNow?.mode === "dubbing" || pNow?.mode === "subtitle") ? "ဘာသာပြန်" : "Script ရေး";
       let segments;
       if (transcript && transcript.includes("[")) {
-        setProgress(stageLbl, `${stageLbl}: စတင်နေပါတယ် (${st.chunkSeconds || 10}s/ပိုင်း)...`, 0, 1, 45, elapsed(), null);
+        setProgress(stageLbl, `${stageLbl}: စတင်နေပါတယ် (${st.chunkSeconds || 180}s/ပိုင်း)...`, 0, 1, 45, elapsed(), null);
         segments = await API.generateScriptByChunks({
           project: pNow, transcript, settings: st, signal: jobAbort.signal,
           onProgress: (idx, tot, msg) => setProgress(stageLbl, msg, idx, tot, 45 + (idx / Math.max(1, tot)) * 45, elapsed(), null),
@@ -4521,8 +4514,8 @@ ${src}`;
     document.getElementById("topProfileBtn").onclick = openProfileModal;
     document.getElementById("drProfileBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openProfileModal(); };
     document.getElementById("drJobsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("media"); };
-    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v9.1.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
-    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v9.1.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
+    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v9.2.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
+    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v9.2.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
     document.getElementById("drThemeBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drSettingsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drOwnerBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openOwnerModal("keys"); };
@@ -4868,15 +4861,19 @@ ${src}`;
 
 </script>
 
-<!-- v9.1.0 Sleek Non-Blocking Recap Studio: Original UI at top + Slide-Up Render & Freeze-Zoom Drawer -->
+<!-- v9.2.0 Sleek Non-Blocking Recap Studio: Original UI at top + Slide-Up Render & Freeze-Zoom Drawer -->
 <style id="whRecapV910Style">
   #whrTopNavV910 {
-    position: sticky; top: 0; z-index: 9000;
-    background: rgba(7, 11, 20, 0.96);
+    position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 9100;
+    background: rgba(7, 11, 20, 0.97);
     border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-    padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     backdrop-filter: blur(12px);
   }
+  .app-shell { padding-top: 42px !important; }
+  header.topbar, #topbar { top: 42px !important; }
+  #previewStage, .preview-stage, .preview-wrap { overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  #previewVideo { max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; transform-origin: center center !important; }
   #whrAccessGateV910 {
     position: fixed; inset: 0; z-index: 99999;
     background: #060913; color: #f1f5f9;
@@ -5002,7 +4999,7 @@ ${src}`;
     nav.id = 'whrTopNavV910';
     nav.innerHTML = `
       <a href="index.html" style="padding:5px 11px;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-weight:900;font-size:11px;text-decoration:none;border:1px solid rgba(56,189,248,0.4);">← မာတိကာ</a>
-      <span style="font-size:11.5px;font-weight:900;color:#fff;">🎬 Movie Recap Studio <span style="color:#34d399;">v9.1.0</span></span>
+      <span style="font-size:11.5px;font-weight:900;color:#fff;">🎬 Movie Recap Studio <span style="color:#34d399;">v9.2.0</span></span>
       <button type="button" id="whrOpenRenderDrawer" style="padding:5px 11px;border-radius:999px;background:linear-gradient(90deg,#059669,#0284c7);color:#fff;font-weight:900;font-size:11px;border:none;cursor:pointer;">⚡ Render</button>
     `;
     document.body.prepend(nav);
