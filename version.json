@@ -1,5 +1,5 @@
 {
-  "version": "8.0.0",
+  "version": "8.1.1",
   "updatedAt": "2026-12-29",
-  "notes": "Background Wake Lock + persistent Checkpoint/Resume (never restart from zero), live Groq->Gemini stage badge + slowness reason explanations (#recapWhySlow), crisp 1-line style names."
+  "notes": "Update အသစ်တင်ရန်"
 }
