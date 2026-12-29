@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '7.9.8';
+    const APP_VERSION = '8.0.0';
     const OWNER_KEY_SHA256 = 'effe54f274566f1c5208732cf6a836a8465f052aff0c3f690e590d6250b09909';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -5536,7 +5536,8 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
                   contents: [{ parts: [{ text: promptText }] }],
                   generationConfig: {
                     temperature: 0.78,
-                    maxOutputTokens: 16384
+                    maxOutputTokens: 16384,
+                    thinkingConfig: { thinkingBudget: 0 }
                   }
                 })
               });
@@ -6241,9 +6242,10 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
       <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 space-y-1.5 text-xs text-slate-200 leading-relaxed">
-        <div class="font-extrabold text-emerald-300">✨ v7.9.8 အသစ်ပါဝင်ချက်များ</div>
-        <div>• <strong>Recap Studio Gemini Model စာရင်း အစစ်အမှန် (၂၀၂၆ ဒီဇင်ဘာ):</strong> သက်တမ်းကုန်/ပိတ်သိမ်းပြီးသား <code>1.5 Flash</code>, <code>2.0 Flash</code>, <code>2.5 Flash</code>, <code>2.5 Pro</code> တွေကို ဖယ်ပြီး လက်တွေ့သုံးလို့ရတဲ့ Model တွေပဲ ထားပေးပြီးပါပြီ — <code>gemini-3.8-flash</code> (Default), <code>gemini-3.6-flash</code>, <code>gemini-3.5-flash-lite</code>, <code>gemini-3.1-flash-lite</code>, <code>gemini-4-neon</code>, <code>gemini-4-carbon</code>။</div>
-        <div>• <strong>အရင် Update အားလုံး ပါဝင်ပြီး:</strong> One-Click Recap Studio (v7.9.6) + ရှင်းလင်းပြီးသား Real-time Auto Sync Owner Remote Control (v7.9.7) အပြည့်အစုံ ပါဝင်ပါတယ်။</div>
+        <div class="font-extrabold text-emerald-300">✨ v8.0.0 အသစ်ပါဝင်ချက်များ</div>
+        <div>• <strong>Background Run + Checkpoint Resume:</strong> TTS ထုတ်နေရင်း Recap Studio ကို နောက်ခံထားလို့ရပြီး Floating Pill က live အခြေအနေပြပေးပါမယ်။ Wake Lock နဲ့ <code>wh_recap_job_v1</code> Checkpoint ကြောင့် App အပြင်ထွက်/ပြန်ဝင်ရင်လည်း အစကနေ ပြန်မစဘဲ <strong>▶ ဆက်လုပ်မည်</strong> နဲ့ Groq ပြီးပြီးသားနေရာကနေ Gemini ကို တိုက်ရိုက်ဆက်လုပ်နိုင်ပါပြီ။</div>
+        <div>• <strong>Groq ပြီး → Gemini ဆက်ရေး &amp; ကြာနေသည့်အကြောင်းရင်း:</strong> Stage Badge အတိအကျ ပြပေးပြီး <code>429</code> / <code>503</code> / <code>Timeout(12s)</code> / စောင့်ချိန် 7s ကျော်ရင် ဘာကြောင့်ကြာနေလဲဆိုတာ ရှင်းရှင်းလင်းလင်း စာရေးပြပေးပါတယ်။</div>
+        <div>• <strong>စတိုင် ၇ မျိုး ၁ ကြောင်းတည်း ရှင်းလင်းပြီး:</strong> Dropdown ထဲမှာ စာလုံးထပ်တာ မရှိတော့ပါဘူး — <code>① Recap</code> · <code>② Dubbing</code> · <code>③ Story Recap</code> · <code>④ နောက်ခံ + Dubbing</code> · <code>⑤ တိတိကျကျ ဘာသာပြန်</code> · <code>⑥ သတင်းတို / Explainer</code> · <code>⑦ ဗီဒီယိုအတို Hook</code>။</div>
       </div>
     </div>
     </div>
@@ -9835,21 +9837,21 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div>
             <label class="block text-[10px] font-bold text-slate-400 mb-1">ဘာသာပြန် / Script စတိုင် (၇ မျိုး)</label>
             <select id="recapStyleSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-fuchsia-500">
-              <option value="recap">① Recap (အကျဉ်းချုပ်)</option>
-              <option value="dubbing">② Dubbing (အသံထပ် စကားပြော)</option>
-              <option value="story_recap">③ Story Recap (ဇာတ်လမ်းပြန်ပြော)</option>
-              <option value="narration_dub">④ နောက်ခံစကားပြော + Dubbing (ဇာတ်လမ်းရှည်)</option>
-              <option value="faithful">⑤ တိတိကျကျ ဘာသာပြန် (Faithful Translation)</option>
+              <option value="recap">① Recap</option>
+              <option value="dubbing">② Dubbing</option>
+              <option value="story_recap">③ Story Recap</option>
+              <option value="narration_dub">④ နောက်ခံ + Dubbing</option>
+              <option value="faithful">⑤ တိတိကျကျ ဘာသာပြန်</option>
               <option value="explainer">⑥ သတင်းတို / Explainer</option>
-              <option value="hook_short">⑦ ဗီဒီယိုအတို Hook (TikTok/Reels)</option>
+              <option value="hook_short">⑦ ဗီဒီယိုအတို Hook</option>
             </select>
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-400 mb-1">🤖 Gemini Model ရွေးရန်</label>
             <select id="recapGeminiModel" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
-              <option value="gemini-3.8-flash" selected>Gemini 3.8 Flash (အကြံပြု · မြန် + တိကျ)</option>
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash (မြန် + တိကျ)</option>
               <option value="gemini-3.6-flash">Gemini 3.6 Flash (တည်ငြိမ် · မြန်ဆန်)</option>
-              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Token အချွေတာဆုံး)</option>
+              <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (အမြန်ဆုံး · အကြံပြု)</option>
               <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (ပေါ့ပါး · Backup)</option>
               <option value="gemini-4-neon">Gemini 4 Neon (အသစ် · မြန်ဆန်)</option>
               <option value="gemini-4-carbon">Gemini 4 Carbon (အရည်အသွေးအမြင့်ဆုံး)</option>
@@ -9895,9 +9897,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
           <div id="recapProgBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 transition-all duration-300"></div>
         </div>
-        <div class="flex items-center justify-between text-[10px] text-slate-400">
+        <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 flex-wrap">
           <span id="recapElapsedTimer" class="font-mono text-cyan-300">⏱ ကြာချိန်: 00:00</span>
-          <span>Groq နားထောင် → Gemini အလိုအလျောက် ဆက်ရေး</span>
+          <span id="recapStageBadge" class="text-indigo-300 font-bold">Groq → Gemini</span>
+        </div>
+        <div id="recapWhySlow" class="hidden text-[10px] leading-snug px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-200"></div>
+      </div>
+      <div id="recapResumeBanner" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
+        <span id="recapResumeText" class="text-[11px] font-bold text-emerald-200">♻️ ယခင်လက်ကျန် အလုပ် တွေ့ရှိပါသည်</span>
+        <div class="flex items-center gap-1.5">
+          <button id="recapResumeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">▶ ဆက်လုပ်မည်</button>
+          <button id="recapDiscardJobBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-slate-300 cursor-pointer">ဖျက်</button>
         </div>
       </div>
 
@@ -9977,6 +9987,23 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       if (k.includes('PRO') || k.includes('PREM') || k.includes('VIP')) return false;
     } catch (_) {}
     return true;
+  }
+  function getGroqKeysNow() {
+    const out = [];
+    const add = (raw) => {
+      String(raw || '').split(/[\s,;]+/).map(s => s.trim()).filter(Boolean).forEach(k => {
+        if (!out.includes(k)) out.push(k);
+      });
+    };
+    try { if (typeof state !== 'undefined' && state.groqApiKey) add(state.groqApiKey); } catch (_) {}
+    try { if (typeof state !== 'undefined' && Array.isArray(state.groqKeys)) state.groqKeys.forEach(add); } catch (_) {}
+    const inp = document.getElementById('groqKeyInput') || document.getElementById('groqApiKeyInput');
+    if (inp && inp.value) add(inp.value);
+    try {
+      add(localStorage.getItem('wh_groq_api_key') || '');
+      add(localStorage.getItem('mr_wai_hla_groq_key') || '');
+    } catch (_) {}
+    return out;
   }
   function getGroqKeyNow() {
     try { if (typeof state !== 'undefined' && state.groqApiKey && state.groqApiKey.trim()) return state.groqApiKey.trim(); } catch (_) {}
@@ -10133,6 +10160,43 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   });
 
   // Step 1: 20MB Chunked Groq Whisper verbose_json (high-accuracy SRT + Original Transcript)
+  async function callGeminiFastOnce({ apiKey, model, prompt, timeoutMs = 12000, parentSignal }) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const onParentAbort = () => ctrl.abort();
+    if (parentSignal) parentSignal.addEventListener('abort', onParentAbort, { once: true });
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const bodyWithNoThink = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.3, thinkingConfig: { thinkingBudget: 0 } }
+      };
+      let r = await fetch(url, {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyWithNoThink)
+      });
+      // If model rejects thinkingConfig (400), retry cleanly without it
+      if (r.status === 400) {
+        r = await fetch(url, {
+          method: 'POST',
+          signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } })
+        });
+      }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const j = await r.json();
+      const txt = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+      if (!txt) throw new Error('EMPTY');
+      return txt;
+    } finally {
+      clearTimeout(timer);
+      if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+    }
+  }
+
   async function runGeminiAutoTranslate(origText, pctStart, pctEnd) {
     const orig = String(origText || '').trim();
     if (!orig) { toast('မူလ Transcript စာသား မရှိသေးပါ။', 'warning'); return ''; }
@@ -10141,17 +10205,17 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
     const targetLang = document.getElementById('recapTargetLang')?.value || 'Burmese (မြန်မာ)';
     const styleKey = document.getElementById('recapStyleSelect')?.value || 'recap';
-    const pickedModel = document.getElementById('recapGeminiModel')?.value || 'gemini-3.8-flash';
+    const pickedModel = document.getElementById('recapGeminiModel')?.value || 'gemini-3.5-flash-lite';
     const customNote = (document.getElementById('recapCustomPrompt')?.value || '').trim();
     const outEl = document.getElementById('recapResultText');
     const step2Btn = document.getElementById('recapRunStep2Btn');
     if (step2Btn) step2Btn.disabled = true;
 
-    const fallbackModels = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+    const fallbackModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.1-flash-lite'];
     const models = [pickedModel, ...fallbackModels.filter(m => m !== pickedModel)];
 
-    // Split long transcript into manageable chunks for real progress (e.g. 1/3, 2/3)
-    const GEM_CHUNK = 12000;
+    // Smaller chunks (3,500 chars) when running multiple keys in parallel!
+    const GEM_CHUNK = gKeys.length >= 2 ? 3500 : 8000;
     const gChunks = [];
     if (orig.length <= GEM_CHUNK) {
       gChunks.push(orig);
@@ -10171,58 +10235,93 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     }
 
     const totalG = gChunks.length;
+    const workers = Math.max(1, Math.min(gKeys.length, totalG));
     const minNote = selectedMinutes > 0
       ? `Target spoken duration: ~${selectedMinutes} minutes (~${selectedMinutes * 700} chars in ${targetLang}).`
       : 'Keep full detail proportional to the source.';
 
     if (outEl) outEl.value = '';
-    const combinedParts = [];
+    const results = new Array(totalG).fill('');
+    let doneCount = 0;
+    let nextIdx = 0;
 
-    try {
-      for (let ci = 0; ci < totalG; ci++) {
-        if (cancelFlag) { toast('လုပ်ဆောင်မှု ရပ်တန့်လိုက်ပါပြီ။', 'warning'); return ''; }
-        const curPct = pctStart + ((ci / totalG) * (pctEnd - pctStart));
-        setProgress(`✨ Gemini ဘာသာပြန်နေသည်: ${ci + 1}/${totalG} ပိုင်း (${pickedModel})`, curPct);
+    function buildPrompt(ci) {
+      const partHint = totalG > 1
+        ? `This is part ${ci + 1} of ${totalG}. Continue seamlessly without repeating intros or adding headings.`
+        : '';
+      return [
+        `Expert translator & script writer. Target language: ${targetLang}.`,
+        `Style: ${STYLE_PROMPTS[styleKey] || STYLE_PROMPTS.recap}`,
+        minNote,
+        partHint,
+        customNote ? `Extra instruction: ${customNote}` : '',
+        `Output ONLY the continuous ready-to-read script in ${targetLang}. Zero markdown, zero notes.`,
+        `\nSOURCE:\n${gChunks[ci]}`
+      ].filter(Boolean).join('\n');
+    }
 
-        const partHint = totalG > 1
-          ? `This is part ${ci + 1} of ${totalG}. Continue seamlessly without repeating intros or adding headings.`
-          : '';
-        const prompt = [
-          `Expert translator & script writer. Target language: ${targetLang}.`,
-          `Style: ${STYLE_PROMPTS[styleKey] || STYLE_PROMPTS.recap}`,
-          minNote,
-          partHint,
-          customNote ? `Extra instruction: ${customNote}` : '',
-          `Output ONLY the continuous ready-to-read script in ${targetLang}. Zero markdown, zero notes.`,
-          `\nSOURCE:\n${gChunks[ci]}`
-        ].filter(Boolean).join('\n');
-
-        let partText = '';
-        let lastErr = '';
-        outer: for (let ki = 0; ki < gKeys.length; ki++) {
-          for (const m of models) {
-            try {
-              const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(gKeys[ki])}`;
-              const r = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-              });
-              if (!r.ok) { lastErr = `HTTP ${r.status}`; continue; }
-              const j = await r.json();
-              const txt = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-              if (txt) { partText = txt; break outer; }
-            } catch (e) { lastErr = String(e.message || e); }
+    async function solveChunk(ci, preferredKeyIdx) {
+      const prompt = buildPrompt(ci);
+      // Hedged parallel race for single-chunk clips when 2+ keys are available!
+      if (totalG === 1 && gKeys.length >= 2) {
+        const raceCount = Math.min(3, gKeys.length);
+        setProgress(`⚡ Gemini ပြိုင်တူခေါ်နေသည် (${raceCount} Keys · ${pickedModel})`, pctStart + 2);
+        const raceCtrl = new AbortController();
+        try {
+          const winner = await Promise.any(
+            Array.from({ length: raceCount }, (_, ri) =>
+              callGeminiFastOnce({
+                apiKey: gKeys[ri],
+                model: pickedModel,
+                prompt,
+                timeoutMs: 12000,
+                parentSignal: raceCtrl.signal
+              })
+            )
+          );
+          raceCtrl.abort();
+          return winner;
+        } catch (_) {
+          raceCtrl.abort();
+        }
+      }
+      // Standard fast key x model rotation with 12s timeout each
+      let lastErr = '';
+      for (let off = 0; off < gKeys.length; off++) {
+        if (cancelFlag) throw new Error('CANCELLED');
+        const ki = (preferredKeyIdx + off) % gKeys.length;
+        for (const m of models) {
+          if (cancelFlag) throw new Error('CANCELLED');
+          try {
+            return await callGeminiFastOnce({ apiKey: gKeys[ki], model: m, prompt, timeoutMs: 12000 });
+          } catch (e) {
+            lastErr = `Key#${ki + 1}/${m}: ${e.name === 'AbortError' ? 'Timeout(12s)' : e.message}`;
+            setProgress(`↻ ${lastErr} → ပြောင်းနေသည် (${doneCount}/${totalG})`, pctStart + ((doneCount / totalG) * (pctEnd - pctStart)));
           }
         }
-        if (!partText) throw new Error(lastErr || 'Gemini မှ အဖြေမရပါ။');
-        combinedParts.push(partText);
-        if (outEl) outEl.value = combinedParts.join('\n\n');
-        const donePct = pctStart + (((ci + 1) / totalG) * (pctEnd - pctStart));
-        setProgress(`✨ Gemini ပြီးစီး: ${ci + 1}/${totalG} ပိုင်း`, donePct);
       }
+      throw new Error(lastErr || 'Gemini မှ အဖြေမရပါ။');
+    }
 
-      const finalTxt = combinedParts.join('\n\n');
+    try {
+      setProgress(`⚡ Gemini ပြိုင်တူ ${workers} Key · 0/${totalG} ပိုင်း (${pickedModel})`, pctStart);
+      await Promise.all(
+        Array.from({ length: workers }, async (_, wi) => {
+          while (!cancelFlag) {
+            const ci = nextIdx++;
+            if (ci >= totalG) return;
+            const partTxt = await solveChunk(ci, wi);
+            results[ci] = partTxt;
+            doneCount++;
+            if (outEl) outEl.value = results.filter(Boolean).join('\n\n');
+            const donePct = pctStart + ((doneCount / totalG) * (pctEnd - pctStart));
+            setProgress(`✨ Gemini ပြီးစီး: ${doneCount}/${totalG} ပိုင်း (ပြိုင်တူ ${workers} Key)`, donePct);
+          }
+        })
+      );
+
+      if (cancelFlag) { toast('လုပ်ဆောင်မှု ရပ်တန့်လိုက်ပါပြီ။', 'warning'); return ''; }
+      const finalTxt = results.filter(Boolean).join('\n\n');
       if (outEl) outEl.value = finalTxt;
       if (typeof window.whSaveRecapVault === 'function') window.whSaveRecapVault(styleKey, targetLang, finalTxt);
       saveDraft();
@@ -10247,13 +10346,13 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
   }
   function stopRecapTimer() { clearInterval(_recapTimerIv); _recapTimerIv = null; }
 
-  // ONE-CLICK AUTO: Groq (0-50%) -> Gemini (50-100%)
+  // ONE-CLICK AUTO: Parallel Groq Pool (0-50%) -> Parallel Gemini Pool (50-100%)
   document.getElementById('recapStartStep1Btn')?.addEventListener('click', async () => {
     if (running) return;
     const f = document.getElementById('recapFileInput')?.files?.[0];
     if (!f) { toast('Video / Audio ဖိုင် အရင်ရွေးပါ။', 'warning'); return; }
-    const gKey = getGroqKeyNow();
-    if (!gKey) { toast('Keys ထဲမှာ Groq API Key အရင်ထည့်ပါ။', 'warning'); return; }
+    const groqKeys = getGroqKeysNow();
+    if (!groqKeys.length) { toast('Keys ထဲမှာ Groq API Key အရင်ထည့်ပါ။', 'warning'); return; }
     const gKeys = getGeminiKeysNow();
     if (!gKeys.length) { toast('Keys ထဲမှာ Gemini API Key အရင်ထည့်ပါ။', 'warning'); return; }
     if (f.size > 1024 * 1024 * 1024) { toast('1GB ထက်ကျော်သော ဖိုင်ကို မထောက်ပံ့သေးပါ။', 'error'); return; }
@@ -10272,56 +10371,79 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
     const lang = document.getElementById('recapSrcLang')?.value || '';
     const totalChunks = Math.max(1, Math.ceil(f.size / CHUNK_BYTES));
-    let timeOffset = 0;
+    const groqWorkers = Math.max(1, Math.min(groqKeys.length, totalChunks));
+    const chunkTexts = new Array(totalChunks).fill('');
+    const chunkSegs = new Array(totalChunks).fill(null);
+    const chunkDurs = new Array(totalChunks).fill(0);
+    let groqDone = 0;
+    let nextGroq = 0;
 
     try {
-      // PHASE 1: Groq Listen (0% -> 50%)
+      // PHASE 1: Parallel Groq Worker Pool (0% -> 50%)
+      setProgress(`🎧 Groq ပြိုင်တူ ${groqWorkers} Key · 0/${totalChunks} ပိုင်း`, 0);
+      await Promise.all(
+        Array.from({ length: groqWorkers }, async (_, wi) => {
+          while (!cancelFlag) {
+            const i = nextGroq++;
+            if (i >= totalChunks) return;
+            const start = i * CHUNK_BYTES;
+            const end = Math.min(f.size, start + CHUNK_BYTES);
+            const slice = f.slice(start, end, f.type || 'audio/mpeg');
+            const ext = (f.name.split('.').pop() || 'mp3').toLowerCase();
+
+            let data = null;
+            let lastErr = '';
+            for (let off = 0; off < groqKeys.length; off++) {
+              const gKey = groqKeys[(wi + off) % groqKeys.length];
+              const fd = new FormData();
+              fd.append('file', slice, `chunk_${i + 1}.${ext}`);
+              fd.append('model', 'whisper-large-v3-turbo');
+              fd.append('response_format', 'verbose_json');
+              fd.append('timestamp_granularities[]', 'segment');
+              if (lang) fd.append('language', lang);
+              const resp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${gKey}` },
+                body: fd
+              });
+              if (!resp.ok) {
+                lastErr = `Groq Error (${resp.status})`;
+                continue;
+              }
+              data = await resp.json();
+              break;
+            }
+            if (!data) throw new Error(lastErr || 'Groq Error');
+
+            const segs = Array.isArray(data.segments) ? data.segments : [];
+            let maxEnd = 0;
+            segs.forEach(s => { const se = Number(s.end || 0); if (se > maxEnd) maxEnd = se; });
+            chunkSegs[i] = segs;
+            chunkDurs[i] = Number(data.duration || maxEnd || 0);
+            chunkTexts[i] = String(data.text || '').trim();
+            groqDone++;
+            if (origEl) origEl.value = chunkTexts.filter(Boolean).join('\n\n');
+            setProgress(`🎧 Groq ပြီးစီး: ${groqDone}/${totalChunks} ပိုင်း (ပြိုင်တူ ${groqWorkers} Key)`, (groqDone / totalChunks) * 50);
+          }
+        })
+      );
+
+      // Reconstruct monotonic SRT timestamps in exact order
+      let timeOffset = 0;
+      srtSegments = [];
       for (let i = 0; i < totalChunks; i++) {
-        if (cancelFlag) { toast('လုပ်ဆောင်မှု ရပ်တန့်လိုက်ပါပြီ။', 'warning'); break; }
-        const start = i * CHUNK_BYTES;
-        const end = Math.min(f.size, start + CHUNK_BYTES);
-        const slice = f.slice(start, end, f.type || 'audio/mpeg');
-        const ext = (f.name.split('.').pop() || 'mp3').toLowerCase();
-        setProgress(`🎧 Groq နားထောင်နေသည်: ${i + 1}/${totalChunks} ပိုင်း`, (i / totalChunks) * 50);
-
-        const fd = new FormData();
-        fd.append('file', slice, `chunk_${i + 1}.${ext}`);
-        fd.append('model', 'whisper-large-v3-turbo');
-        fd.append('response_format', 'verbose_json');
-        fd.append('timestamp_granularities[]', 'segment');
-        if (lang) fd.append('language', lang);
-
-        const resp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${gKey}` },
-          body: fd
-        });
-        if (!resp.ok) {
-          const errTxt = await resp.text().catch(() => '');
-          throw new Error(`Groq Error (${resp.status}): ${errTxt.slice(0, 120)}`);
-        }
-        const data = await resp.json();
-        const segs = Array.isArray(data.segments) ? data.segments : [];
-        let maxEnd = 0;
-        segs.forEach(s => {
-          const sEnd = Number(s.end || 0);
-          if (sEnd > maxEnd) maxEnd = sEnd;
+        (chunkSegs[i] || []).forEach(s => {
           srtSegments.push({
             start: timeOffset + Number(s.start || 0),
-            end: timeOffset + sEnd,
+            end: timeOffset + Number(s.end || 0),
             text: String(s.text || '').trim()
           });
         });
-        const chunkText = String(data.text || '').trim();
-        if (origEl && chunkText) {
-          origEl.value += (origEl.value ? '\n\n' : '') + chunkText;
-        }
-        timeOffset += Number(data.duration || maxEnd || 0);
-        saveDraft();
-        setProgress(`🎧 Groq ပြီးစီး: ${i + 1}/${totalChunks} ပိုင်း`, ((i + 1) / totalChunks) * 50);
+        timeOffset += chunkDurs[i] || 0;
       }
+      saveDraft();
 
-      // PHASE 2: AUTO Gemini Translate & Style (50% -> 100%)
+      // PHASE 2: AUTO Parallel Gemini Pool (50% -> 100%)
       if (!cancelFlag && origEl && origEl.value.trim()) {
         await runGeminiAutoTranslate(origEl.value.trim(), 50, 100);
       }
@@ -13855,6 +13977,161 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       triggerRealtimeRemoteSync();
     }
   });
+})();
+</script>
+
+
+<script id="whRecapBgEngine">
+(function(){
+  const JOB_KEY = 'wh_recap_job_v1';
+  let wakeLock = null;
+  let stepStartMs = 0;
+  let slowCheckIv = null;
+
+  async function acquireWake() {
+    try {
+      if ('wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener?.('release', () => { wakeLock = null; });
+      }
+    } catch (_) {}
+  }
+  function releaseWake() {
+    try { wakeLock?.release?.(); } catch (_) {}
+    wakeLock = null;
+  }
+
+  function setWhySlow(msg) {
+    const el = document.getElementById('recapWhySlow');
+    if (!el) return;
+    if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  function setStage(msg) {
+    const el = document.getElementById('recapStageBadge');
+    if (el) el.textContent = msg;
+  }
+
+  function saveJob(patch) {
+    try {
+      const cur = JSON.parse(localStorage.getItem(JOB_KEY) || '{}');
+      const next = { ...cur, ...patch, updatedAt: Date.now() };
+      localStorage.setItem(JOB_KEY, JSON.stringify(next));
+    } catch (_) {}
+  }
+
+  function clearJob() {
+    try { localStorage.removeItem(JOB_KEY); } catch (_) {}
+    document.getElementById('recapResumeBanner')?.classList.add('hidden');
+  }
+
+  // Mirror #recapProgText into #recapWhySlow when slow or retrying + update stage badge & floating pill
+  function watchProgress() {
+    const txtEl = document.getElementById('recapProgText');
+    const pctEl = document.getElementById('recapProgPct');
+    const pill = document.getElementById('recapFloatingPill');
+    const pillTxt = document.getElementById('recapFloatingText');
+    const modal = document.getElementById('recapStudioModal');
+    if (!txtEl) return;
+
+    let lastTxt = '';
+    slowCheckIv = setInterval(() => {
+      const t = (txtEl.textContent || '').trim();
+      const p = (pctEl?.textContent || '').trim();
+      const isDone = t.includes('ပြီးပါပြီ') || t.includes('အမှား');
+      const isActive = t && !isDone && t !== 'အသင့်ဖြစ်ပြီ...';
+
+      if (t !== lastTxt) {
+        lastTxt = t;
+        stepStartMs = Date.now();
+        if (t.includes('Groq')) {
+          setStage('🎧 Groq အသံနားထောင်နေသည်...');
+          if (t.includes('ပြီးစီး')) {
+            const origVal = document.getElementById('recapOrigText')?.value || '';
+            if (origVal.trim()) saveJob({ phase: 'gemini_pending', origText: origVal });
+          }
+        } else if (t.includes('Gemini')) {
+          setStage('✅ Groq ပြီး → ✨ Gemini Script ရေးနေသည်');
+          const origVal = document.getElementById('recapOrigText')?.value || '';
+          const resVal = document.getElementById('recapResultText')?.value || '';
+          saveJob({ phase: 'gemini_running', origText: origVal, resultText: resVal });
+        } else if (t.includes('ပြီးပါပြီ')) {
+          setStage('✅ Groq + Gemini အကုန်ပြီးပါပြီ!');
+          clearJob();
+          setWhySlow('');
+          releaseWake();
+        }
+      }
+
+      if (isActive) {
+        acquireWake();
+        // Keep floating pill updated whenever modal is minimized/hidden
+        if (pill && pillTxt && modal && modal.classList.contains('hidden')) {
+          pill.classList.remove('hidden'); pill.classList.add('flex');
+          pillTxt.textContent = `${t.slice(0, 28)} ${p}`;
+        }
+        // Explain why it's slow if stuck > 7s or retrying
+        const waited = Math.floor((Date.now() - (stepStartMs || Date.now())) / 1000);
+        if (t.includes('429')) {
+          setWhySlow('⚠️ ကြာနေသည့်အကြောင်းရင်း: API Key Limit ပြည့် (429) — နောက် Key သို့ Auto ပြောင်းနေပါသည်။');
+        } else if (t.includes('Timeout')) {
+          setWhySlow('⚠️ ကြာနေသည့်အကြောင်းရင်း: Server တုံ့ပြန်ချိန် 12s ကျော်လို့ နောက် Model/Key ပြောင်းနေပါသည်။');
+        } else if (t.includes('503') || t.includes('500')) {
+          setWhySlow('⚠️ ကြာနေသည့်အကြောင်းရင်း: Google Server လူများနေသည် (503) — Backup Model ပြောင်းနေပါသည်။');
+        } else if (waited >= 7 && t.includes('Gemini')) {
+          setWhySlow(`⏳ Gemini Server တုံ့ပြန်မှု နှေးနေပါသည် (${waited}s စောင့်ပြီး) — လိုင်းနှေးခြင်း သို့မဟုတ် Script ရှည်ခြင်းကြောင့် ဖြစ်နိုင်ပါသည်။ App အပြင်ထွက်လည်း Checkpoint သိမ်းထားပေးပါသည်။`);
+        } else if (waited >= 7 && t.includes('Groq')) {
+          setWhySlow(`⏳ Groq မှ အသံဖိုင်ကြီး နားထောင်နေပါသည် (${waited}s) — ဖိုင်ဆိုဒ်ကြီးလျှင် အချိန်အနည်းငယ် ပိုယူတတ်ပါသည်။`);
+        } else if (waited < 4) {
+          setWhySlow('');
+        }
+      } else if (isDone) {
+        releaseWake();
+        if (t.includes('အမှား')) {
+          setWhySlow(`❌ အမှားအကြောင်းရင်း: ${t.replace('အမှားဖြစ်ပေါ်သည်:', '').trim()}`);
+        }
+      }
+    }, 800);
+  }
+
+  // Re-acquire Wake Lock when returning from background (never reset job!)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      const t = document.getElementById('recapProgText')?.textContent || '';
+      if (t && !t.includes('ပြီးပါပြီ') && !t.includes('အမှား') && t !== 'အသင့်ဖြစ်ပြီ...') {
+        acquireWake();
+      }
+    }
+  });
+
+  // Check for interrupted job checkpoint on load
+  function checkResumeCheckpoint() {
+    try {
+      const job = JSON.parse(localStorage.getItem(JOB_KEY) || 'null');
+      if (!job || !job.origText || (Date.now() - (job.updatedAt || 0)) > 24 * 3600 * 1000) return;
+      const banner = document.getElementById('recapResumeBanner');
+      const txt = document.getElementById('recapResumeText');
+      if (!banner) return;
+      const origEl = document.getElementById('recapOrigText');
+      const resEl = document.getElementById('recapResultText');
+      if (origEl && !origEl.value) origEl.value = job.origText;
+      if (resEl && !resEl.value && job.resultText) resEl.value = job.resultText;
+      if (txt) txt.textContent = '♻️ ယခင်လက်ကျန် Groq Transcript ရှိပြီးသား — Gemini မှ တိုက်ရိုက်ဆက်လုပ်နိုင်ပါသည်';
+      banner.classList.remove('hidden');
+    } catch (_) {}
+  }
+
+  document.getElementById('recapResumeBtn')?.addEventListener('click', () => {
+    document.getElementById('recapResumeBanner')?.classList.add('hidden');
+    const details = document.querySelector('#recapStudioModal details');
+    if (details) details.open = false;
+    document.getElementById('recapRunStep2Btn')?.click();
+  });
+  document.getElementById('recapDiscardJobBtn')?.addEventListener('click', clearJob);
+
+  setTimeout(() => { watchProgress(); checkResumeCheckpoint(); }, 350);
 })();
 </script>
 

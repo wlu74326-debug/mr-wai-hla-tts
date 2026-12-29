@@ -1,5 +1,5 @@
 {
-  "version": "7.9.8",
-  "updatedAt": "2026-12-28",
-  "notes": "Removed retired/deprecated Gemini models from Recap Studio; now uses only live Dec 2026 Gemini API models (3.8-flash, 3.6-flash, 3.5-flash-lite, 3.1-flash-lite, 4-neon, 4-carbon)."
+  "version": "8.0.0",
+  "updatedAt": "2026-12-29",
+  "notes": "Background Wake Lock + persistent Checkpoint/Resume (never restart from zero), live Groq->Gemini stage badge + slowness reason explanations (#recapWhySlow), crisp 1-line style names."
 }
