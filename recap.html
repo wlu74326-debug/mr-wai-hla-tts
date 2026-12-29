@@ -706,7 +706,7 @@ textarea { min-height: 74px; resize: vertical; }
 .nudge-row { display: flex; gap: 6px; align-items: center; }
 .nudge-row .btn { flex: 1; }
 
-/* v9.0.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
+/* v9.1.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
 .owner-badge {
   display: inline-flex; align-items: center; gap: 3px;
   font-size: 10px; font-weight: 800; color: #fbbf24;
@@ -782,7 +782,7 @@ textarea { min-height: 74px; resize: vertical; }
 .cap-box { background: var(--input); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 
 
-/* v9.0.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
+/* v9.1.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
 .mode-strip { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px; scrollbar-width: none; }
 .mode-strip::-webkit-scrollbar { display: none; }
 .mode-tab { flex: 0 0 auto !important; padding: 8px 12px !important; font-size: 12.5px !important; }
@@ -882,7 +882,7 @@ textarea { min-height: 74px; resize: vertical; }
         </div>
         <div style="display:flex; flex-direction:column; line-height:1.08; min-width:0;">
           <strong style="font-size:13.5px; white-space:nowrap;">Wai Hla</strong>
-          <span class="ver-sub" id="topVerBadge">v9.0.0</span>
+          <span class="ver-sub" id="topVerBadge">v9.1.0</span>
         </div>
       </div>
       <div class="topbar-right hidden" id="topbarControls" style="gap:6px; flex-shrink:0;">
@@ -917,7 +917,7 @@ textarea { min-height: 74px; resize: vertical; }
         <div class="login-icon">
           <img src="./icon-192.png" alt="Wai Hla Recap" />
         </div>
-        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v9.0.0</span></h1>
+        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v9.1.0</span></h1>
         <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
         <div class="field">
           <label for="loginKeyInput">Access Key</label>
@@ -1437,9 +1437,9 @@ textarea { min-height: 74px; resize: vertical; }
   <div class="toast" id="toastBox"></div>
 
   <script>
-// Wai Hla Recap v9.0.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
+// Wai Hla Recap v9.1.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
 (function () {
-  const APP_VERSION = "9.0.0";
+  const APP_VERSION = "9.1.0";
   const OWNER_KEY_HASH = "e3f726e00c88c4046a789b74042a2aad40962dc294b94470bab97f8253f9454c";
   const KEY_SIGN_SALT = "WHR_SIGN_V3_STUDIO_991";
 
@@ -1529,7 +1529,7 @@ textarea { min-height: 74px; resize: vertical; }
     geminiTtsModel: "gemini-3.8-flash-tts",
     chunkSeconds: 10,
     latestVersion: APP_VERSION,
-    updateNote: "v9.0.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
+    updateNote: "v9.1.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
   };
 
   function defaultEditConfig() {
@@ -1867,7 +1867,7 @@ textarea { min-height: 74px; resize: vertical; }
   }
 
 
-  // v9.0.0 Usage Stats (permanent across updates)
+  // v9.1.0 Usage Stats (permanent across updates)
   const STATS_KEY = "whr_stats_perm";
   function getStats() {
     return load(STATS_KEY, { voiceRuns: 0, logins: 0, charsGenerated: 0, deviceName: "My Device" });
@@ -1932,7 +1932,7 @@ textarea { min-height: 74px; resize: vertical; }
 
 </script>
 <script>
-// Wai Hla Recap v9.0.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
+// Wai Hla Recap v9.1.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
 (function () {
   function sleep(ms) {
     return new Promise((r) => setTimeout(r, ms));
@@ -2641,7 +2641,7 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v9.0.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
+// Wai Hla Recap v9.1.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
 (function () {
   let getProject = () => null;
   let savePatch = () => {};
@@ -3317,7 +3317,7 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v9.0.0 — Main Controller (95% Reference Video 2 Structure)
+// Wai Hla Recap v9.1.0 — Main Controller (95% Reference Video 2 Structure)
 (function () {
   const S = window.WHRStore;
   const API = window.WHRApi;
@@ -3686,7 +3686,7 @@ ${src}`;
     });
   }
 
-  // v9.0.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
+  // v9.1.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
   const SAMPLE_DB = "whr_voice_samples_v1";
   function openSampleDb() {
     return new Promise((res, rej) => {
@@ -4521,8 +4521,8 @@ ${src}`;
     document.getElementById("topProfileBtn").onclick = openProfileModal;
     document.getElementById("drProfileBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openProfileModal(); };
     document.getElementById("drJobsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("media"); };
-    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v9.0.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
-    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v9.0.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
+    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v9.1.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
+    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v9.1.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
     document.getElementById("drThemeBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drSettingsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drOwnerBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openOwnerModal("keys"); };
@@ -4868,195 +4868,176 @@ ${src}`;
 
 </script>
 
-<!-- v9.0.0 Unified Recap Studio Upgrades: Shared Keys, Owner Gate, Hide 6 Dead Edge Voices, Real Blur + Freeze-Frame Zoom (4s/1.5s, FaceDetector), 720p/1080p GPU/CPU Render Engine, Hook Title Filename, 4-Stage Monitor, 0-API External Voice Fast-Track -->
-<style id="whRecapV900Style">
-  #whrTopNavV900 {
+<!-- v9.1.0 Sleek Non-Blocking Recap Studio: Original UI at top + Slide-Up Render & Freeze-Zoom Drawer -->
+<style id="whRecapV910Style">
+  #whrTopNavV910 {
     position: sticky; top: 0; z-index: 9000;
-    background: rgba(9, 14, 28, 0.94);
+    background: rgba(7, 11, 20, 0.96);
     border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-    padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    backdrop-filter: blur(10px);
+    padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    backdrop-filter: blur(12px);
   }
-  #whrAccessGateV900 {
+  #whrAccessGateV910 {
     position: fixed; inset: 0; z-index: 99999;
     background: #060913; color: #f1f5f9;
     display: none; flex-direction: column; align-items: center; justify-content: center;
     padding: 24px; text-align: center; gap: 12px;
   }
-  #whrLiveBlurLayer {
-    position: absolute; pointer-events: none; z-index: 12;
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    background: rgba(15, 23, 42, 0.18); border-radius: 6px;
-    display: none;
+  #whrRenderModalV910 {
+    position: fixed; inset: 0; z-index: 95000;
+    background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
+    display: none; align-items: flex-end; justify-content: center;
   }
-  #whr4StageBox {
-    margin: 10px 12px; padding: 12px; border-radius: 16px;
-    background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #e2e8f0; font-size: 12px;
+  #whrRenderModalV910.open { display: flex; }
+  .whr-drawer {
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+    border-top: 1px solid rgba(56,189,248,0.45);
+    border-radius: 24px 24px 0 0; padding: 16px 15px 24px; color: #e2e8f0;
+    box-shadow: 0 -20px 50px rgba(0,0,0,0.65);
+  }
+  .whr-drawer input[type="number"], .whr-drawer input[type="text"], .whr-drawer select {
+    background: #1e293b; color: #f8fafc; border: 1px solid rgba(148,163,184,0.35);
+    border-radius: 10px; padding: 7px 9px; font-size: 12px; width: 100%;
   }
   .whr-stage-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 5px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    font-size: 11px;
+    padding: 5px 0; border-bottom: 1px solid rgba(148,163,184,0.12); font-size: 11px;
   }
   .whr-stage-row:last-child { border-bottom: none; }
-  .whr-prog-track {
-    width: 100%; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 6px;
-  }
-  .whr-prog-fill {
-    height: 100%; width: 0%; background: linear-gradient(90deg, #06b6d4, #6366f1, #10b981);
-    transition: width .25s ease;
-  }
-  #whrRenderPanelV900 {
-    margin: 10px 12px; padding: 12px; border-radius: 16px;
-    background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #e2e8f0; font-size: 11.5px;
-  }
-  #whrRenderPanelV900 input[type="number"], #whrRenderPanelV900 input[type="text"], #whrRenderPanelV900 select {
-    background: #0f172a; color: #f8fafc; border: 1px solid rgba(148,163,184,0.35);
-    border-radius: 8px; padding: 5px 8px; font-size: 11.5px;
-  }
+  .whr-prog-track { width: 100%; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .whr-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #06b6d4, #6366f1, #10b981); transition: width .25s ease; }
 </style>
 
-<div id="whrAccessGateV900">
+<div id="whrAccessGateV910">
   <div style="font-size:40px;">🔒</div>
   <div style="font-size:17px;font-weight:900;">Movie Recap Studio — ပိတ်ထားပါသည်</div>
   <div style="font-size:12px;color:#94a3b8;max-width:340px;">ဤအခန်းသည် Owner အတွက် သီးသန့်ဖြစ်ပြီး Owner ခွင့်ပြုချက်ဖွင့်ပေးမှသာ အသုံးပြုနိုင်ပါမည်။</div>
   <a href="index.html" style="margin-top:8px;padding:10px 18px;border-radius:12px;background:#0284c7;color:#fff;font-weight:800;text-decoration:none;font-size:13px;">← မာတိကာသို့ ပြန်သွားရန်</a>
 </div>
 
-<script id="whRecapV900Engine">
+<div id="whrRenderModalV910">
+  <div class="whr-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:14px;color:#34d399;">⚡ GPU/CPU Render MP4 &amp; Auto Freeze-Zoom</strong>
+      <button type="button" id="whrCloseRenderDrawer" style="padding:4px 10px;border-radius:8px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;font-weight:800;cursor:pointer;">✕</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;">
+      <label style="display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#94a3b8;">
+        Resolution
+        <select id="whrResSelect">
+          <option value="720p" selected>720p (Default · မြန်)</option>
+          <option value="1080p">1080p (HD · ပိုကြည်)</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#94a3b8;">
+        MP4 နာမည် (Title Hook)
+        <input id="whrHookTitleInput" type="text" placeholder="Hook ခေါင်းစဉ်..." />
+      </label>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:9px;">
+      <label style="display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#94a3b8;">
+        ရပ်အကြိမ် (s)
+        <input id="whrFzInterval" type="number" min="2" max="60" step="0.5" value="4" />
+      </label>
+      <label style="display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#94a3b8;">
+        ရပ်ချိန် (s)
+        <input id="whrFzDur" type="number" min="0.5" max="10" step="0.1" value="1.5" />
+      </label>
+      <label style="display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#94a3b8;">
+        Zoom (%)
+        <input id="whrFzPct" type="number" min="105" max="140" step="1" value="115" />
+      </label>
+    </div>
+
+    <label style="display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#94a3b8;margin-bottom:9px;">
+      အပြင်အသံထည့်သုံးရန် (0-API Fast-Track — Groq/Gemini ကျော်ပေးမည်)
+      <input id="whrExtVoiceInput" type="file" accept="audio/*" style="font-size:11px;color:#cbd5e1;" />
+    </label>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px;font-size:11px;">
+      <label style="display:flex;align-items:center;gap:6px;"><input id="whrFzFaceToggle" type="checkbox" checked /> Movie မျက်နှာတည့်တည့် Zoom</label>
+      <label style="display:flex;align-items:center;gap:6px;"><input id="whrBlurOnToggle" type="checkbox" checked /> Subtitle Blur ဖွင့်</label>
+    </div>
+
+    <button id="whrOneClickRenderBtn" type="button" style="width:100%;padding:11px;border-radius:14px;border:none;background:linear-gradient(90deg,#059669,#0284c7);color:#fff;font-weight:900;font-size:13px;cursor:pointer;">
+      ▶ One-Click Render MP4
+    </button>
+
+    <div style="margin-top:12px;padding:11px;border-radius:14px;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.28);">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:11.5px;color:#38bdf8;">
+        <span id="whrOverallStatus">အသင့်ဖြစ်ပြီ...</span>
+        <span id="whrOverallPct">0%</span>
+      </div>
+      <div class="whr-prog-track"><div id="whrOverallFill" class="whr-prog-fill"></div></div>
+      <div id="whrOverallTimer" style="font-size:10px;color:#94a3b8;margin-top:4px;text-align:right;">⏱ 00:00</div>
+      <div class="whr-stage-row"><span>① အသံနားထောင် (Groq / Gemini)</span><strong id="whrSt1">အသင့်</strong></div>
+      <div class="whr-stage-row"><span>② ဘာသာပြန် &amp; Script (Gemini)</span><strong id="whrSt2">အသင့်</strong></div>
+      <div class="whr-stage-row"><span>③ Video &amp; အသံ ချိန်ညှိ (Sync)</span><strong id="whrSt3">အသင့်</strong></div>
+      <div class="whr-stage-row"><span>④ GPU/CPU Render (MP4)</span><strong id="whrSt4">အသင့်</strong></div>
+    </div>
+  </div>
+</div>
+
+<script id="whRecapV910Engine">
 (function () {
   const SHARED_KEY = 'wh_shared_keys_v1';
 
   function loadSharedAuth() {
-    try {
-      const raw = localStorage.getItem(SHARED_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (_) {}
+    try { const r = localStorage.getItem(SHARED_KEY); if (r) return JSON.parse(r); } catch (_) {}
     return null;
   }
 
   function sanitizeHookFilename(name) {
-    let s = String(name || '').trim();
-    s = s.replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+    let s = String(name || '').trim().replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
     if (s.length > 72) s = s.slice(0, 72).trim();
     return (s || 'Wai-Hla-Recap-Video') + '.mp4';
   }
 
-  // Inject Top Back-to-Home Bar + 4-Stage Monitor + Render Controls
-  function injectRecapUi() {
-    if (!document.getElementById('whrTopNavV900')) {
-      const nav = document.createElement('div');
-      nav.id = 'whrTopNavV900';
-      nav.innerHTML = `
-        <a href="index.html" style="padding:5px 10px;border-radius:10px;background:#1e293b;color:#38bdf8;font-weight:800;font-size:11px;text-decoration:none;border:1px solid rgba(56,189,248,0.4);">← မာတိကာ</a>
-        <span style="font-size:11.5px;font-weight:900;color:#fff;">🎬 Movie Recap Studio <span style="color:#34d399;">v9.0.0</span></span>
-        <span id="whrSharedKeyBadge" style="font-size:10px;font-weight:700;color:#94a3b8;">Keys...</span>
-      `;
-      document.body.prepend(nav);
-    }
-
-    // 4-Stage Live Monitor + 720p/1080p GPU/CPU Render Panel
-    if (!document.getElementById('whrRenderPanelV900')) {
-      const panel = document.createElement('div');
-      panel.id = 'whrRenderPanelV900';
-      panel.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <strong style="color:#34d399;font-size:12px;">⚡ GPU/CPU MP4 Render &amp; Freeze-Zoom (Auto)</strong>
-          <select id="whrResSelect" aria-label="Render Resolution">
-            <option value="720p" selected>720p (Default · မြန်)</option>
-            <option value="1080p">1080p (HD · ပိုကြည်)</option>
-          </select>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
-          <label style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:#94a3b8;">
-            ရပ်မည့်အကြိမ် (s)
-            <input id="whrFzInterval" type="number" min="2" max="60" step="0.5" value="4" />
-          </label>
-          <label style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:#94a3b8;">
-            ရပ်ကြာချိန် (s)
-            <input id="whrFzDur" type="number" min="0.5" max="10" step="0.1" value="1.5" />
-          </label>
-          <label style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:#94a3b8;">
-            Zoom (%)
-            <input id="whrFzPct" type="number" min="105" max="140" step="1" value="115" />
-          </label>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-          <label style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:#94a3b8;">
-            Download MP4 နာမည် (Title Hook)
-            <input id="whrHookTitleInput" type="text" placeholder="Hook ခေါင်းစဉ် ထည့်ပါ..." />
-          </label>
-          <label style="display:flex;flex-direction:column;gap:2px;font-size:10px;color:#94a3b8;">
-            အပြင်အသံ (0-API Fast-Track)
-            <input id="whrExtVoiceInput" type="file" accept="audio/*" style="font-size:10px;color:#cbd5e1;" />
-          </label>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-          <label style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#cbd5e1;">
-            <input id="whrFzFaceToggle" type="checkbox" checked /> Movie မျက်နှာတည့်တည့် Zoom
-          </label>
-          <label style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#cbd5e1;">
-            <input id="whrBlurOnToggle" type="checkbox" checked /> Subtitle Blur ဖွင့်မည်
-          </label>
-        </div>
-        <button id="whrOneClickRenderBtn" type="button" style="width:100%;padding:10px;border-radius:12px;border:none;background:linear-gradient(90deg,#059669,#0284c7);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;">
-          ▶ One-Click Render MP4 (Title Hook နာမည်ဖြင့် သိမ်းမည်)
-        </button>
-
-        <div id="whr4StageBox" style="margin:10px 0 0 0;padding:10px;">
-          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:11px;color:#38bdf8;">
-            <span id="whrOverallStatus">အသင့်ဖြစ်ပြီ...</span>
-            <span id="whrOverallPct">0%</span>
-          </div>
-          <div class="whr-prog-track"><div id="whrOverallFill" class="whr-prog-fill"></div></div>
-          <div id="whrOverallTimer" style="font-size:10px;color:#94a3b8;margin-top:4px;text-align:right;">⏱ 00:00</div>
-          <div class="whr-stage-row"><span>① အသံနားထောင် (Groq / Gemini)</span><strong id="whrSt1">အသင့်</strong></div>
-          <div class="whr-stage-row"><span>② ဘာသာပြန် &amp; Script (Gemini)</span><strong id="whrSt2">အသင့်</strong></div>
-          <div class="whr-stage-row"><span>③ Video &amp; အသံ ချိန်ညှိ (Sync)</span><strong id="whrSt3">အသင့်</strong></div>
-          <div class="whr-stage-row"><span>④ GPU/CPU Render (MP4)</span><strong id="whrSt4">အသင့်</strong></div>
-        </div>
-      `;
-      const topNav = document.getElementById('whrTopNavV900');
-      if (topNav && topNav.parentNode) topNav.parentNode.insertBefore(panel, topNav.nextSibling);
-    }
+  function injectTopBar() {
+    if (document.getElementById('whrTopNavV910')) return;
+    const nav = document.createElement('div');
+    nav.id = 'whrTopNavV910';
+    nav.innerHTML = `
+      <a href="index.html" style="padding:5px 11px;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;font-weight:900;font-size:11px;text-decoration:none;border:1px solid rgba(56,189,248,0.4);">← မာတိကာ</a>
+      <span style="font-size:11.5px;font-weight:900;color:#fff;">🎬 Movie Recap Studio <span style="color:#34d399;">v9.1.0</span></span>
+      <button type="button" id="whrOpenRenderDrawer" style="padding:5px 11px;border-radius:999px;background:linear-gradient(90deg,#059669,#0284c7);color:#fff;font-weight:900;font-size:11px;border:none;cursor:pointer;">⚡ Render</button>
+    `;
+    document.body.prepend(nav);
+    document.getElementById('whrOpenRenderDrawer')?.addEventListener('click', () => {
+      document.getElementById('whrRenderModalV910')?.classList.add('open');
+    });
+    document.getElementById('whrCloseRenderDrawer')?.addEventListener('click', () => {
+      document.getElementById('whrRenderModalV910')?.classList.remove('open');
+    });
   }
 
   function hideDeadEdgeVoices() {
-    // Hide the 6 CORS-blocked Microsoft Edge TTS voice cards (Thiha, Nilar, William, Andrew, Brian, Hyunsu)
     const deadNames = ['thiha', 'nilar', 'william', 'andrew', 'brian', 'hyunsu'];
     document.querySelectorAll('button, .voice-card, [data-voice-id]').forEach(el => {
       const t = (el.textContent || '').toLowerCase();
-      if (t.includes('free') && deadNames.some(n => t.includes(n))) {
-        el.style.display = 'none';
-      }
+      if (t.includes('free') && deadNames.some(n => t.includes(n))) el.style.display = 'none';
     });
   }
 
   function applySharedKeysAndGate() {
     const shared = loadSharedAuth();
-    const badge = document.getElementById('whrSharedKeyBadge');
-    const gate = document.getElementById('whrAccessGateV900');
+    const gate = document.getElementById('whrAccessGateV910');
     if (shared) {
-      const gCnt = Array.isArray(shared.geminiKeys) ? shared.geminiKeys.length : 0;
-      const qCnt = Array.isArray(shared.groqKeys) ? shared.groqKeys.length : 0;
-      if (badge) badge.textContent = `G:${gCnt} · Q:${qCnt}`;
       const tier = String(shared.tier || 'free').toLowerCase();
       const flags = shared.recapFlags || {};
       const allowed = tier === 'owner' || (tier === 'premium' && flags.allowPremium) || (tier === 'free' && flags.allowFree);
       if (gate) gate.style.display = allowed ? 'none' : 'flex';
-      // Push shared keys into Wai Hla Recap storage silently
       try {
-        if (gCnt > 0 && window.WHRStore && typeof window.WHRStore.saveSettings === 'function') {
+        if (window.WHRStore && typeof window.WHRStore.saveSettings === 'function') {
           const cur = window.WHRStore.getSettings ? window.WHRStore.getSettings() : {};
-          cur.geminiKeys = shared.geminiKeys;
-          cur.groqKeys = shared.groqKeys;
+          if (Array.isArray(shared.geminiKeys) && shared.geminiKeys.length) cur.geminiKeys = shared.geminiKeys;
+          if (Array.isArray(shared.groqKeys) && shared.groqKeys.length) cur.groqKeys = shared.groqKeys;
           window.WHRStore.saveSettings(cur);
         }
       } catch (_) {}
-    } else {
-      if (badge) badge.textContent = 'Key မချိတ်ရသေး';
     }
   }
 
@@ -5088,27 +5069,17 @@ ${src}`;
         const faces = await fd.detect(canvas);
         if (Array.isArray(faces) && faces.length > 0) {
           const b = faces[0].boundingBox;
-          return {
-            cx: (b.x + b.width / 2) / Math.max(1, canvas.width),
-            cy: (b.y + b.height / 2) / Math.max(1, canvas.height),
-            found: true
-          };
+          return { cx: (b.x + b.width / 2) / Math.max(1, canvas.width), cy: (b.y + b.height / 2) / Math.max(1, canvas.height) };
         }
       }
     } catch (_) {}
-    return { cx: 0.5, cy: 0.5, found: false };
+    return { cx: 0.5, cy: 0.5 };
   }
 
   async function runOneClickRender() {
     const vid = document.getElementById('previewVideo');
-    if (!vid || (!vid.currentSrc && !vid.src)) {
-      alert('Render လုပ်ရန် Video ဖိုင် အရင်ရွေးချယ်ပါ။');
-      return;
-    }
-    if (vid.duration && vid.duration > 900) {
-      alert('MP4 ဗီဒီယို အရှည်ဆုံး ၁၅ မိနစ် (15:00) အထိသာ လက်ခံပါသည်။');
-      return;
-    }
+    if (!vid || (!vid.currentSrc && !vid.src)) { alert('Render လုပ်ရန် Video ဖိုင် အရင်ရွေးချယ်ပါ။'); return; }
+    if (vid.duration && vid.duration > 900) { alert('MP4 ဗီဒီယို အရှည်ဆုံး ၁၅ မိနစ် (15:00) အထိသာ လက်ခံပါသည်။'); return; }
 
     const resMode = document.getElementById('whrResSelect')?.value || '720p';
     const isVert = (vid.videoHeight || 720) > (vid.videoWidth || 1280);
@@ -5126,49 +5097,36 @@ ${src}`;
 
     const btn = document.getElementById('whrOneClickRenderBtn');
     if (btn) btn.disabled = true;
-
     const startTs = Date.now();
     const timerEl = document.getElementById('whrOverallTimer');
-    const tmr = setInterval(() => {
-      if (timerEl) timerEl.textContent = '⏱ ' + fmtTimer((Date.now() - startTs) / 1000);
-    }, 500);
+    const tmr = setInterval(() => { if (timerEl) timerEl.textContent = '⏱ ' + fmtTimer((Date.now() - startTs) / 1000); }, 500);
 
+    let audioCtx = null;
     try {
-      // 0-API Fast-Track if external voiceover uploaded!
       if (extVoiceFile) {
-        setStage(1, 'ကျော်ပြီး (အပြင်အသံ)', '⚡ အပြင်အသံ 0-API Fast-Track — Groq/Gemini ကျော်ပြီး...', 25);
+        setStage(1, 'ကျော်ပြီး (အပြင်အသံ)', '⚡ 0-API Fast-Track — Groq/Gemini ကျော်ပြီး...', 25);
         setStage(2, 'ကျော်ပြီး (0-API)', null, 45);
       } else {
-        setStage(1, 'Groq/Gemini အသင့်', '① အသံနားထောင်ပြီးစီး...', 20);
-        setStage(2, 'Script အသင့်', '② Script / Caption အသင့်...', 40);
+        setStage(1, 'အသင့်', '① အသံနားထောင်ပြီးစီး...', 20);
+        setStage(2, 'အသင့်', '② Script / Caption အသင့်...', 40);
       }
-
       setStage(3, 'ချိန်ညှိနေသည်...', '③ Video နဲ့ အသံ ချိန်ညှိနေသည်...', 50);
 
-      const canvas = document.createElement('canvas');
-      canvas.width = outW;
-      canvas.height = outH;
+      const canvas = document.createElement('canvas'); canvas.width = outW; canvas.height = outH;
       const ctx = canvas.getContext('2d');
-
-      const snapCanvas = document.createElement('canvas');
-      snapCanvas.width = outW;
-      snapCanvas.height = outH;
+      const snapCanvas = document.createElement('canvas'); snapCanvas.width = outW; snapCanvas.height = outH;
       const sctx = snapCanvas.getContext('2d');
 
-      // Prepare Audio Mix
       const stream = canvas.captureStream(30);
       let extAudioEl = null;
-      let audioCtx = null;
       try {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const destNode = audioCtx.createMediaStreamDestination();
         if (extVoiceFile) {
           extAudioEl = new Audio(URL.createObjectURL(extVoiceFile));
-          const srcNode = audioCtx.createMediaElementSource(extAudioEl);
-          srcNode.connect(destNode);
+          audioCtx.createMediaElementSource(extAudioEl).connect(destNode);
         } else {
-          const vidSrc = audioCtx.createMediaElementSource(vid);
-          vidSrc.connect(destNode);
+          audioCtx.createMediaElementSource(vid).connect(destNode);
         }
         destNode.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
       } catch (_) {}
@@ -5178,27 +5136,20 @@ ${src}`;
       const rec = new MediaRecorder(stream, chosenMime ? { mimeType: chosenMime, videoBitsPerSecond: resMode === '1080p' ? 5000000 : 2800000 } : undefined);
       const chunks = [];
       rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-
       const donePromise = new Promise(resolve => { rec.onstop = resolve; });
-      setStage(3, 'ပြီးပါပြီ', '④ GPU/CPU Render စတင်နေသည် (' + resMode + ')...', 55);
 
-      vid.currentTime = 0;
-      vid.muted = !!extVoiceFile;
+      setStage(3, 'ပြီးပါပြီ', '④ GPU/CPU Render စတင်နေသည် (' + resMode + ')...', 55);
+      vid.currentTime = 0; vid.muted = !!extVoiceFile;
       await vid.play().catch(() => {});
       if (extAudioEl) { extAudioEl.currentTime = 0; await extAudioEl.play().catch(() => {}); }
       rec.start(500);
 
-      let lastCycle = -1;
-      let freezeSnapActive = false;
-      let focusPt = { cx: 0.5, cy: 0.5 };
+      let lastCycle = -1, freezeSnapActive = false, focusPt = { cx: 0.5, cy: 0.5 };
       const totalDur = Math.max(1, vid.duration || 1);
 
       await new Promise((resolve) => {
         async function drawFrame() {
-          if (vid.ended || vid.paused && vid.currentTime >= totalDur - 0.1) {
-            resolve();
-            return;
-          }
+          if (vid.ended || (vid.paused && vid.currentTime >= totalDur - 0.1)) { resolve(); return; }
           const t = vid.currentTime || 0;
           const cycle = Math.floor(t / fzInterval);
           const inCycle = t - cycle * fzInterval;
@@ -5208,46 +5159,31 @@ ${src}`;
             lastCycle = cycle;
             sctx.drawImage(vid, 0, 0, outW, outH);
             freezeSnapActive = true;
-            if (useFace) {
-              focusPt = await detectFaceCenter(snapCanvas);
-            } else {
-              focusPt = { cx: 0.5, cy: 0.5 };
-            }
+            focusPt = useFace ? await detectFaceCenter(snapCanvas) : { cx: 0.5, cy: 0.5 };
           }
           if (!shouldFreeze) freezeSnapActive = false;
 
-          // Compute smooth zoom-in / zoom-out easing during freeze
           let scale = 1;
           if (freezeSnapActive) {
             const p = Math.min(1, inCycle / fzDur);
-            const wave = Math.sin(p * Math.PI); // smooth 0 -> 1 -> 0
-            scale = 1 + ((fzPct - 100) / 100) * wave;
+            scale = 1 + ((fzPct - 100) / 100) * Math.sin(p * Math.PI);
           }
-
           ctx.save();
-          ctx.fillStyle = '#000';
-          ctx.fillRect(0, 0, outW, outH);
-          const tx = focusPt.cx * outW;
-          const ty = focusPt.cy * outH;
-          ctx.translate(tx, ty);
-          ctx.scale(scale, scale);
-          ctx.translate(-tx, -ty);
+          ctx.fillStyle = '#000'; ctx.fillRect(0, 0, outW, outH);
+          const tx = focusPt.cx * outW, ty = focusPt.cy * outH;
+          ctx.translate(tx, ty); ctx.scale(scale, scale); ctx.translate(-tx, -ty);
           ctx.drawImage(freezeSnapActive ? snapCanvas : vid, 0, 0, outW, outH);
           ctx.restore();
 
-          // Real Blur Band over bottom original subtitle region
           if (useBlur) {
             ctx.save();
-            const bh = Math.round(outH * 0.14);
-            const by = Math.round(outH * 0.78);
+            const bh = Math.round(outH * 0.14), by = Math.round(outH * 0.78);
             ctx.filter = 'blur(12px)';
             ctx.drawImage(canvas, 0, by, outW, bh, 0, by, outW, bh);
             ctx.restore();
           }
 
-          // Progress update
-          const prog = 55 + (t / totalDur) * 43;
-          setStage(4, `${Math.round((t / totalDur) * 100)}%`, `④ Render လုပ်နေသည် (${resMode})...`, prog);
+          setStage(4, `${Math.round((t / totalDur) * 100)}%`, `④ Render လုပ်နေသည် (${resMode})...`, 55 + (t / totalDur) * 43);
           requestAnimationFrame(drawFrame);
         }
         requestAnimationFrame(drawFrame);
@@ -5259,15 +5195,9 @@ ${src}`;
 
       const outBlob = new Blob(chunks, { type: chosenMime || 'video/mp4' });
       const finalName = chosenMime.includes('mp4') ? outFilename : outFilename.replace(/\.mp4$/i, '.webm');
-      const url = URL.createObjectURL(outBlob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = finalName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 6000);
-
+      const a = document.createElement('a'); a.href = URL.createObjectURL(outBlob); a.download = finalName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 6000);
       setStage(4, 'ပြီးပါပြီ', `✅ ပြီးပါပြီ! ${finalName} (${resMode})`, 100);
     } catch (e) {
       setStage(4, 'Error', '⚠️ Render Error: ' + (e.message || e), 0);
@@ -5278,18 +5208,15 @@ ${src}`;
     }
   }
 
-  function initRecapV900() {
-    injectRecapUi();
+  function init() {
+    injectTopBar();
     applySharedKeysAndGate();
     hideDeadEdgeVoices();
-    const btn = document.getElementById('whrOneClickRenderBtn');
-    if (btn) btn.onclick = runOneClickRender;
-    // Keep hiding dead Edge TTS voices after dynamic renders
+    document.getElementById('whrOneClickRenderBtn')?.addEventListener('click', runOneClickRender);
     setInterval(() => { hideDeadEdgeVoices(); applySharedKeysAndGate(); }, 3000);
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRecapV900);
-  else initRecapV900();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 
