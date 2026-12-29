@@ -1,4 +1,5 @@
 {
-  "version": "8.8.0",
-  "notes": "Update အသစ်တင်ရန်"
+  "version": "10.0.0",
+  "buildDate": "2026-12-29",
+  "notes": "WS Wai Hla Premium v10.0.0 — Full Modular Rebuild (Dark + Emerald UI, Unified Transform/Blur/Zoom/Subtitle Engine, IndexedDB Projects, Central Key Pool)"
 }
