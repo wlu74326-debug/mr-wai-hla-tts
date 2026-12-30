@@ -6,12 +6,12 @@ button,select,.f{background:#0d1712;color:#f2fff6;border:1px solid #1d3a2a;borde
 .on,#go{background:#1ee66a;color:#032b12;font-weight:700}.row{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.row>*{flex:1;min-width:0;text-align:center}
 section{display:none}section.show{display:block}label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:#1ee66a}.f input{display:none}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#08110c;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}#bar button{flex:1}
-#tabs{flex-wrap:nowrap;overflow-x:auto}#tabs>*{flex:none}textarea{box-sizing:border-box}</style></head><body>
-<header><a href="./index.html">‹ မူလ</a><b>Recap Studio</b><a href="./recap-old.html">အဟောင်း</a></header>
+#tabs{flex-wrap:nowrap;overflow-x:auto}#tabs>*{flex:none}textarea{box-sizing:border-box}#tabs{display:grid!important;grid-template-columns:repeat(4,1fr);overflow:visible}#tabs button{padding:8px 2px;font-size:12px}</style><script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js" async></script></head><body>
+<header><a href="./index.html">‹ မူလ</a><b>Recap Studio</b><span></span></header>
 <canvas id="c" width="720" height="1280"></canvas><div id="msg" class="row">Video ထည့်ပါ (၁၅ မိနစ်အထိ)</div>
 <input id="seek" type="range" min="0" max="1" step="0.1" value="0">
 <button id="one">⚡ တစ်ချက်နှိပ် အစအဆုံး</button><div id="pg" hidden><div id="pt"></div><progress id="pp" max="100" value="0"></progress></div><div class="row" id="tabs"><button data-t="file" class="on">ဖိုင်</button><button data-t="ai">Script/အသံ</button><button data-t="crop">Crop</button><button data-t="blur">Blur</button><button data-t="sub">စာတန်း</button><button data-t="fx">Zoom/Logo</button><button data-t="cover">Cover</button><button data-t="jobs">Jobs</button></div>
-<section id="file" class="show"><div class="row"><button id="ps">Preset သိမ်း</button><button id="pl">Preset သုံး</button></div><div class="row"><label class="f">Video<input id="vf" type="file" accept="video/*"></label><label class="f">အသံဖိုင်<input id="af" type="file" accept="audio/*"></label><label class="f">SRT<input id="sf" type="file" accept=".srt,text/plain"></label></div>
+<section id="file" class="show"><div class="row"><label class="f">Video<input id="vf" type="file" accept="video/*"></label><label class="f">အသံဖိုင်<input id="af" type="file" accept="audio/*"></label><label class="f">SRT<input id="sf" type="file" accept=".srt,text/plain"></label></div>
 <label>မူရင်းအသံ<input id="vol" type="range" min="0" max="100" value="100"></label></section>
 <section id="ai"><div class="row"><select id="mode"><option value="recap">Recap</option><option value="dub">Dubbing (ကျား/မ)</option><option value="sub">Subtitle</option><option value="story">Story Recap</option></select></div><div class="row"><select id="lang"><option>မြန်မာ</option><option>English</option><option>ไทย</option><option>日本語</option><option>中文</option><option>한국어</option><option>Tiếng Việt</option><option>Bahasa Indonesia</option><option>Bahasa Melayu</option><option>Filipino</option><option>ខ្មែរ</option><option>ລາວ</option><option>हिन्दी</option><option>বাংলা</option><option>தமிழ்</option><option>اردو</option><option>العربية</option><option>فارسی</option><option>Türkçe</option><option>Русский</option><option>Українська</option><option>Español</option><option>Português</option><option>Français</option><option>Deutsch</option><option>Italiano</option><option>Nederlands</option><option>Polski</option><option>Română</option><option>Kiswahili</option></select><select id="voice"></select><select id="voice2" hidden></select></div>
 <label>အမြန်နှုန်း <span id="spv">1.0×</span><input id="sp" type="range" min="0.9" max="1.25" step="0.05" value="1"></label>
@@ -20,7 +20,7 @@ section{display:none}section.show{display:block}label{display:block;margin:8px 0
 <div class="row"><select id="bg"><option value="blur">နောက်ခံ Blur</option><option value="#000000">အမည်း</option><option value="#06381a">အစိမ်း</option></select></div></section>
 <section id="blur"><div class="row"><select id="bi"><option value="0">Box 1</option><option value="1">Box 2</option><option value="2">Box 3</option></select></div><label><input id="bon" type="checkbox"> ဖွင့် (preview ပေါ်မှာ ဆွဲရွှေ့)</label><label>အကျယ်<input id="bw" type="range" min="10" max="100" value="80"></label><label>အမြင့်<input id="bh" type="range" min="3" max="40" value="10"></label><label>အား<input id="bs" type="range" min="4" max="40" value="16"></label></section>
 <section id="sub"><div class="row"><select id="font"><option value="sans-serif">ဖုန်း font</option><option value="F1">Akkhayar Brush</option><option value="F2">AJ 02</option><option value="F3">KoZ 033 Black</option><option value="F4">KoZ 033 Bold</option><option value="F6">KoZ 033 Light</option><option value="F8">KoZ 033 Medium</option><option value="F13">Ponenyet</option><option value="Noto Sans Myanmar">Noto Sans Myanmar</option><option value="Padauk">Padauk</option></select><input id="col" type="color" value="#ffff00"></div><label>အရွယ်<input id="fs" type="range" min="24" max="90" value="46"></label><div>preview ပေါ်မှာ ဆွဲပြီး အပေါ်အောက် ရွှေ့ပါ</div></section>
-<section id="fx"><div class="row"><select id="zm"><option value="0">Auto zoom ပိတ်</option><option value="f">Freeze zoom (အသံထုတ်ပြီးမှ)</option><option value="4">၄ စက္ကန့်တစ်ခါ</option><option value="3">၃ စက္ကန့်တစ်ခါ</option><option value="2">၂ စက္ကန့်တစ်ခါ</option></select><label class="f">Logo<input id="lf" type="file" accept="image/*"></label></div><label><input id="flip" type="checkbox"> Flip</label></section>
+<section id="fx"><div class="row"><button id="ps">Preset သိမ်း</button><button id="pl">Preset သုံး</button></div><div class="row"><select id="zm"><option value="0">Auto zoom ပိတ်</option><option value="f">Freeze zoom (အသံထုတ်ပြီးမှ)</option><option value="4">၄ စက္ကန့်တစ်ခါ</option><option value="3">၃ စက္ကန့်တစ်ခါ</option><option value="2">၂ စက္ကန့်တစ်ခါ</option></select><label class="f">Logo<input id="lf" type="file" accept="image/*"></label></div><label><input id="flip" type="checkbox"> Flip</label></section>
 <section id="jobs"><video id="jv" controls playsinline hidden style="width:100%;max-height:40vh"></video><div id="jl"></div></section>
 <section id="cover"><div class="row"><input id="ct" class="f" placeholder="ခေါင်းစဉ်"></div><div class="row"><button id="cv">Cover ၂ ပုံ ထုတ်</button><button id="cap">Caption ရေး</button></div><div id="cl" class="row"></div><textarea id="capt" class="f" rows="10" style="width:100%"></textarea></section>
 <div id="bar"><button id="play">▶ Preview</button><button id="go">Render</button></div>
@@ -41,19 +41,19 @@ $('af').onchange=e=>{const f=e.target.files[0];if(f){au.src=URL.createObjectURL(
 $('sf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const T=s=>s.trim().replace(',','.').split(':').reduce((a,b)=>a*60+ +b,0);subs=(await f.text()).replace(/\r/g,'').split(/\n\n+/).map(k=>{const l=k.split('\n'),i=l.findIndex(q=>q.includes('-->'));if(i<0)return;const[a,b]=l[i].split('-->');return{a:T(a),b:T(b),t:l.slice(i+1).join(' ')}}).filter(Boolean);$('msg').textContent='စာတန်း '+subs.length+' ကြောင်း'};
 $('lf').onchange=e=>{const f=e.target.files[0];if(f){logo=new Image();logo.src=URL.createObjectURL(f)}};
 $('seek').oninput=e=>{if(!rec){v.currentTime=+e.target.value;au.currentTime=0}};
-const now=()=>au.src?au.currentTime:v.currentTime;
+let FR=null,FT=null;const now=()=>FT??(au.src?au.currentTime:v.currentTime);
 function wrap(t,max){const seg=Intl.Segmenter?[...new Intl.Segmenter(undefined,{granularity:'word'}).segment(t)].map(s=>s.segment):t.split(/(\s+)/);const L=[''];for(const s of seg){if(x.measureText(L.at(-1)+s).width>max&&L.at(-1))L.push('');L[L.length-1]+=s}return L}
 function draw(){const W=c.width,H=c.height,vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
 if(tab==='crop'&&!rec){x.drawImage(v,0,0,W,H);const X=crop.x*W,Y=crop.y*H,w=crop.w*W,h=crop.h*H;x.fillStyle='#000a';x.fillRect(0,0,W,Y);x.fillRect(0,Y+h,W,H);x.fillRect(0,Y,X,h);x.fillRect(X+w,Y,W,h);x.strokeStyle=x.fillStyle='#1ee66a';x.lineWidth=W/150;x.strokeRect(X,Y,w,h);for(const[p,q]of[[X,Y],[X+w,Y],[X,Y+h],[X+w,Y+h]])x.fillRect(p-W/40,q-W/40,W/20,W/20);return}
 const sx=crop.x*vw,sy=crop.y*vh,sw=crop.w*vw,sh=crop.h*vh,bg=$('bg').value;
-if(bg==='blur'){tiny.width=64;tiny.height=Math.round(64*H/W);const t=tiny.getContext('2d'),k=Math.max(64/sw,tiny.height/sh);t.filter='blur(3px)';t.drawImage(v,sx,sy,sw,sh,(64-sw*k)/2,(tiny.height-sh*k)/2,sw*k,sh*k);x.drawImage(tiny,0,0,W,H)}else{x.fillStyle=bg;x.fillRect(0,0,W,H)}
+if(bg==='blur'){tiny.width=64;tiny.height=Math.round(64*H/W);const t=tiny.getContext('2d'),k=Math.max(64/sw,tiny.height/sh);t.filter='blur(3px)';t.drawImage(FR||v,sx,sy,sw,sh,(64-sw*k)/2,(tiny.height-sh*k)/2,sw*k,sh*k);x.drawImage(tiny,0,0,W,H)}else{x.fillStyle=bg;x.fillRect(0,0,W,H)}
 const n=+$('zm').value,z=fz()?1+.5*(now()%6-4)/2:n&&now()%n>n-1.5?1+.15*Math.sin((now()%n-n+1.5)/1.5*Math.PI):1,k=Math.min(W/sw,H/sh),w=sw*k,h=sh*k;
-x.save();x.beginPath();x.rect((W-w)/2,(H-h)/2,w,h);x.clip();x.translate(W/2,H/2);x.scale($('flip').checked?-z:z,z);x.drawImage(v,sx,sy,sw,sh,-w/2,-h/2,w,h);x.restore();
+x.save();x.beginPath();x.rect((W-w)/2,(H-h)/2,w,h);x.clip();x.translate(W/2,H/2);x.scale($('flip').checked?-z:z,z);x.drawImage(FR||v,sx,sy,sw,sh,-w/2,-h/2,w,h);x.restore();
 for(const B of boxes){if(!B.on)continue;const a=W*B.w/100,b=H*B.h/100,p=B.x*W-a/2,q=B.y*H-b/2;x.save();x.beginPath();x.rect(p,q,a,b);x.clip();x.filter=`blur(${B.s}px)`;x.drawImage(c,0,0);x.restore()}
 if(logo?.complete&&logo.width){const a=W*.16;x.drawImage(logo,W-a-W*.04,W*.04,a,a*logo.height/logo.width)}
 const s=subs.find(s=>now()>=s.a&&now()<s.b),text=s?s.t:(!rec&&tab==='sub'?'ဒါက စာတန်း နမူနာ':'');
 if(text){const F=+$('fs').value*Math.min(W,H)/720;x.font=`700 ${F}px "${$('font').value}",sans-serif`;x.textAlign='center';x.lineJoin='round';x.lineWidth=F/6;x.strokeStyle='#000';x.fillStyle=$('col').value;wrap(text,W*.9).forEach((l,i,A)=>{const y=subY*H+(i-(A.length-1)/2)*F*1.6;x.strokeText(l,W/2,y);x.fillText(l,W/2,y)})}}
-(function loop(){draw();if(!rec&&!v.paused)$('seek').value=v.currentTime;if(rec)prog(4,now()/(au.src?au.duration:v.duration),'Video ပေါင်းပြီး Render လုပ်နေတယ် · screen မပိတ်ပါနဲ့');requestAnimationFrame(loop)})();
+(function loop(){if(FT===null)draw();if(!rec&&!v.paused)$('seek').value=v.currentTime;if(rec&&!rec.fast)prog(4,now()/(au.src?au.duration:v.duration),'Video ပေါင်းပြီး Render လုပ်နေတယ် · screen မပိတ်ပါနဲ့');requestAnimationFrame(loop)})();
 const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}};
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);const p=pos(e);if(tab==='crop'){const nx=Math.abs(p.x-crop.x)<.1?0:Math.abs(p.x-crop.x-crop.w)<.1?1:-1,ny=Math.abs(p.y-crop.y)<.07?0:Math.abs(p.y-crop.y-crop.h)<.07?1:-1;drag={p,o:{...crop},nx,ny}}else drag={p}};
 c.onpointerup=c.onpointercancel=()=>drag=null;
@@ -61,7 +61,7 @@ c.onpointermove=e=>{if(!drag||rec)return;const p=pos(e),cl=(n,a,b)=>Math.max(a,M
 const ax=nx?o.x:o.x+o.w,ay=ny?o.y:o.y+o.h;let w=cl(Math.abs(p.x-ax),.1,nx?1-ax:ax),h=cl(Math.abs(p.y-ay),.1,ny?1-ay:ay);if(ratio>0){const k=ratio*v.videoHeight/v.videoWidth;w=Math.min(w,h*k);h=w/k}crop={x:nx?ax:ax-w,y:ny?ay:ay-h,w,h}}};
 const stop=()=>{v.pause();au.pause();$('play').textContent='▶ Preview'};
 $('play').onclick=()=>{if(!v.src||rec)return;audio();if($('play').textContent.includes('Preview')){v.play();au.src&&au.play();$('play').textContent='❚❚ ရပ်'}else stop()};
-async function render(){if(rec){rec.cancel=true;return rec.stop()}if(!v.src)return $('msg').textContent='Video အရင်ထည့်ပါ';stop();audio();if(tab==='crop'){tab='file';document.querySelector('[data-t=file]').click()}size();
+async function render(){if(!rec&&v.src&&window.Mp4Muxer&&window.VideoEncoder&&v.requestVideoFrameCallback){try{return await fast()}catch(e){rec=null;FR=FT=null;$('go').textContent='Render';if(e.name==='AbortError')return say('ရပ်လိုက်ပါပြီ');say('မြန်တဲ့ render မရလို့ ပုံမှန်နည်းနဲ့ လုပ်ပါမယ်: '+e.message)}}if(rec){rec.cancel=true;return rec.stop()}if(!v.src)return $('msg').textContent='Video အရင်ထည့်ပါ';stop();audio();if(tab==='crop'){tab='file';document.querySelector('[data-t=file]').click()}size();
 const seek=new Promise(r=>{v.onseeked=r;setTimeout(r,1500)});v.loop=!!au.src;v.currentTime=0;au.currentTime=0;await seek;
 const type=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),st=c.captureStream(30);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
 const parts=[],r=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:4e6});let lock;try{lock=await navigator.wakeLock.request('screen')}catch{}
@@ -79,8 +79,8 @@ const save=()=>{try{localStorage.setItem(sk(),JSON.stringify(lines))}catch{}subs
 function show(){subs=lines;$('lines').replaceChildren(...lines.map((l,i)=>{const d=document.createElement('div');d.className='row';const t=document.createElement('textarea');t.value=l.t;t.rows=2;t.className='f';t.style.flex='5';t.onchange=()=>{l.t=t.value;save()};const b=document.createElement('button');b.textContent='↻';b.title='ဒီကြောင်းအသံ ပြန်ထုတ်';b.onclick=()=>task(async sig=>{await speak(l.t,sig,true,voiceOf(l));say((i+1)+' ပြီး · အသံထုတ် ကို ပြန်နှိပ်ပါ')});d.append(t,b);return d}))}
 function keys(){try{return JSON.parse(localStorage.getItem('wh_shared_keys_v1')).geminiKeys||[]}catch{return[]}}
 async function gem(models,body,sig){const K=keys();if(!K.length)throw Error('Gemini key မရှိပါ။ မူလမျက်နှာက API Keys မှာ ထည့်ပါ');let last='';
-for(const m of models)for(let n=0;n<K.length*2;n++){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:sig,headers:{'Content-Type':'application/json','x-goog-api-key':K[ki%K.length]},body:JSON.stringify(body)});
-if(r.ok)return(await r.json()).candidates?.[0]?.content?.parts;last=r.status;if(r.status===400||r.status===404)break;ki++;if(ki%K.length===0){say('Limit ပြည့်လို့ ခဏစောင့်နေပါတယ်');await new Promise(z=>setTimeout(z,15000))}sig.throwIfAborted()}
+let j=ki++;for(const m of models)for(let n=0;n<K.length*2;n++){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:sig,headers:{'Content-Type':'application/json','x-goog-api-key':K[j%K.length]},body:JSON.stringify(body)});
+if(r.ok)return(await r.json()).candidates?.[0]?.content?.parts;last=r.status;if(r.status===400||r.status===404)break;j++;if((n+1)%K.length===0){say('Limit ပြည့်လို့ ခဏစောင့်နေပါတယ်');await new Promise(z=>setTimeout(z,15000))}sig.throwIfAborted()}
 throw Error('Gemini error '+last)}
 async function task(fn){if(busy||rec)return;busy=new AbortController();try{await fn(busy.signal)}catch(e){say(e.name==='AbortError'?'ရပ်လိုက်ပါပြီ':e.message)}busy=null}
 $('halt').onclick=()=>busy?.abort();
@@ -89,9 +89,9 @@ const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result
 $('gs').onclick=()=>task(async sig=>{if(!vfile)return say('Video အရင်ထည့်ပါ');if(lines.length&&!$('gs').dataset.ok){$('gs').dataset.ok=1;return say('ရှိပြီးသား script ကို အစားထိုးမယ်ဆို ထပ်နှိပ်ပါ')}delete $('gs').dataset.ok;say('အသံ ဖြည်နေပါတယ်');
 const o=new OfflineAudioContext(1,Math.ceil(v.duration*16000),16000),src=o.createBufferSource();src.buffer=await o.decodeAudioData(await vfile.arrayBuffer());src.connect(o.destination);src.start();const pcm=(await o.startRendering()).getChannelData(0),out=[],N=300*16000;
 for(let p=0;p<pcm.length;p+=N){say(`Script ${p/N+1}/${Math.ceil(pcm.length/N)}`);const base=p/16000,len=Math.min(N,pcm.length-p)/16000;
-const parts=await gem(['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'],{contents:[{parts:[{inlineData:{mimeType:'audio/wav',data:await b64(wav(pcm.subarray(p,p+N),16000))}},{text:`${PROMPT[$('mode').value]} Output language: ${$('lang').value}. This clip is ${len.toFixed(0)} seconds. Return a JSON array of {"a":startSeconds,"b":endSeconds,"t":sentence,"s":"m or f, the speaker gender"}, in order, no overlap, short sentences that can be spoken within their time. Use only what is in the audio.`}]}],generationConfig:{responseMimeType:'application/json'}},sig);
+const parts=await gem(['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.1-flash-lite'],{contents:[{parts:[{inlineData:{mimeType:'audio/wav',data:await b64(wav(pcm.subarray(p,p+N),16000))}},{text:`${PROMPT[$('mode').value]} Output language: ${$('lang').value}. This clip is ${len.toFixed(0)} seconds. Return a JSON array of {"a":startSeconds,"b":endSeconds,"t":sentence,"s":"m or f, the speaker gender"}, in order, no overlap, short sentences that can be spoken within their time. Use only what is in the audio.`}]}],generationConfig:{responseMimeType:'application/json'}},sig);
 for(const l of JSON.parse(parts.map(q=>q.text||'').join('')))if(l.t&&+l.a<len)out.push({a:base+ +l.a,b:base+Math.min(len,+l.b),t:l.t,s:l.s})}
-lines=out.reduce((m,l)=>{const q=m.at(-1);if(q&&q.s===l.s&&l.a-q.b<.6&&l.b-q.a<=7){q.b=l.b;q.t+=' '+l.t}else m.push(l);return m},[]);save();show();say(lines.length+($('mode').value==='sub'?' ကြောင်း · စစ်ပြီး Render လုပ်ပါ':' ကြောင်း · စစ်ပြီးမှ အသံထုတ်ပါ'))});
+lines=out.reduce((m,l)=>{const q=m.at(-1);if(q&&q.s===l.s&&l.a-q.b<.6&&l.b-q.a<=12){q.b=l.b;q.t+=' '+l.t}else m.push(l);return m},[]);save();show();say(lines.length+($('mode').value==='sub'?' ကြောင်း · စစ်ပြီး Render လုပ်ပါ':' ကြောင်း · စစ်ပြီးမှ အသံထုတ်ပါ'))});
 const idb=new Promise(r=>{const q=indexedDB.open('ws_tts',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
 const db=async(mode,fn)=>{const d=await idb;return d&&new Promise(r=>{const q=fn(d.transaction('a',mode).objectStore('a'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
 async function speak(text,sig,fresh,voice){k=voice+'|'+text;let h=!fresh&&await db('readonly',s=>s.get(k));if(h)return h;
@@ -99,7 +99,8 @@ const parts=await gem(['gemini-3.8-flash-tts','gemini-2.5-flash-preview-tts'],{c
 const d=parts?.find(q=>q.inlineData)?.inlineData;if(!d)throw Error('အသံ ပြန်မရပါ');h={data:d.data,mime:d.mimeType};await db('readwrite',s=>s.put(h,k));return h}
 $('sp').oninput=()=>$('spv').textContent=$('sp').value+'×';
 async function makeVoice(sig){if($('mode').value==='sub')return say('Subtitle mode က မူရင်းအသံ သုံးပါတယ် · Render နှိပ်ပါ');if(!lines.length)return say('Script အရင်ထုတ်ပါ (သို့) SRT ထည့်ပြီး ဒီကို နှိပ်ပါ');const ctx=new OfflineAudioContext(1,1,24000),clips=[],sp=+$('sp').value;
-for(let i=0;i<lines.length;i++){prog(3,i/lines.length,`Gemini အသံသွင်းနေတယ် ${i+1}/${lines.length}`);const h=await speak(lines[i].t,sig,false,voiceOf(lines[i])),u=Uint8Array.from(atob(h.data),c=>c.charCodeAt(0));let buf;
+let next=0,done=0;await Promise.all(Array.from({length:Math.max(1,Math.min(keys().length,lines.length))},async()=>{while(next<lines.length){const l=lines[next++];await speak(l.t,sig,false,voiceOf(l));prog(3,++done/lines.length,`Gemini အသံသွင်းနေတယ် ${done}/${lines.length}`)}}));
+for(let i=0;i<lines.length;i++){const h=await speak(lines[i].t,sig,false,voiceOf(lines[i])),u=Uint8Array.from(atob(h.data),c=>c.charCodeAt(0));let buf;
 if(u[0]===82&&u[1]===73)buf=await ctx.decodeAudioData(u.buffer);else{const n=new Int16Array(u.buffer,0,u.length>>1),rate=+(/rate=(\d+)/.exec(h.mime)?.[1]||24000);buf=ctx.createBuffer(1,n.length,rate);const f=buf.getChannelData(0);n.forEach((x,j)=>f[j]=x/32768)}clips.push(buf)}
 let end=0;const plan=lines.map((l,i)=>{const d=clips[i].duration,a=Math.max(l.a,end),r=Math.min(1.25,Math.max(sp,d/Math.max(.5,l.b-a)));end=a+d/r;return{a,r,buf:clips[i],t:l.t}});
 const total=Math.max(v.duration,end),o=new OfflineAudioContext(1,Math.ceil(total*24000),24000);for(const p of plan){const n=o.createBufferSource();n.buffer=p.buf;n.playbackRate.value=p.r;n.connect(o.destination);n.start(p.a)}
@@ -133,7 +134,7 @@ list();
 const boxes=[0,1,2].map(i=>({on:false,x:.5,y:.7-i*.2,w:80,h:10,s:16})),BK={bw:'w',bh:'h',bs:'s'};
 function loadBox(){const B=boxes[$('bi').value];$('bon').checked=B.on;for(const k in BK)$(k).value=B[BK[k]]}
 $('bi').onchange=loadBox;$('bon').onchange=()=>boxes[$('bi').value].on=$('bon').checked;for(const k in BK)$(k).oninput=()=>boxes[$('bi').value][BK[k]]=+$(k).value;
-function fz(){return $('zm').value==='f'&&!!au.src&&!au.paused&&au.currentTime%6>4}
+function fz(){if(FT!==null)return $('zm').value==='f'&&FT%6>4;return $('zm').value==='f'&&!!au.src&&!au.paused&&au.currentTime%6>4}
 setInterval(()=>{if($('zm').value!=='f'||!au.src||au.paused)return;if(fz()){v.paused||v.pause()}else if(v.paused)v.play()},80);
 const PS=['bg','font','col','fs','zm','voice','voice2','sp'];
 $('ps').onclick=()=>{localStorage.setItem('ws_preset',JSON.stringify({ratio,out,subY,boxes,flip:$('flip').checked,f:PS.map(i=>$(i).value)}));say('Preset သိမ်းပြီး')};
@@ -143,7 +144,7 @@ $('cv').onclick=()=>{if(!v.videoWidth)return say('Video အရင်ထည့်
 const sh=g.createLinearGradient(0,H*.5,0,H);sh.addColorStop(0,'#0000');sh.addColorStop(1,'#000e');g.fillStyle=sh;g.fillRect(0,0,W,H);const F=Math.min(W,H)*.1;g.font=`800 ${F}px ${$('font').value}`;g.textAlign='center';g.lineJoin='round';g.lineWidth=F/6;g.strokeStyle='#000';g.fillStyle='#ffe600';
 const words=[...new Intl.Segmenter('my',{granularity:'word'}).segment($('ct').value)].map(q=>q.segment),L=[''];for(const w of words){if(g.measureText(L.at(-1)+w).width>W*.9&&L.at(-1))L.push('');L[L.length-1]+=w}
 L.forEach((t,i)=>{const y=H-F*.8-(L.length-1-i)*F*1.6;g.strokeText(t,W/2,y);g.fillText(t,W/2,y)});const a=document.createElement('a');a.className='f';a.href=k.toDataURL('image/jpeg',.92);a.download=`cover-${n}.jpg`;a.textContent='⬇ '+n;$('cl').append(a)}};
-$('cap').onclick=()=>task(async sig=>{if(!lines.length)return say('Script အရင်ထုတ်ပါ');say('Caption ရေးနေပါတယ်');const P=await gem(['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'],{contents:[{parts:[{text:`Write social captions in ${$('lang').value} for this video script. Give three sections headed TikTok, Facebook, YouTube (title, description, hashtags). Use only facts from the script.\n`+lines.map(l=>l.t).join('\n')}]}]},sig);$('capt').value=P.map(q=>q.text||'').join('');say('Caption ရပါပြီ')});
+$('cap').onclick=()=>task(async sig=>{if(!lines.length)return say('Script အရင်ထုတ်ပါ');say('Caption ရေးနေပါတယ်');const P=await gem(['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.1-flash-lite'],{contents:[{parts:[{text:`Write social captions in ${$('lang').value} for this video script. Give three sections headed TikTok, Facebook, YouTube (title, description, hashtags). Use only facts from the script.\n`+lines.map(l=>l.t).join('\n')}]}]},sig);$('capt').value=P.map(q=>q.text||'').join('');say('Caption ရပါပြီ')});
 </script>
 
 <script>
@@ -157,7 +158,7 @@ for(let i=0;i<n;i++){prog(1,i/n,'Groq က အသံ နားထောင်န�
 for(let i=0;i<n;i++){prog(2,i/n,'Gemini က ဘာသာပြန်၊ Script ရေးနေတယ်');const{w,seg}=heard[i];if(!seg.length)continue;const len=Math.min(300,v.duration-i*300);
 const parts=[{text:`${PROMPT[mode]} Output language: ${$('lang').value}. The clip is ${len.toFixed(0)} seconds. Return a JSON array of {"a":startSeconds,"b":endSeconds,"t":sentence,"s":"m or f"}, in order, no overlap, short enough to speak in its time. Use only this transcript:\n${JSON.stringify(seg)}`}];
 if(mode==='dub')parts.push({inlineData:{mimeType:'audio/wav',data:await b64(w)}});
-const res=await gem(['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'],{contents:[{parts}],generationConfig:{responseMimeType:'application/json'}},sig);
+const res=await gem(['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.1-flash-lite'],{contents:[{parts}],generationConfig:{responseMimeType:'application/json'}},sig);
 for(const l of JSON.parse(res.map(q=>q.text||'').join('')))if(l.t&&+l.a<len)out.push({a:i*300+ +l.a,b:i*300+Math.min(len,+l.b),t:l.t,s:l.s})}
 if(!out.length)throw Error('စကားသံ မတွေ့ပါ');lines=out.reduce((m,l)=>{const q=m.at(-1);if(q&&q.s===l.s&&l.a-q.b<.6&&l.b-q.a<=7){q.b=l.b;q.t+=' '+l.t}else m.push(l);return m},[]);made=sig2();save();show();prog(2,1,`Script ${lines.length} ကြောင်း ရပြီ`)}
 $('gs').onclick=()=>task(makeScript);
@@ -170,5 +171,31 @@ let bd=null;c.addEventListener('pointerdown',e=>{if(tab!=='blur')return;const p=
 if(!(BX().on&&near(BX()))){const i=boxes.findIndex(hit);if(i>=0){$('bi').value=i;loadBox()}}const B=BX();if(!B.on){B.on=true;B.x=p.x;B.y=p.y;loadBox()}bd={size:near(B),dx:B.x-p.x,dy:B.y-p.y,l:B.x-B.w/200,t:B.y-B.h/200}});
 c.onpointermove=(old=>e=>{if(tab!=='blur')return old(e);if(!bd||rec)return;const p=pos(e),B=BX(),cl=(n,a,b)=>Math.max(a,Math.min(b,n));if(bd.size){B.w=cl((p.x-bd.l)*100,10,100);B.h=cl((p.y-bd.t)*100,3,40);B.x=bd.l+B.w/200;B.y=bd.t+B.h/200;loadBox()}else{B.x=cl(p.x+bd.dx,0,1);B.y=cl(p.y+bd.dy,0,1)}})(c.onpointermove);
 for(const t of['pointerup','pointercancel'])c.addEventListener(t,()=>bd=null);
+</script>
+
+<script>
+async function fast(){stop();if(tab==='crop'){tab='file';document.querySelector('[data-t=file]').click()}size();
+let dead=false;rec={fast:true,stop(){dead=true}};$('go').textContent='ရပ်မယ်';const check=()=>{if(dead)throw new DOMException('','AbortError')};
+prog(4,0,'အသံ ပေါင်းနေတယ်');const D=v.duration;let A=null;const dc=new OfflineAudioContext(2,1,48000);
+if(au.src)A=await dc.decodeAudioData(await(await fetch(au.src)).arrayBuffer());
+let O=null;if(+$('vol').value>0){try{O=await dc.decodeAudioData(await vfile.arrayBuffer())}catch{}}
+const T=A?A.duration:D,mix=new OfflineAudioContext(2,Math.ceil(T*48000),48000);for(const[b,g]of[[A,1],[O,$('vol').value/100]]){if(!b)continue;const n=mix.createBufferSource(),q=mix.createGain();n.buffer=b;q.gain.value=g;n.connect(q).connect(mix.destination);n.start()}
+const pcm=await mix.startRendering();check();
+const W=c.width,H=c.height,vc={codec:'avc1.4d0028',width:W,height:H,bitrate:4e6,framerate:24};if(!(await VideoEncoder.isConfigSupported(vc)).supported)throw Error('H.264 မရ');
+let ac2={codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2,bitrate:128000},kind='aac';if(!window.AudioEncoder)throw Error('AudioEncoder မရ');if(!(await AudioEncoder.isConfigSupported(ac2)).supported){ac2={...ac2,codec:'opus'};kind='opus'}
+const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},audio:{codec:kind,sampleRate:48000,numberOfChannels:2},fastStart:'in-memory',firstTimestampBehavior:'offset'});
+let err=null;const ve=new VideoEncoder({output:(k,m)=>mux.addVideoChunk(k,m),error:e=>err=e}),ae=new AudioEncoder({output:(k,m)=>mux.addAudioChunk(k,m),error:e=>err=e});ve.configure(vc);ae.configure(ac2);
+const L=pcm.getChannelData(0),R2=pcm.getChannelData(1);for(let p=0;p<pcm.length;p+=4800){const n=Math.min(4800,pcm.length-p),d=new Float32Array(n*2);d.set(L.subarray(p,p+n));d.set(R2.subarray(p,p+n),n);const a=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(p/48000*1e6),data:d});ae.encode(a);a.close()}
+let lock;try{lock=await navigator.wakeLock.request('screen')}catch{}
+const hold=document.createElement('canvas');hold.width=v.videoWidth;hold.height=v.videoHeight;
+v.muted=true;v.loop=true;v.currentTime=0;let off=0,prev=0,last=-1,count=0;
+try{await new Promise((ok,no)=>{const watch=setInterval(()=>{if(dead||document.hidden){clearInterval(watch);no(dead?new DOMException('','AbortError'):Error('app ကနေ ထွက်သွားလို့'))}},300);
+const frame=(_,m)=>{try{if(dead)return;if(err)throw err;if(m.mediaTime+.5<prev)off+=D;prev=m.mediaTime;const t=off+m.mediaTime;
+if(t>=T-.02){clearInterval(watch);return ok()}
+if(t>last+.03&&ve.encodeQueueSize<12){FT=t;if(fz()){FR=hold}else{FR=null;if($('zm').value==='f')hold.getContext('2d').drawImage(v,0,0)}draw();const f=new VideoFrame(c,{timestamp:Math.round(t*1e6)});ve.encode(f,{keyFrame:count++%48===0});f.close();last=t;prog(4,t/T,'Render လုပ်နေတယ် (အမြန်)')}
+v.playbackRate=ve.encodeQueueSize>6?1.5:3;v.requestVideoFrameCallback(frame)}catch(e){clearInterval(watch);no(e)}};
+v.requestVideoFrameCallback(frame);v.play().catch(no);v.onended=()=>{clearInterval(watch);ok()}});
+check();await ve.flush();await ae.flush();mux.finalize()}finally{v.pause();v.muted=false;v.playbackRate=1;v.loop=!!au.src;v.onended=null;FR=FT=null;lock?.release()}
+const blob=new Blob([mux.target.buffer],{type:'video/mp4'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='recap-'+Date.now()+'.mp4';a.textContent='⬇ Video သိမ်းမယ်';a.className='f';$('msg').replaceChildren(a);rec=null;$('go').textContent='Render';saveJob(blob,a.download);prog(5,1,'✓ ပြီးပါပြီ')}
 </script>
 </body></html>

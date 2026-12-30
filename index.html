@@ -45,7 +45,7 @@
     // 14. v6.0 PRO: AUTH GATE, OWNER PANEL, REVOKED.JSON, VERSION.JSON,
     //     MYANMAR/ENGLISH UI, PHONE/LAPTOP LAYOUT & TELEGRAM (@waihla42)
     // =========================================================================
-    const APP_VERSION = '10.6.0';
+    const APP_VERSION = '10.7.0';
     const OWNER_KEY_SHA256 = 'effe54f274566f1c5208732cf6a836a8465f052aff0c3f690e590d6250b09909';
     const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const AUTH_SESSION_KEY = 'mr_wai_hla_auth_session_v6';
@@ -904,7 +904,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v10.6.0</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
+              <span class="gemini-text-gradient">WS Wai Hla TTS PRO</span><span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 border border-pink-400/40 text-pink-200 align-middle">v10.7.0</span><span id="whHeaderTierBadge" class="ml-1.5 hidden items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide align-middle"></span>
             </h1>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate">0-Key Voice Only · Gemini 2.5/3.8 · Speed &amp; 24h Vault</p>
@@ -936,7 +936,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <span>စာတန်းထိုး & ဘာသာပြန်</span>
         </button>
 
-        <!-- v10.6.0: Visible Step-by-Step Visual User Guide (Free vs Premium) -->
+        <!-- v10.7.0: Visible Step-by-Step Visual User Guide (Free vs Premium) -->
         <button id="openUserGuideBtn" type="button" title="အသုံးပြုနည်း (Free & Premium)" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40 hover:bg-amber-500/25">
           <span>📖 အသုံးပြုနည်း</span>
         </button>
@@ -3866,7 +3866,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
     async function handleExternalAudioToSrt() {
       const file = state.extAudioFile;
       if (!file) { showToast('ပြင်ပအသံဖိုင် အရင်ရွေးချယ်ပေးပါ။', 'warning'); return; }
-      const text = ''; // v10.6.0: STRICTLY isolated from main Gemini TTS Script Box!
+      const text = ''; // v10.7.0: STRICTLY isolated from main Gemini TTS Script Box!
       const rawGKey = (state.groqApiKey || (dom.groqKeyInput ? dom.groqKeyInput.value : '') || '').trim();
       const groqKeys = rawGKey.split(/[\s,;]+/).map(k => k.trim()).filter(Boolean);
       const isVideoFile = /^video\//i.test(file.type || '') || /\.(mp4|mkv|webm)$/i.test(file.name || '');
@@ -3888,7 +3888,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         let srtCues = null;
         let alignLabel = '0-API Local';
 
-        // PATH 0 (v10.6.0): ALWAYS use Direct Gemini Native Audio for Burmese input ('my')!
+        // PATH 0 (v10.7.0): ALWAYS use Direct Gemini Native Audio for Burmese input ('my')!
         // Groq Whisper is NOT accurate for Burmese speech (outputs garbled Latin/English/random chars).
         if (__initSrcLang === 'my' && typeof window.whTranscribeAudioWithGemini === 'function') {
           const __pickedModel = (document.getElementById('extSrtGeminiModel')?.value || 'gemini-3.5-flash-lite').trim();
@@ -4009,7 +4009,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           alignLabel = `Groq ${totalChunks} ပိုင်း (${workers} Key ပြိုင်တူ)`;
           const __tgtLang = (document.getElementById('extSrtTargetLang')?.value || 'original').trim();
           const __srcLangNow = (document.getElementById('extSrtSrcLang')?.value || 'auto').trim();
-          // v10.6.0: If source is Burmese ('my') or target is Burmese ('my'), check if Whisper returned Latin/romanized garbage!
+          // v10.7.0: If source is Burmese ('my') or target is Burmese ('my'), check if Whisper returned Latin/romanized garbage!
           const __sampleTxt = srtCues.slice(0, 12).map(c => c.text || '').join(' ');
           const __myCount = (__sampleTxt.match(/[\u1000-\u109F]/g) || []).length;
           const __latinCount = (__sampleTxt.match(/[A-Za-z]/g) || []).length;
@@ -4111,7 +4111,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         const blobUrl = URL.createObjectURL(file);
 
         loadAudioIntoPlayer(file, blobUrl, `ပြင်ပအသံဖိုင် · ${file.name}`, audioFilename, srtCues, srtFilename, audioDurStr, genTimeStr);
-        // v10.6.0: Keep External SRT modal OPEN so user can immediately inspect Auto-Sync SRT player!
+        // v10.7.0: Keep External SRT modal OPEN so user can immediately inspect Auto-Sync SRT player!
         try {
           const __pBox = document.getElementById('extSrtPlayerBox') || document.getElementById('extSrtActionRow');
           if (__pBox && typeof __pBox.scrollIntoView === 'function') {
@@ -4950,7 +4950,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold">WS Wai Hla TTS PRO</h3>
               <span id="profileRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v10.6.0 Pro</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">App · v10.7.0 Pro</p>
           </div>
         </div>
         <button id="closeProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -5132,7 +5132,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
         <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
           MP3, MP4, WAV, M4A, MKV အသံ/ဗီဒီယို ဖိုင်အရှည်မရွေး ရွေးနိုင်ပါသည်။ Groq Key ထည့်ထားပါက <strong>24MB အပိုင်းလိုက်</strong> ပြိုင်တူနားထောင်ပြီး <strong>26 ဘာသာစကား</strong> မူလ (သို့) ဘာသာပြန် CapCut-ready <strong>.srt</strong> ထုတ်ပေးပါမည်။
         </p>
-        <!-- v10.6.0: All-Language Source & Target SRT Translation Bar (26 Languages) -->
+        <!-- v10.7.0: All-Language Source & Target SRT Translation Bar (26 Languages) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25">
           <label class="flex flex-col gap-1 text-[10px] font-semibold text-cyan-700 dark:text-cyan-300">
             <span>🎙️ ထည့်မည့်အသံ/MP4 ဘာသာစကား</span>
@@ -5199,7 +5199,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             </select>
           </label>
         </div>
-        <!-- v10.6.0: Gemini Model Selector for External SRT Translation -->
+        <!-- v10.7.0: Gemini Model Selector for External SRT Translation -->
         <div class="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-400/25 flex flex-col gap-1">
           <label for="extSrtGeminiModel" class="text-[10px] font-semibold text-indigo-300">🤖 ဘာသာပြန် Gemini Model ရွေးရန်</label>
           <select id="extSrtGeminiModel" class="w-full rounded-lg bg-white dark:bg-studio-card border border-indigo-400/35 px-2 py-1.5 text-[11px] text-slate-800 dark:text-slate-100">
@@ -5226,7 +5226,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <span id="extAudioInfoBadge" class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">အသံဖိုင် မရွေးရသေးပါ</span>
         </div>
 
-        <!-- v10.6.0: External SRT Live Progress Bar, Elapsed Timer, Usage & Save SRT Button -->
+        <!-- v10.7.0: External SRT Live Progress Bar, Elapsed Timer, Usage & Save SRT Button -->
         <div id="extSrtProgBox" class="hidden p-3 rounded-xl bg-slate-900/80 border border-cyan-500/35 space-y-2">
           <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
             <span id="extSrtProgText" class="text-cyan-200 truncate">အသင့်ဖြစ်ပြီ...</span>
@@ -5249,7 +5249,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           </div>
         </div>
 
-        <!-- v10.6.0: Dedicated App Folder (WS Wai Hla TTS PRO) Binder -->
+        <!-- v10.7.0: Dedicated App Folder (WS Wai Hla TTS PRO) Binder -->
         <div id="whAppFolderBox" class="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-500/35 flex flex-col gap-1.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5 min-w-0">
@@ -5278,7 +5278,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <button id="jumpToGroqKeyBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-600/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/35 hover:bg-cyan-600/30 cursor-pointer shrink-0">Keys ဖွင့်ရန်</button>
         </div>
 
-        <!-- v10.6.0: External Audio/MP4 Auto-Sync Playback Preview -->
+        <!-- v10.7.0: External Audio/MP4 Auto-Sync Playback Preview -->
         <div id="extSrtPlayerBox" class="hidden mt-3 p-3 rounded-2xl bg-slate-900/70 border border-cyan-500/35 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="text-xs font-extrabold text-cyan-300 flex items-center gap-1.5">
@@ -5295,7 +5295,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div id="extSrtCueScroll" class="max-h-56 overflow-y-auto custom-scroll space-y-1.5 pr-1"></div>
         </div>
 
-        <!-- v10.6.0: Standalone .srt File Translator (26 Languages, 100% exact timestamp lock) -->
+        <!-- v10.7.0: Standalone .srt File Translator (26 Languages, 100% exact timestamp lock) -->
         <div id="srtFileTransBox" class="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-200 flex items-center gap-1.5">
@@ -5389,7 +5389,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           </div>
         </div>
 
-        <!-- v10.6.0: Dedicated 24-Hour SRT Vault inside External SRT Modal -->
+        <!-- v10.7.0: Dedicated 24-Hour SRT Vault inside External SRT Modal -->
         <div id="extSrtVaultBox" class="mt-3 p-3 rounded-2xl bg-slate-900/75 border border-amber-400/30 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
@@ -5432,7 +5432,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
               <h3 class="text-sm font-bold gemini-text-gradient truncate">အသုံးပြုသူ Profile</h3>
               <span id="lpRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">User</span>
             </div>
-            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v10.6.0</p>
+            <p id="lpDeviceLine" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">WS Wai Hla TTS PRO · v10.7.0</p>
           </div>
         </div>
         <button id="closeContactModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer shrink-0">
@@ -5517,7 +5517,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white text-base shrink-0">📖</div>
           <div>
             <h3 class="text-sm font-extrabold">အသုံးပြုနည်း (အစအဆုံး လမ်းညွှန်)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v10.6.0</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v10.7.0</p>
           </div>
         </div>
         <button id="closeGuideModalBtn" type="button" aria-label="ပိတ်ရန်" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer">
@@ -5725,7 +5725,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
         }
         if (devEl) {
-          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v10.6.0` : 'WS Wai Hla TTS PRO · v10.6.0';
+          devEl.textContent = devName ? `${devName} · WS Wai Hla TTS PRO · v10.7.0` : 'WS Wai Hla TTS PRO · v10.7.0';
         }
         const periodBox = document.getElementById('lpKeyPeriodBox');
         const startText = document.getElementById('lpStartDateText');
@@ -6909,13 +6909,13 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       <div class="p-4 border-b border-slate-200 dark:border-studio-border flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold gemini-text-gradient">🆕 Update အသစ်တွင် ပါဝင်သောအရာများ</h3>
-          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v10.6.0</p>
+          <p id="changelogVersionSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400">WS Wai Hla TTS PRO · v10.7.0</p>
         </div>
         <button id="closeChangelogModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-studio-panel cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="changelogBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll text-xs leading-relaxed">
       <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 space-y-1.5 text-xs text-slate-200 leading-relaxed">
-        <div class="font-extrabold text-emerald-300">✨ v10.6.0 အရေးကြီးပြင်ဆင်ချက် (မြန်မာအသံ SRT)</div>
+        <div class="font-extrabold text-emerald-300">✨ v10.7.0 အရေးကြီးပြင်ဆင်ချက် (မြန်မာအသံ SRT)</div>
         <div>• <strong>မြန်မာအသံကို အင်္ဂလိပ်စာလုံး (Romanized) ထွက်တဲ့ ပြဿနာ အပြီးပြင်ပြီး:</strong> Groq Whisper က မြန်မာအသံကို <code>American B Rounds'a...</code> လို ဖမ်းမိတာနဲ့ <strong>Gemini Native Audio</strong> က တကယ့်အသံကို တိုက်ရိုက်နားထောင်ပြီး <strong>မြန်မာစာအစစ် (က-အ)</strong> နဲ့ Groq Timestamp အတိအကျ ပြန်တွဲထုတ်ပေးပါပြီ။</div>
         <div>• <strong>အရင် Feature အားလုံး ဆက်လက်ပါဝင်ပြီး:</strong> ၂၄ နာရီ SRT ဖိုင်သိမ်းခန်း, Live % Progress Bar, Real Groq TTS alignment, Direct CapCut-ready .srt, Auto 16kHz Mono WAV, Offline SVG Visual Guide, Owner Limit Save။</div>
       </div>
@@ -8901,7 +8901,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
       document.getElementById('fbEmosAllOffBtn')?.addEventListener('click', () => document.querySelectorAll('.fb-emo-cb').forEach(c => { c.checked = false; }));
 
 
-      // v10.6.0: Deduplicate legacy duplicate Owner rows so only ONE Owner row displays
+      // v10.7.0: Deduplicate legacy duplicate Owner rows so only ONE Owner row displays
       function whDedupeOwnerDevices(arr) {
         const myId = (() => {
           try { return localStorage.getItem('wh_device_uid_v6') || localStorage.getItem('mr_wai_hla_device_id_v6') || ''; }
@@ -9909,7 +9909,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
             sessionStorage.clear();
             if ('caches' in window) {
               const keys = await caches.keys();
-              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v10.6.0');
+              const oldKeys = keys.filter(k => k !== 'mr-wai-hla-v10.7.0');
               await Promise.all(oldKeys.map(k => caches.delete(k)));
             }
           } catch (_) {}
@@ -11687,7 +11687,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
           lastSeen: f.lastSeen?.stringValue || ''
         };
       });
-      // v10.6.0: Deduplicate legacy duplicate Owner rows in target device list
+      // v10.7.0: Deduplicate legacy duplicate Owner rows in target device list
       const __myId = (() => {
         try { return localStorage.getItem('wh_device_uid_v6') || localStorage.getItem('mr_wai_hla_device_id_v6') || ''; }
         catch (_) { return ''; }
@@ -15124,7 +15124,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Parallel 26-Language SRT Translator & Standalone .srt File Translator -->
+<!-- v10.7.0: Parallel 26-Language SRT Translator & Standalone .srt File Translator -->
 <script id="whSrtTranslatorV810">
 (function () {
   const LANG_NAMES = {
@@ -15426,7 +15426,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: External Audio/MP4 Auto-Sync SRT Preview Engine -->
+<!-- v10.7.0: External Audio/MP4 Auto-Sync SRT Preview Engine -->
 <script id="whExtSrtPlayerEngine">
 (function () {
   function fmtMs(ms) {
@@ -15542,7 +15542,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Owner Limit Save Buttons Wiring -->
+<!-- v10.7.0: Owner Limit Save Buttons Wiring -->
 <script id="whOwnerLimitSaveV812">
 (function () {
   function wireSaveBtn(btnId, statusId, label) {
@@ -15594,7 +15594,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Auto In-Browser 16kHz Mono WAV Audio Extractor & Chunker (5-10x Smaller Fast Groq Upload) -->
+<!-- v10.7.0: Auto In-Browser 16kHz Mono WAV Audio Extractor & Chunker (5-10x Smaller Fast Groq Upload) -->
 <script id="whFastAudioExtractorV820">
 (function () {
   function encodeWavMono16k(int16Samples, sampleRate) {
@@ -15687,7 +15687,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: CRITICAL FIX — Bind externalAudioInput & generateExtSrtBtn AFTER DOM exists -->
+<!-- v10.7.0: CRITICAL FIX — Bind externalAudioInput & generateExtSrtBtn AFTER DOM exists -->
 <script id="whExtSrtDirectFixV821">
 (function () {
   function attachExtSrtBindings() {
@@ -15768,7 +15768,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Illustrated Visual User Guide Modal (Free & Premium Tabs, Offline SVG + Numbered Arrows) -->
+<!-- v10.7.0: Illustrated Visual User Guide Modal (Free & Premium Tabs, Offline SVG + Numbered Arrows) -->
 <div id="whUserGuideModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
   <div class="bg-slate-900 border border-amber-400/35 rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
     <div class="h-1 w-full bg-gradient-to-r from-amber-400 via-cyan-400 to-indigo-500"></div>
@@ -16031,7 +16031,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: External SRT Live Progress Timer & Save Button Controller -->
+<!-- v10.7.0: External SRT Live Progress Timer & Save Button Controller -->
 <script id="whExtSrtProgEngineV840">
 (function () {
   let timer = null;
@@ -16120,7 +16120,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Dedicated 24-Hour SRT Vault Engine (localStorage, auto-expiry, preview, download, delete) -->
+<!-- v10.7.0: Dedicated 24-Hour SRT Vault Engine (localStorage, auto-expiry, preview, download, delete) -->
 <script id="whExtSrtVaultEngineV860">
 (function () {
   const STORE_KEY = 'wh_ext_srt_vault_24h_v1';
@@ -16296,7 +16296,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Native Gemini Audio -> Burmese Unicode SRT (Fixes Groq Whisper Romanized Burmese!) -->
+<!-- v10.7.0: Native Gemini Audio -> Burmese Unicode SRT (Fixes Groq Whisper Romanized Burmese!) -->
 <script id="whGeminiAudioBurmeseV870">
 (function () {
   const FALLBACK_MODELS = [
@@ -16601,7 +16601,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Dedicated App Folder (WS Wai Hla TTS PRO) Engine using File System Access API + IndexedDB -->
+<!-- v10.7.0: Dedicated App Folder (WS Wai Hla TTS PRO) Engine using File System Access API + IndexedDB -->
 <script id="whAppFolderEngineV872">
 (function () {
   const DB_NAME = 'wh_dir_handle_db_v1';
@@ -16762,7 +16762,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 </script>
 
 
-<!-- v10.6.0: Stunning Glass Bento Home (မာတိကာ) + Clean Focused Rooms + Zero Duplicate Names -->
+<!-- v10.7.0: Stunning Glass Bento Home (မာတိကာ) + Clean Focused Rooms + Zero Duplicate Names -->
 <style id="whBookHomeStyleV910">
   #whBookHome {
     position: fixed; inset: 0; z-index: 9990;
@@ -16878,7 +16878,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 
 <div id="whBookHome" class="wh-hidden" role="dialog" aria-label="ပင်မမာတိကာ">
 <div class="ws-wrap">
-<header class="ws-head"><img src="./icon-192.png" alt="WS logo"><div><b>WS Wai Hla Studio</b><small>AI Media Studio</small></div><em id="whHomeVersionPill">v10.6.0</em></header>
+<header class="ws-head"><img src="./icon-192.png" alt="WS logo"><div><b>WS Wai Hla Studio</b><small>AI Media Studio</small></div><em id="whHomeVersionPill">v10.7.0</em></header>
 <div id="whHomeTierLabel" class="ws-tier"></div>
 <div class="ws-hero"><h1>AI နဲ့ video လန်းလန်း ဖန်တီးမယ်</h1><p>ဖုန်းတစ်လုံးထဲက Studio အစုံ</p></div>
 <h2>အမြန်စမယ်</h2>
@@ -16899,6 +16899,7 @@ window.BUNDLED_VOICE_PREVIEWS = {"Kore":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RT
 <nav class="ws-nav"><button data-top class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</button><button data-proxy="whQuickVault"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v11H3z"/></svg>Projects</button><button data-proxy="whCardRecap" class="plus"><b>+</b>Create</button><button data-proxy="whCardTts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>Studio</button><button data-more><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>
 </div>
 <style id="wsThemeV101">
+#updateBanner:not(.hidden){position:fixed!important;top:env(safe-area-inset-top);left:0;right:0;z-index:10200!important}
 #whBookHome,#whBookHome *{font-family:system-ui,"Noto Sans Myanmar",sans-serif!important}
 #whBookHome{position:fixed;inset:0;z-index:9990;overflow-y:auto;background:radial-gradient(120% 45% at 80% 0,#0b3d20,transparent),#030705;color:#f2fff6;padding:calc(env(safe-area-inset-top) + 14px) 16px 110px}
 #whBookHome.wh-hidden,#whBookHome .wh-hidden{display:none!important}
