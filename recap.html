@@ -10,9 +10,12 @@ section{display:none}section.show{display:block}label{display:block;margin:8px 0
 <header><a href="./index.html">‹ မူလ</a><b>Recap Studio</b><a href="./recap-old.html">အဟောင်း</a></header>
 <canvas id="c" width="720" height="1280"></canvas><div id="msg" class="row">Video ထည့်ပါ (၁၅ မိနစ်အထိ)</div>
 <input id="seek" type="range" min="0" max="1" step="0.1" value="0">
-<div class="row" id="tabs"><button data-t="file" class="on">ဖိုင်</button><button data-t="crop">Crop</button><button data-t="blur">Blur</button><button data-t="sub">စာတန်း</button><button data-t="fx">Zoom/Logo</button></div>
+<div class="row" id="tabs"><button data-t="file" class="on">ဖိုင်</button><button data-t="ai">Script/အသံ</button><button data-t="crop">Crop</button><button data-t="blur">Blur</button><button data-t="sub">စာတန်း</button><button data-t="fx">Zoom/Logo</button></div>
 <section id="file" class="show"><div class="row"><label class="f">Video<input id="vf" type="file" accept="video/*"></label><label class="f">အသံဖိုင်<input id="af" type="file" accept="audio/*"></label><label class="f">SRT<input id="sf" type="file" accept=".srt,text/plain"></label></div>
 <label>မူရင်းအသံ<input id="vol" type="range" min="0" max="100" value="100"></label></section>
+<section id="ai"><div class="row"><select id="lang"><option>မြန်မာ</option><option>English</option><option>ไทย</option><option>中文</option></select><select id="voice"></select></div>
+<label>အမြန်နှုန်း <span id="spv">1.0×</span><input id="sp" type="range" min="0.9" max="1.25" step="0.05" value="1"></label>
+<div class="row"><button id="gs">၁. Script ထုတ်</button><button id="gv">၂. အသံထုတ်</button><button id="halt">ရပ်</button></div><div id="lines"></div></section>
 <section id="crop"><div>ဖြတ်မယ့်အချိုး (ဘောင်ကို ဆွဲ၊ ထောင့်ကို ဆွဲချဲ့)</div><div class="row" id="cr"></div><div>ထွက်မယ့်အချိုး</div><div class="row" id="ar"></div>
 <div class="row"><select id="bg"><option value="blur">နောက်ခံ Blur</option><option value="#000000">အမည်း</option><option value="#06381a">အစိမ်း</option></select></div></section>
 <section id="blur"><label><input id="bon" type="checkbox"> Blur box (preview ပေါ်မှာ ဆွဲရွှေ့)</label><label>အကျယ်<input id="bw" type="range" min="10" max="100" value="80"></label><label>အမြင့်<input id="bh" type="range" min="3" max="40" value="10"></label><label>အား<input id="bs" type="range" min="4" max="40" value="16"></label></section>
@@ -64,4 +67,41 @@ r.ondataavailable=e=>e.data.size&&parts.push(e.data);r.onstop=()=>{rec=null;stop
 rec=r;$('go').textContent='ရပ်မယ်';(au.src?au:v).onended=()=>r.state!=='inactive'&&r.stop();r.start(1000);v.play();au.src&&au.play()}
 $('go').onclick=render;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){rec.cancel=true;rec.why='App ကနေ ထွက်သွားလို့ render ရပ်သွားပါတယ်';rec.stop()}});
-</script></body></html>
+</script>
+<script>
+const NAMES="Kore Puck Zephyr Charon Fenrir Leda Orus Aoede Callirrhoe Autonoe Enceladus Iapetus Umbriel Algieba Despina Erinome Algenib Rasalgethi Laomedeia Achernar Alnilam Schedar Gacrux Pulcherrima Achird Zubenelgenubi Vindemiatrix Sadachbia Sadaltager Sulafat".split(' ');NAMES.forEach(n=>$('voice').add(new Option(n)));
+let lines=[],vfile=null,busy=null,ki=0;
+$('vf').addEventListener('change',e=>{vfile=e.target.files[0];lines=[];try{lines=JSON.parse(localStorage.getItem(sk()))||[]}catch{}show()});
+const sk=()=>'ws_lines_'+vfile?.name+'_'+vfile?.size,say=t=>$('msg').textContent=t;
+const save=()=>{try{localStorage.setItem(sk(),JSON.stringify(lines))}catch{}subs=lines};
+function show(){subs=lines;$('lines').replaceChildren(...lines.map((l,i)=>{const d=document.createElement('div');d.className='row';const t=document.createElement('textarea');t.value=l.t;t.rows=2;t.className='f';t.style.flex='5';t.onchange=()=>{l.t=t.value;save()};const b=document.createElement('button');b.textContent='↻';b.title='ဒီကြောင်းအသံ ပြန်ထုတ်';b.onclick=()=>task(async sig=>{await speak(l.t,sig,true);say((i+1)+' ပြီး · အသံထုတ် ကို ပြန်နှိပ်ပါ')});d.append(t,b);return d}))}
+function keys(){try{return JSON.parse(localStorage.getItem('wh_shared_keys_v1')).geminiKeys||[]}catch{return[]}}
+async function gem(models,body,sig){const K=keys();if(!K.length)throw Error('Gemini key မရှိပါ။ မူလမျက်နှာက API Keys မှာ ထည့်ပါ');let last='';
+for(const m of models)for(let n=0;n<K.length*2;n++){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:sig,headers:{'Content-Type':'application/json','x-goog-api-key':K[ki%K.length]},body:JSON.stringify(body)});
+if(r.ok)return(await r.json()).candidates?.[0]?.content?.parts;last=r.status;if(r.status===400||r.status===404)break;ki++;if(ki%K.length===0){say('Limit ပြည့်လို့ ခဏစောင့်နေပါတယ်');await new Promise(z=>setTimeout(z,15000))}sig.throwIfAborted()}
+throw Error('Gemini error '+last)}
+async function task(fn){if(busy||rec)return;busy=new AbortController();try{await fn(busy.signal)}catch(e){say(e.name==='AbortError'?'ရပ်လိုက်ပါပြီ':e.message)}busy=null}
+$('halt').onclick=()=>busy?.abort();
+function wav(d,rate){const b=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,rate,true);b.setUint32(28,rate*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,d.length*2,true);for(let i=0;i<d.length;i++)b.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
+const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)});
+$('gs').onclick=()=>task(async sig=>{if(!vfile)return say('Video အရင်ထည့်ပါ');if(lines.length&&!$('gs').dataset.ok){$('gs').dataset.ok=1;return say('ရှိပြီးသား script ကို အစားထိုးမယ်ဆို ထပ်နှိပ်ပါ')}delete $('gs').dataset.ok;say('အသံ ဖြည်နေပါတယ်');
+const o=new OfflineAudioContext(1,Math.ceil(v.duration*16000),16000),src=o.createBufferSource();src.buffer=await o.decodeAudioData(await vfile.arrayBuffer());src.connect(o.destination);src.start();const pcm=(await o.startRendering()).getChannelData(0),out=[],N=300*16000;
+for(let p=0;p<pcm.length;p+=N){say(`Script ${p/N+1}/${Math.ceil(pcm.length/N)}`);const base=p/16000,len=Math.min(N,pcm.length-p)/16000;
+const parts=await gem(['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'],{contents:[{parts:[{inlineData:{mimeType:'audio/wav',data:await b64(wav(pcm.subarray(p,p+N),16000))}},{text:`Listen and write a movie recap narration in ${$('lang').value}, third person, natural spoken style. This clip is ${len.toFixed(0)} seconds. Return a JSON array of {"a":startSeconds,"b":endSeconds,"t":sentence}, in order, no overlap, short sentences that can be spoken within their time. Use only what is in the audio.`}]}],generationConfig:{responseMimeType:'application/json'}},sig);
+for(const l of JSON.parse(parts.map(q=>q.text||'').join('')))if(l.t&&+l.a<len)out.push({a:base+ +l.a,b:base+Math.min(len,+l.b),t:l.t})}
+lines=out;save();show();say(out.length+' ကြောင်း · စစ်ပြီးမှ အသံထုတ်ပါ')});
+const idb=new Promise(r=>{const q=indexedDB.open('ws_tts',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
+const db=async(mode,fn)=>{const d=await idb;return d&&new Promise(r=>{const q=fn(d.transaction('a',mode).objectStore('a'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
+async function speak(text,sig,fresh){const voice=$('voice').value,k=voice+'|'+text;let h=!fresh&&await db('readonly',s=>s.get(k));if(h)return h;
+const parts=await gem(['gemini-3.8-flash-tts','gemini-2.5-flash-preview-tts'],{contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}},sig);
+const d=parts?.find(q=>q.inlineData)?.inlineData;if(!d)throw Error('အသံ ပြန်မရပါ');h={data:d.data,mime:d.mimeType};await db('readwrite',s=>s.put(h,k));return h}
+$('sp').oninput=()=>$('spv').textContent=$('sp').value+'×';
+$('gv').onclick=()=>task(async sig=>{if(!lines.length)return say('Script အရင်ထုတ်ပါ (သို့) SRT ထည့်ပြီး ဒီကို နှိပ်ပါ');const ctx=new OfflineAudioContext(1,1,24000),clips=[],sp=+$('sp').value;
+for(let i=0;i<lines.length;i++){say(`အသံ ${i+1}/${lines.length}`);const h=await speak(lines[i].t,sig),u=Uint8Array.from(atob(h.data),c=>c.charCodeAt(0));let buf;
+if(u[0]===82&&u[1]===73)buf=await ctx.decodeAudioData(u.buffer);else{const n=new Int16Array(u.buffer,0,u.length>>1),rate=+(/rate=(\d+)/.exec(h.mime)?.[1]||24000);buf=ctx.createBuffer(1,n.length,rate);const f=buf.getChannelData(0);n.forEach((x,j)=>f[j]=x/32768)}clips.push(buf)}
+let end=0;const plan=lines.map((l,i)=>{const d=clips[i].duration,a=Math.max(l.a,end),r=Math.min(1.25,Math.max(sp,d/Math.max(.5,l.b-a)));end=a+d/r;return{a,r,buf:clips[i],t:l.t}});
+const total=Math.max(v.duration,end),o=new OfflineAudioContext(1,Math.ceil(total*24000),24000);for(const p of plan){const n=o.createBufferSource();n.buffer=p.buf;n.playbackRate.value=p.r;n.connect(o.destination);n.start(p.a)}
+au.src=URL.createObjectURL(wav((await o.startRendering()).getChannelData(0),24000));v.loop=true;$('vol').value=0;$('vol').oninput();subs=plan.map(p=>({a:p.a,b:p.a+p.buf.duration/p.r,t:p.t}));say('အသံရပါပြီ · Preview နဲ့ စစ်ပြီး Render လုပ်ပါ'+(total>v.duration+2?' (video ထက် အသံ ပိုရှည်နေပါတယ်)':''))});
+$('sf').addEventListener('change',()=>setTimeout(()=>{lines=subs;save();show()},300));
+</script>
+</body></html>
