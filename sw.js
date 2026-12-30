@@ -1,7 +1,7 @@
-const CACHE_NAME = 'mr-wai-hla-v10.1.0';
+const CACHE_NAME = 'mr-wai-hla-v10.2.0';
 const CORE_ASSETS = [
   './',
-  './index.html', './recap.html',
+  './index.html', './recap.html', './recap-old.html',
   './offline.html',
   './manifest.json',
   './icon-192.png',
